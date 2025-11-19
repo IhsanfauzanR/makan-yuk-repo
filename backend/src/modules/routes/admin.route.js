@@ -1,4 +1,4 @@
-// folder ini cuman ngatur routingan doank
+// folder ini khusus buat ngatur routingan
 
 import express from "express"
 import { getAdminByIdController, getAllAdminController } from "../controllers/admin.controller.js";

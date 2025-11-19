@@ -1,4 +1,4 @@
-// Folder buat query database
+// Folder ini khusus buat ngatur query database
 
 import prisma from "../../db/index.js";
 

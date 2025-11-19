@@ -1,4 +1,4 @@
-// Folder ini fokus terhadap req & send
+// Folder ini khusus buat req & send
 
 import { getAdminByIdService, getAllAdminService } from "../services/admin.sevice.js";
 

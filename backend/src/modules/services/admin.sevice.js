@@ -1,4 +1,4 @@
-// Folder ini buat buusines logic/ validasi
+// Folder ini khusus buat ngatur bussines logic/validasi
 
 import {
   findAdminById,
