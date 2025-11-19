@@ -1,8 +1,10 @@
 // Folder ini khusus buat ngatur bussines logic/validasi
 
 import {
+  deleteAdmin,
   findAdminById,
   findAllAdmin,
+  insertAdmin,
 } from "../repositories/admin.repository.js";
 
 const getAllAdminService = async () => {
@@ -20,4 +22,28 @@ const getAdminByIdService = async (adminId) => {
   return admin;
 };
 
-export { getAllAdminService, getAdminByIdService };
+const createAdminService = async (adminData) => {
+  if (!adminData.nama || !adminData.email || !adminData.password) {
+    throw new Error("Data yang dimasukkan tidak lengkap!");
+  }
+
+  if (String(adminData.password).length != 4) {
+    throw new Error("password minimal 4 karakter brow!");
+  }
+
+  const admin = await insertAdmin(adminData);
+
+  return admin;
+};
+
+const deleteAdminByIdService = async (adminId) => {
+  await getAdminByIdService(adminId);
+  await deleteAdmin(adminId);
+};
+
+export {
+  getAllAdminService,
+  getAdminByIdService,
+  createAdminService,
+  deleteAdminByIdService,
+};

@@ -18,4 +18,39 @@ const findAdminById = async (adminId) => {
   return admin;
 };
 
-export { findAllAdmin, findAdminById };
+const insertAdmin = async (adminData) => {
+  const admin = await prisma.admin.create({
+    data: {
+      nama: adminData.nama,
+      email: adminData.email,
+      password: adminData.password,
+    },
+  });
+
+  return admin;
+};
+
+const editAdminById = async (adminId, adminData) => {
+  const admin = await prisma.admin.update({
+    where: {
+      id: adminId,
+    },
+    data: {
+      nama: adminData.nama,
+      email: adminData.email,
+      password: adminData.password,
+    },
+  });
+
+  return admin;
+};
+
+const deleteAdmin = async (adminId) => {
+  await prisma.admin.delete({
+    where: {
+      id: adminId,
+    },
+  });
+};
+
+export { findAllAdmin, findAdminById, insertAdmin, deleteAdmin, editAdminById };
