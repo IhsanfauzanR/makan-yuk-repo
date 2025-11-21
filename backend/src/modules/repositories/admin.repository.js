@@ -18,6 +18,16 @@ const findAdminById = async (adminId) => {
   return admin;
 };
 
+const findAdminByEmail = async (email) => {
+  const admin = await prisma.admin.findFirst({
+    where: {
+      email,
+    },
+  });
+
+  return admin;
+};
+
 const insertAdmin = async (adminData) => {
   const admin = await prisma.admin.create({
     data: {
@@ -53,4 +63,11 @@ const deleteAdmin = async (adminId) => {
   });
 };
 
-export { findAllAdmin, findAdminById, insertAdmin, deleteAdmin, editAdminById };
+export {
+  findAllAdmin,
+  findAdminById,
+  findAdminByEmail,
+  insertAdmin,
+  deleteAdmin,
+  editAdminById,
+};
