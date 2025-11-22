@@ -1,7 +1,7 @@
 // src/modules/routes/kategori.route.js
 
 import express from "express";
-import express from "multer";
+import multer from "multer";
 
 import {
   getKategori,
