@@ -1,6 +1,7 @@
 // src/modules/routes/kategori.route.js
-
 import express from "express";
+import multer from "multer";
+
 import {
   getKategori,
   getKategoriDetail,
@@ -10,18 +11,19 @@ import {
 } from "../controllers/kategori.controller.js";
 
 const router = express.Router();
+const upload = multer(); 
 
-// GET semua kategori
+// GET
 router.get("/", getKategori);
 
-// GET detail kategori
+// GET
 router.get("/:id", getKategoriDetail);
 
-// CREATE kategori
-router.post("/", addKategori);
+// CREATE
+router.post("/", upload.none(), addKategori);
 
-// UPDATE kategori
-router.put("/:id", editKategori);
+// UPDATE
+router.put("/:id", upload.none(), editKategori);
 
 // DELETE kategori
 router.delete("/:id", deleteKategori);

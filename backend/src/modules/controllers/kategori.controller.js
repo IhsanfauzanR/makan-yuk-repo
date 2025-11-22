@@ -10,11 +10,10 @@ import {
 
 const getKategori = async (req, res) => {
   try {
-    const kategori = await getAllKategoriService();
-    res.status(200).json({
+    const data = await getAllKategoriService();
+    res.json({
       status: true,
-      message: "Berhasil mengambil semua kategori",
-      data: kategori,
+      data: data.data, // sama seperti getMenu
     });
   } catch (error) {
     res.status(500).json({ status: false, message: error.message });
@@ -23,11 +22,17 @@ const getKategori = async (req, res) => {
 
 const getKategoriDetail = async (req, res) => {
   try {
-    const { id } = req.params;
-
+    const id = Number(req.params.id);
     const result = await getKategoriDetailService(id);
 
-    res.status(result.code).json(result);
+    if (!result.status) {
+      return res.status(404).json({ status: false, message: result.message });
+    }
+
+    res.json({
+      status: true,
+      data: result.data,
+    });
   } catch (error) {
     res.status(500).json({ status: false, message: error.message });
   }
@@ -39,34 +44,64 @@ const addKategori = async (req, res) => {
 
     const result = await createKategoriService({ nama_kategori });
 
-    res.status(result.code).json(result);
+    if (!result.status) {
+      return res.status(result.code).json({
+        status: false,
+        message: result.message,
+      });
+    }
+
+    res.status(201).json({
+      status: true,
+      data: result.data,
+    });
   } catch (error) {
-    res.status(500).json({ status: false, message: error.message });
+    res.status(400).json({ status: false, message: error.message });
   }
 };
 
 const editKategori = async (req, res) => {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
     const { nama_kategori } = req.body;
 
     const result = await updateKategoriService(id, { nama_kategori });
 
-    res.status(result.code).json(result);
+    if (!result.status) {
+      return res.status(result.code).json({
+        status: false,
+        message: result.message,
+      });
+    }
+
+    res.json({
+      status: true,
+      data: result.data,
+    });
   } catch (error) {
-    res.status(500).json({ status: false, message: error.message });
+    res.status(400).json({ status: false, message: error.message });
   }
 };
 
 const deleteKategori = async (req, res) => {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
 
     const result = await deleteKategoriService(id);
 
-    res.status(result.code).json(result);
+    if (!result.status) {
+      return res.status(result.code).json({
+        status: false,
+        message: result.message,
+      });
+    }
+
+    res.json({
+      status: true,
+      message: "Kategori berhasil dihapus",
+    });
   } catch (error) {
-    res.status(500).json({ status: false, message: error.message });
+    res.status(400).json({ status: false, message: error.message });
   }
 };
 
