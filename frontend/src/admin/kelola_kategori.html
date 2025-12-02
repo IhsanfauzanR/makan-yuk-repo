@@ -40,11 +40,8 @@
       },
     }
   </script>
-  <style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-  </style>
+  <link rel="stylesheet" href="/scr/Styles/kelolakategori.css">
+
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
@@ -111,11 +108,11 @@
         <!-- Tabs -->
         <div class="flex mb-6">
           <button id="kategoriHidanganTab"
-            class="flex-1 py-2 text-center bg-gray-200 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-r-lg font-medium">
+            class="flex-1 py-2 text-center bg-primary text-white rounded-l-lg font-medium">
             🍽️ Kategori Hidangan
           </button>
           <button id="kategoriMinumanTab"
-            class="flex-1 py-2 text-center bg-primary text-white rounded-l-lg font-medium">
+            class="flex-1 py-2 text-center bg-gray-200 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-r-lg font-medium">
             ☕ Kategori Minuman
           </button>
         </div>
@@ -181,18 +178,8 @@
     </section>
 
   </div>
-
-  // === JS for Tabs ===
-  <script>
-  document.getElementById("kategoriHidanganTab").addEventListener("click", function () {
-      window.location.href = "kelola_kategori.html";
-  });
-
-  document.getElementById("kategoriMinumanTab").addEventListener("click", function () {
-      window.location.href = "kelola_minuman.html";
-  });
-</script>
-
+  
+  <script type="Module" scr="/src/admin/ui_kelolakategori.js"></script>
 
 </body>
 

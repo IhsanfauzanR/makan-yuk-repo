@@ -40,11 +40,8 @@
       },
     }
   </script>
-  <style>
-    .material-symbols-outlined {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-    }
-  </style>
+  <link rel="stylesheet" href="/scr/Styles/kelolavoucher.css">
+
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
@@ -250,38 +247,8 @@
 
           </div>
         </div>
-        <script>
-          document.addEventListener("DOMContentLoaded", () => {
+        <script type="Module" scr="/src/admin/ui_kelolavoucher.js"></script>
 
-            const tabs = document.querySelectorAll(".tab-btn");
-            const contents = document.querySelectorAll(".tab-content");
-
-            function activateTab(tabName) {
-              contents.forEach(c => {
-                c.style.display = (c.dataset.content === tabName) ? "block" : "none";
-              });
-
-              tabs.forEach(t => {
-                if (t.dataset.tab === tabName) {
-                  t.classList.add("border-b-primary", "text-primary");
-                  t.classList.remove("text-[#897561]");
-                } else {
-                  t.classList.remove("border-b-primary", "text-primary");
-                  t.classList.add("text-[#897561]");
-                }
-              });
-            }
-
-            activateTab("active");
-
-            tabs.forEach(tab => {
-              tab.addEventListener("click", () => {
-                activateTab(tab.dataset.tab);
-              });
-            });
-
-          });
-        </script>
 
 
 </body>
