@@ -57,12 +57,15 @@
                   </span>
                 </span>
                 <input
-                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-[#181211] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#f4f1f0] dark:bg-[#2e1d18] h-14 placeholder:text-[#896961] dark:placeholder:text-gray-500 p-4 text-base font-normal leading-normal"
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg 
+                  text-[#181211] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 
+                  border-none bg-[#f4f1f0] dark:bg-[#2e1d18] h-14 placeholder:text-[#896961] 
+                  dark:placeholder:text-gray-500 p-4 text-base font-normal leading-normal"
                   placeholder="Enter your email"
                   type="email"
                   required
-                  pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
-                  title="Masukkan email yang valid (harus mengandung @ dan domain)"
+                  pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[A-Za-z]{2,}$"
+                  title="Email harus valid, contoh : nama@gmail.com"
                 />
               </div>
             </label>
@@ -76,7 +79,10 @@
                   </span>
                 </span>
                 <input
-                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-[#181211] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#f4f1f0] dark:bg-[#2e1d18] h-14 placeholder:text-[#896961] dark:placeholder:text-gray-500 p-4 text-base font-normal leading-normal"
+                  class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg 
+                  text-[#181211] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 
+                  border-none bg-[#f4f1f0] dark:bg-[#2e1d18] h-14 placeholder:text-[#896961] 
+                  dark:placeholder:text-gray-500 p-4 text-base font-normal leading-normal"
                   placeholder="Enter your password"
                   type="password"
                   required
