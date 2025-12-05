@@ -10,13 +10,10 @@ import {
 
 const getKategori = async (req, res) => {
   try {
-    const data = await getAllKategoriService();
-    res.json({
-      status: true,
-      data: data.data, // sama seperti getMenu
-    });
+    const result = await getAllKategoriService();
+    return res.status(result.code).json(result);
   } catch (error) {
-    res.status(500).json({ status: false, message: error.message });
+    return res.status(500).json({ status: false, message: error.message });
   }
 };
 
@@ -25,16 +22,9 @@ const getKategoriDetail = async (req, res) => {
     const id = Number(req.params.id);
     const result = await getKategoriDetailService(id);
 
-    if (!result.status) {
-      return res.status(404).json({ status: false, message: result.message });
-    }
-
-    res.json({
-      status: true,
-      data: result.data,
-    });
+    return res.status(result.code).json(result);
   } catch (error) {
-    res.status(500).json({ status: false, message: error.message });
+    return res.status(500).json({ status: false, message: error.message });
   }
 };
 
@@ -44,19 +34,9 @@ const addKategori = async (req, res) => {
 
     const result = await createKategoriService({ nama_kategori });
 
-    if (!result.status) {
-      return res.status(result.code).json({
-        status: false,
-        message: result.message,
-      });
-    }
-
-    res.status(201).json({
-      status: true,
-      data: result.data,
-    });
+    return res.status(result.code).json(result);
   } catch (error) {
-    res.status(400).json({ status: false, message: error.message });
+    return res.status(400).json({ status: false, message: error.message });
   }
 };
 
@@ -67,19 +47,9 @@ const editKategori = async (req, res) => {
 
     const result = await updateKategoriService(id, { nama_kategori });
 
-    if (!result.status) {
-      return res.status(result.code).json({
-        status: false,
-        message: result.message,
-      });
-    }
-
-    res.json({
-      status: true,
-      data: result.data,
-    });
+    return res.status(result.code).json(result);
   } catch (error) {
-    res.status(400).json({ status: false, message: error.message });
+    return res.status(400).json({ status: false, message: error.message });
   }
 };
 
@@ -89,19 +59,9 @@ const deleteKategori = async (req, res) => {
 
     const result = await deleteKategoriService(id);
 
-    if (!result.status) {
-      return res.status(result.code).json({
-        status: false,
-        message: result.message,
-      });
-    }
-
-    res.json({
-      status: true,
-      message: "Kategori berhasil dihapus",
-    });
+    return res.status(result.code).json(result);
   } catch (error) {
-    res.status(400).json({ status: false, message: error.message });
+    return res.status(400).json({ status: false, message: error.message });
   }
 };
 
