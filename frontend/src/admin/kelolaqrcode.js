@@ -180,12 +180,12 @@
       const tambahBtn = document.getElementById('tambahPopUpIklan');
       if (tambahBtn) {
         tambahBtn.addEventListener('click', function () {
-          window.location.href = "popupformpopup.html";
+          window.location.href = "/admin/popups/popupformpopup.html";
         });
       }
     })();
 
 
 document.getElementById('tambahPopUpIklan').addEventListener('click', function () {
-          window.location.href = "popupformpopup.html";
+          window.location.href = "/admin/popups/popupformpopup.html";
         });

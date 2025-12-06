@@ -34,5 +34,5 @@
     });
 
 document.getElementById("btnTambahMenu").addEventListener("click", function () {
-            window.location.href = "popupform.html";
+            window.location.href = "/admin/popups/popupform.html";
         });
