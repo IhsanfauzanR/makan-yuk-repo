@@ -6,9 +6,9 @@
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
   <title>MakanYuk! - Menu</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">
     tailwind.config = {
       darkMode: "class",
@@ -33,7 +33,7 @@
       },
     }
   </script>
-  <link rel="stylesheet" href="/src/styles/user.css">
+  <link rel="stylesheet" href="/src/styles/global.css">
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
@@ -69,7 +69,7 @@
             </nav>
 
             <!-- 🔸 Search -->
-            <label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
+            <label class="hidden sm:flex flex-col min-w-40 h-10 max-w-64">
               <div class="flex items-stretch rounded-lg border border-border-light dark:border-border-dark h-full">
                 <div
                   class="text-subtext-light dark:text-subtext-dark flex items-center justify-center pl-4 border-r border-border-light dark:border-border-dark">
@@ -279,7 +279,7 @@
   </div>
 
 
-  <script type="module" src="/src/user/ui_menu.js"></script>
+  <script type="module" src="/src/user/menu.js"></script>
 </body>
 
 </html>

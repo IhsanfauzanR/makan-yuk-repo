@@ -1,8 +1,8 @@
-# 🍽️ MakanYuk Project
+# MakanYuk Project
 
 Proyek aplikasi manajemen restoran berbasis web.
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
 ### Backend
 1. Masuk ke folder `backend`

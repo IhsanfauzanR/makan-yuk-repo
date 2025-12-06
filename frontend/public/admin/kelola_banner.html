@@ -276,28 +276,7 @@
       <button class="flex-1 bg-primary text-white rounded-lg h-10 font-bold">Publikasi</button>
     </div>
   </section>
-
-  <!-- Script Preview -->
-  <script>
-    const inputTitle = document.getElementById('inputTitle');
-    const inputDesc = document.getElementById('inputDesc');
-    const bannerFile = document.getElementById('bannerFile');
-    const previewTitle = document.getElementById('previewTitle');
-    const previewDesc = document.getElementById('previewDesc');
-    const previewImage = document.getElementById('previewImage');
-
-    inputTitle.addEventListener('input', () => previewTitle.textContent = inputTitle.value || 'Judul Banner');
-    inputDesc.addEventListener('input', () => previewDesc.textContent = inputDesc.value || 'Deskripsi banner akan tampil di sini.');
-
-    bannerFile.addEventListener('change', () => {
-      const file = bannerFile.files[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      previewImage.style.backgroundImage = `url('${url}')`;
-    });
-  </script>     
-
-      <script type="module" src="/src/admin/ui_kelolabanner.js"></script>
+      <script type="module" src="/src/admin/kelolabanner.js"></script>
 
 </body>
 
