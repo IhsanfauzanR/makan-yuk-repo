@@ -249,7 +249,38 @@
         </div>
         <script type="module" src="/src/admin/ui_kelolavoucher.js"></script>
 
+        <script>
+          // Ambil semua tombol tab
+            const tabButtons = document.querySelectorAll(".tab-btn");
+          // Ambil semua konten tab
+            const tabContents = document.querySelectorAll(".tab-content");
 
+            tabButtons.forEach(btn => {
+              btn.addEventListener("click", () => {
+                const tabTarget = btn.getAttribute("data-tab");
+
+          // Hilangkan style aktif dari semua tombol
+            tabButtons.forEach(b => {
+              b.classList.remove("border-primary", "text-primary");
+              b.classList.add("border-transparent", "text-text-light");
+            });
+
+          // Aktifkan tombol yang diklik
+            btn.classList.remove("text-text-light");
+            btn.classList.add("border-primary", "text-primary");
+
+          // Sembunyikan semua konten
+            tabContents.forEach(content => {
+            content.classList.add("hidden");
+          });
+
+          // Tampilkan konten sesuai tab yang diklik
+            document.querySelector(`.tab-content[data-content="${tabTarget}"]`)
+              .classList.remove("hidden");
+            });
+          });
+        </script>
+        
 
 </body>
 
