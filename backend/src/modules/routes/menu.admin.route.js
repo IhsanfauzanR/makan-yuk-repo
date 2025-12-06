@@ -21,10 +21,10 @@ router.use(authAdmin);
 router.get("/", getMenu);
 router.get("/:id", getMenuDetail);
 
-// CREATE menu
+// CREATE menu (form-data)
 router.post("/", uploadMenu.single("foto"), addMenu);
 
-// UPDATE menu
+// UPDATE menu (bisa update foto/teks)
 router.put("/:id", uploadMenu.single("foto"), editMenu);
 
 // DELETE menu

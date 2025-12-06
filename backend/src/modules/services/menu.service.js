@@ -1,5 +1,3 @@
-// src/modules/services/menu.service.js
-
 import {
   findAllMenu,
   findMenuById,

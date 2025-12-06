@@ -1,7 +1,4 @@
 // src/modules/repositories/menu.repository.js
-
-import fs from "fs";
-import path from "path";
 import prisma from "../../db/index.js";
 
 // GET ALL MENU
@@ -52,60 +49,46 @@ const createMenu = async (data) => {
 };
 
 // UPDATE MENU + HANDLE MEDIA
-const updateMenu = async (menuId, menuData) => {
-  // Update data menu utama
+const updateMenu = async (id, data) => {
+  const menuId = Number(id);
+
   await prisma.menu.update({
-    where: { id: Number(menuId) },
+    where: { id: menuId },
     data: {
-      nama_menu: menuData.nama_menu,
-      deskripsi: menuData.deskripsi,
-      harga: menuData.harga,
-      is_terfavorit: menuData.is_terfavorit,
-      admin_id: menuData.admin_id ? Number(menuData.admin_id) : undefined,
-      kategori_id: menuData.kategori_id ? Number(menuData.kategori_id) : undefined,
+      nama_menu: data.nama_menu,
+      deskripsi: data.deskripsi,
+      harga: Number(data.harga),
+      is_terfavorit: data.is_terfavorit === "true",
+      admin_id: data.admin_id,
+      kategori_id: Number(data.kategori_id),
     },
   });
 
-  // Jika ada foto baru
-  if (menuData.foto) {
+  // Jika ada gambar baru
+  if (data.foto) {
     const existingMedia = await prisma.media.findFirst({
-      where: { menu_id: Number(menuId) },
+      where: { menu_id: menuId },
     });
 
     if (existingMedia) {
-      // HAPUS FILE LAMA dari folder uploads/menu
-      const oldFilePath = path.join(
-        "uploads/menu",
-        path.basename(existingMedia.url)
-      );
-
-      if (fs.existsSync(oldFilePath)) {
-        fs.unlinkSync(oldFilePath); // hapus fisik file
-      }
-
-      // UPDATE media dengan foto baru
       await prisma.media.update({
         where: { id: existingMedia.id },
         data: {
-          url: `/uploads/menu/${menuData.foto}`,
+          url: `/uploads/menu/${data.foto}`,
         },
       });
     } else {
-      // Jika belum punya media, buat baru
       await prisma.media.create({
         data: {
-          menu_id: Number(menuId),
-          url: `/uploads/menu/${menuData.foto}`,
+          menu_id: menuId,
+          url: `/uploads/menu/${data.foto}`,
           tipe: "gambar",
         },
       });
     }
   }
 
-  return await prisma.menu.findUnique({
-    where: { id: Number(menuId) },
-    include: { media: true, kategori: true, admin: true },
-  });
+  return await findMenuById(menuId);
 };
 
 // DELETE MENU + MEDIA
