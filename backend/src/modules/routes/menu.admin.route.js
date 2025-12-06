@@ -1,7 +1,9 @@
-// src/modules/routes/menu.route.js
+// src/modules/routes/menu.admin.route.js
 
 import express from "express";
+import authAdmin from "../../middleware/authAdmin.middleware.js";
 import uploadMenu from "../../middleware/uploadMenu.middleware.js";
+
 import {
   getMenu,
   getMenuDetail,
@@ -12,17 +14,20 @@ import {
 
 const router = express.Router();
 
-// GET ALL & DETAIL
+// Semua route admin butuh login
+router.use(authAdmin);
+
+// GET
 router.get("/", getMenu);
 router.get("/:id", getMenuDetail);
 
-// CREATE MENU (dengan foto opsional)
+// CREATE menu
 router.post("/", uploadMenu.single("foto"), addMenu);
 
-// UPDATE MENU (bisa tanpa foto atau dengan foto)
+// UPDATE menu
 router.put("/:id", uploadMenu.single("foto"), editMenu);
 
-// DELETE MENU
+// DELETE menu
 router.delete("/:id", deleteMenu);
 
 export default router;

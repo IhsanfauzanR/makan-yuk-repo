@@ -9,41 +9,37 @@ import {
 } from "../repositories/menu.repository.js";
 
 const getAllMenu = async () => {
-  const menu = await findAllMenu();
-  return menu;
+  return await findAllMenu();
 };
 
-const getMenuById = async (menuId) => {
-  const menu = await findMenuById(menuId);
+const getMenuById = async (id) => {
+  const menu = await findMenuById(id);
   if (!menu) throw new Error("Menu tidak ditemukan");
   return menu;
 };
 
-const createMenuService = async (menuData) => {
-  const menu = await createMenu(menuData);
-  return menu;
+const createMenuService = async (data) => {
+  return await createMenu(data);
 };
 
-const updateMenuService = async (menuId, menuData) => {
-  const existing = await findMenuById(menuId);
-  if (!existing) {
+const updateMenuService = async (id, data) => {
+  const exist = await findMenuById(id);
+  if (!exist) {
     const err = new Error("Menu tidak ditemukan");
     err.code = "NOT_FOUND";
     throw err;
   }
-
-  return await updateMenu(menuId, menuData);
+  return await updateMenu(id, data);
 };
 
-const deleteMenuService = async (menuId) => {
-  const existing = await findMenuById(menuId);
-  if (!existing) {
+const deleteMenuService = async (id) => {
+  const exist = await findMenuById(id);
+  if (!exist) {
     const err = new Error("Menu tidak ditemukan");
     err.code = "NOT_FOUND";
     throw err;
   }
-
-  return await deleteMenu(menuId);
+  return await deleteMenu(id);
 };
 
 export {

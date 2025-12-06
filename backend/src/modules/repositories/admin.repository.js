@@ -1,3 +1,4 @@
+// src/modules/repositories/admin.repository.js
 // Folder ini khusus buat ngatur query database
 
 import prisma from "../../db/index.js";
@@ -12,6 +13,16 @@ const findAdminById = async (adminId) => {
   const admin = await prisma.admin.findUnique({
     where: {
       id: adminId,
+    },
+  });
+
+  return admin;
+};
+
+const findAdminByEmail = async (email) => {
+  const admin = await prisma.admin.findFirst({
+    where: {
+      email,
     },
   });
 
@@ -53,4 +64,11 @@ const deleteAdmin = async (adminId) => {
   });
 };
 
-export { findAllAdmin, findAdminById, insertAdmin, deleteAdmin, editAdminById };
+export {
+  findAllAdmin,
+  findAdminById,
+  findAdminByEmail,
+  insertAdmin,
+  deleteAdmin,
+  editAdminById,
+};

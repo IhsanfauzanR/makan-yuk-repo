@@ -22,20 +22,27 @@ const getMenuDetail = async (req, res) => {
     const data = await getMenuById(Number(req.params.id));
     res.json({ status: true, data });
   } catch (error) {
-    res.status(404).json({ status: false, message: "Menu tidak ditemukan" });
+    res.status(404).json({ status: false, message: error.message });
   }
 };
 
 const addMenu = async (req, res) => {
   try {
-    const filename = req.file?.filename;
+    const adminId = req.adminId;
 
-    const data = await createMenuService({
+    const payload = {
       ...req.body,
-      foto: filename,
-    });
+      admin_id: adminId,
+      foto: req.file?.filename || null,
+    };
 
-    res.status(201).json({ status: true, data });
+    const data = await createMenuService(payload);
+
+    res.status(201).json({
+      status: true,
+      message: "Menu berhasil dibuat",
+      data,
+    });
   } catch (error) {
     res.status(400).json({ status: false, message: error.message });
   }
@@ -43,18 +50,20 @@ const addMenu = async (req, res) => {
 
 const editMenu = async (req, res) => {
   try {
-    const filePath = req.file ? req.file.filename : null;
-
-    const data = await updateMenuService(Number(req.params.id), {
+    const payload = {
       ...req.body,
-      foto: filePath,
-    });
+      admin_id: req.adminId,
+      foto: req.file?.filename || null,
+    };
 
-    res.json({ status: true, data });
+    const data = await updateMenuService(Number(req.params.id), payload);
+
+    res.json({
+      status: true,
+      message: "Menu berhasil diperbarui",
+      data,
+    });
   } catch (error) {
-    if (error.code === "NOT_FOUND") {
-      return res.status(404).json({ status: false, message: error.message });
-    }
     res.status(400).json({ status: false, message: error.message });
   }
 };
@@ -62,11 +71,12 @@ const editMenu = async (req, res) => {
 const deleteMenu = async (req, res) => {
   try {
     await deleteMenuService(Number(req.params.id));
-    res.json({ status: true, message: "Menu berhasil dihapus" });
+
+    res.json({
+      status: true,
+      message: "Menu berhasil dihapus",
+    });
   } catch (error) {
-    if (error.code === "NOT_FOUND") {
-      return res.status(404).json({ status: false, message: error.message });
-    }
     res.status(400).json({ status: false, message: error.message });
   }
 };

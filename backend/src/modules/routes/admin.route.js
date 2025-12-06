@@ -1,3 +1,4 @@
+// src/modules/routes/admin.route.js
 // folder ini khusus buat ngatur routingan
 
 import express from "express";
@@ -6,13 +7,19 @@ import {
   deleteAdminByIdController,
   getAdminByIdController,
   getAllAdminController,
+  loginAdminController,
 } from "../controllers/admin.controller.js";
+
 const router = express.Router();
 
 router.get("/", getAllAdminController);
-router.get("/:adminId", getAdminByIdController);
 router.post("/", createAdminController);
-// router.patch("/:adminId",  )
-router.delete("/:adminId", deleteAdminByIdController)
+
+// login
+router.post("/login", loginAdminController);
+
+// dynamic routes
+router.get("/:adminId", getAdminByIdController);
+router.delete("/:adminId", deleteAdminByIdController);
 
 export default router;
