@@ -30,11 +30,18 @@ const addMenu = async (req, res) => {
   try {
     const adminId = req.adminId;
 
-    const payload = {
+    let payload = {
       ...req.body,
       admin_id: adminId,
       foto: req.file?.filename || null,
     };
+
+    // KONVERSI BOOLEAN
+    if (payload.is_terfavorit !== undefined) {
+      payload.is_terfavorit =
+        payload.is_terfavorit === "true" ||
+        payload.is_terfavorit === true;
+    }
 
     const data = await createMenuService(payload);
 
@@ -56,15 +63,23 @@ const editMenu = async (req, res) => {
       foto: req.file?.filename || null,
     };
 
-    const data = await updateMenuService(Number(req.params.id), payload);
+    // convert string → boolean
+    if (payload.is_terfavorit !== undefined) {
+      payload.is_terfavorit =
+        payload.is_terfavorit === "true" ||
+        payload.is_terfavorit === true;  // untuk jaga2
+    }
+
+    const updated = await updateMenuService(Number(req.params.id), payload);
 
     res.json({
       status: true,
       message: "Menu berhasil diperbarui",
-      data,
+      data: updated,
     });
-  } catch (error) {
-    res.status(400).json({ status: false, message: error.message });
+
+  } catch (err) {
+    res.status(400).json({ status: false, message: err.message });
   }
 };
 

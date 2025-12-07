@@ -14,7 +14,7 @@ import {
 
 const router = express.Router();
 
-// Semua route admin butuh login
+// protect all admin menu routes
 router.use(authAdmin);
 
 // GET
@@ -24,7 +24,7 @@ router.get("/:id", getMenuDetail);
 // CREATE menu (form-data)
 router.post("/", uploadMenu.single("foto"), addMenu);
 
-// UPDATE menu (bisa update foto/teks)
+// UPDATE menu (form-data, foto optional)
 router.put("/:id", uploadMenu.single("foto"), editMenu);
 
 // DELETE menu

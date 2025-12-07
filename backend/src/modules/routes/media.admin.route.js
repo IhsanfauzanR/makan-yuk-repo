@@ -1,8 +1,7 @@
-// src/modules/routes/media.admin.route.js
-
+// src/modules/routes/media.user.route.js
 import express from "express";
-import uploadMedia from "../../middleware/uploadMedia.middleware.js";
 import authAdmin from "../../middleware/authAdmin.middleware.js";
+
 import {
   getMedia,
   getMediaDetail,
@@ -13,20 +12,19 @@ import {
 
 const router = express.Router();
 
-// protect admin media routes
 router.use(authAdmin);
 
-// GET all media
+// GET
 router.get("/", getMedia);
 router.get("/:id", getMediaDetail);
 
-// CREATE media
-router.post("/", uploadMedia.single("file"), addMedia);
+// CREATE (no file upload)
+router.post("/", addMedia);
 
-// UPDATE media
-router.put("/:id", uploadMedia.single("file"), editMedia);
+// UPDATE
+router.put("/:id", editMedia);
 
-// DELETE media
+// DELETE
 router.delete("/:id", deleteMedia);
 
 export default router;
