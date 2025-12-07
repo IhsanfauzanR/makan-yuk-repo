@@ -155,15 +155,19 @@
                       <p class="text-[#897561] text-sm">Active</p>
                     </div>
 
-                    <p class="text-[#181411] dark:text-white text-lg font-bold">Weekend Special</p>
+                    <p id="active-voucher-name" class="text-[#181411] dark:text-white text-lg font-bold">
+                      Weekend Special
+                    </p>
 
-                    <div class="flex items-end justify-between gap-3">
-                      <div class="flex flex-col">
-                        <p class="text-primary text-lg font-bold">20% Off</p>
-                        <p class="text-[#897561] text-sm">Valid 2023-10-27 to 2023-10-29 • Min purchase $50</p>
-                      </div>
+                  <div class="flex items-end justify-between gap-3">
+                    <div class="flex flex-col">
+                      <p id="active-voucher-discount" class="text-primary text-lg font-bold">20% Off</p>
+                      <p id="active-voucher-date" class="text-[#897561] text-sm">
+                        Valid 2023-10-27 to 2023-10-29 • Min purchase $50
+                      </p>
+                  </div>
 
-                      <button class="h-10 px-4 bg-primary text-white rounded-lg hover:bg-opacity-90">
+                      <button id="btn-edit" class="h-10 px-4 bg-primary text-white rounded-lg hover:bg-opacity-90">
                         Edit
                       </button>
                     </div>
@@ -199,11 +203,11 @@
                         <p class="text-[#897561] text-sm">Valid 2023-11-01 to 2023-11-15 • Dine-in only</p>
                       </div>
 
-                      <button disabled class="h-10 px-4 bg-gray-300 dark:bg-gray-600 text-gray-500 rounded-lg">
+                      <button id="btn-upcoming-details" 
+                        class="h-10 px-4 bg-orange-400 text-white rounded-lg hover:bg-opacity-90">
                         View Details
                       </button>
                     </div>
-
                   </div>
                 </div>
               </div>
@@ -235,11 +239,11 @@
                         <p class="text-[#897561] text-sm">Expired on 2023-10-20</p>
                       </div>
 
-                      <button disabled class="h-10 px-4 bg-gray-300 dark:bg-gray-600 text-gray-500 rounded-lg">
+                      <button id="btn-expired-details"
+                        class="h-10 px-4 bg-gray-500 text-white rounded-lg hover:bg-opacity-90">
                         View Details
                       </button>
                     </div>
-
                   </div>
                 </div>
               </div>
@@ -248,6 +252,8 @@
           </div>
         </div>
         <script type="module" src="/src/admin/ui_kelolavoucher.js"></script>
+
+        
 
         <script>
           // Ambil semua tombol tab
@@ -281,7 +287,96 @@
           });
         </script>
         
+        <!-- Modal Edit -->
+        <div id="modal-edit" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50">
+          <div class="bg-white dark:bg-background-dark p-6 rounded-lg w-96 shadow-lg">
+            <h2 class="text-xl font-bold mb-4">Edit Voucher</h2>
+
+            <label class="text-sm">Nama Voucher</label>
+            <input id="edit-name" type="text" class="w-full border p-2 rounded mb-3" placeholder="Weekend Special">
+
+            <label class="text-sm">Diskon</label>
+            <input id="edit-discount" type="text" class="w-full border p-2 rounded mb-3" placeholder="20%">
+
+            <label class="text-sm">Tanggal Mulai</label>
+            <input id="edit-start" type="date" class="w-full border p-2 rounded mb-3">
+
+            <label class="text-sm">Tanggal Berakhir</label>
+            <input id="edit-end" type="date" class="w-full border p-2 rounded mb-3">
+
+          <div class="flex gap-3 mt-4">
+            <button id="save-edit"
+              class="w-1/2 bg-secondary text-white p-2 rounded-lg hover:bg-opacity-90">Save</button>
+            <button id="close-edit"
+              class="w-1/2 bg-gray-600 text-white p-2 rounded-lg hover:bg-opacity-90">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal View Details -->
+      <div id="modal-details" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-50">
+        <div class="bg-white dark:bg-background-dark p-6 rounded-lg w-96 shadow-lg">
+          <h2 class="text-xl font-bold mb-4">Voucher Details</h2>
+
+          <p class="text-sm mb-2"><strong>Nama:</strong> Lunch Deal</p>
+          <p class="text-sm mb-2"><strong>Promo:</strong> Free Drink</p>
+          <p class="text-sm mb-2"><strong>Periode:</strong> 2023-11-01 - 2023-11-15</p>
+
+        <button id="close-details"
+          class="mt-3 w-full bg-gray-600 text-white p-2 rounded-lg hover:bg-opacity-90">Close</button>
+        </div>
+      </div>
+
+      <!-- Modal Edit -->
+      <div id="modal-edit">...</div>
+
+      <!-- Modal View Details -->
+      <div id="modal-details">...</div>
+
+      <!-- SCRIPT HARUS ADA DI BAWAH INI -->
+      <script>
+        const btnEdit = document.getElementById("btn-edit");
+        const btnUpcomingDetails = document.getElementById("btn-upcoming-details");
+        const btnExpiredDetails = document.getElementById("btn-expired-details");
+
+        const modalEdit = document.getElementById("modal-edit");
+        const modalDetails = document.getElementById("modal-details");
+
+        const closeEdit = document.getElementById("close-edit");
+        const closeDetails = document.getElementById("close-details");
+
+        if (btnEdit) btnEdit.addEventListener("click", () => modalEdit.classList.remove("hidden"));
+        if (btnUpcomingDetails) btnUpcomingDetails.addEventListener("click", () => modalDetails.classList.remove("hidden"));
+        if (btnExpiredDetails) btnExpiredDetails.addEventListener("click", () => modalDetails.classList.remove("hidden"));
+
+        closeEdit.addEventListener("click", () => modalEdit.classList.add("hidden"));
+        closeDetails.addEventListener("click", () => modalDetails.classList.add("hidden"));
+
+      // SAVE BUTTON HANDLER
+      document.getElementById("save-edit").addEventListener("click", () => {
+
+        const updatedVoucher = {
+          name: document.getElementById("edit-name").value,
+          discount: document.getElementById("edit-discount").value,
+          start: document.getElementById("edit-start").value,
+          end: document.getElementById("edit-end").value
+        };
+
+      // ================================
+      // UPDATE TEXT DI "ACTIVE" AUTOMATIS
+      // ================================
+
+      document.getElementById("active-voucher-name").textContent = updatedVoucher.name;
+      document.getElementById("active-voucher-discount").textContent = updatedVoucher.discount;
+
+      document.getElementById("active-voucher-date").textContent =
+        `Valid ${updatedVoucher.start} to ${updatedVoucher.end} • Min purchase $50`;
+
+      // Tutup modal
+      modalEdit.classList.add("hidden");
+    });
+</script>
 
 </body>
 
-</html>
+</html> 
