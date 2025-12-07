@@ -1,36 +1,22 @@
-const popupAd = document.getElementById('popup-ad');
-        const closePopupButton = document.getElementById('close-popup');
+const popupAd = document.getElementById("popup-ad");
+const closePopup = document.getElementById("close-popup");
 
-        // Show popup on first visit
-        if (!sessionStorage.getItem('visited')) {
-            popupAd.classList.remove('opacity-0', 'pointer-events-none');
-            popupAd.querySelector('div').classList.remove('scale-95');
-            sessionStorage.setItem('visited', 'true');
-        } else {
-            popupAd.classList.add('opacity-0', 'pointer-events-none');
-        }
+// POPUP muncul
+if (!sessionStorage.getItem("visited")) {
+    popupAd.classList.remove("opacity-0", "pointer-events-none");
+    popupAd.querySelector("div").classList.remove("scale-95");
+    sessionStorage.setItem("visited", "true");
+}
 
-        // Close popup
-        closePopupButton.addEventListener('click', () => {
-            popupAd.classList.add('opacity-0');
-            popupAd.querySelector('div').classList.add('scale-95');
-            setTimeout(() => {
-                popupAd.classList.add('pointer-events-none');
-            }, 300);
-        });
+// Tombol close
+closePopup.addEventListener("click", () => {
+    popupAd.classList.add("opacity-0", "pointer-events-none");
+    popupAd.querySelector("div").classList.add("scale-95");
+});
 
-        // Close popup when clicking outside
-        popupAd.addEventListener('click', (e) => {
-            if (e.target === popupAd) {
-                closePopupButton.click();
-            }
-        });
-
-        document.getElementById("loginBtn").addEventListener("click", function () {
-            window.location.href = "login.html";
-        });
-
-        // Explore Menu
-        document.getElementById("ExploreMenuBtn").addEventListener("click", function () {
-            window.location.href = "menu_page.html";
-        });
+// Klik luar popup menutup
+popupAd.addEventListener("click", (e) => {
+    if (e.target === popupAd) {
+        closePopup.click();
+    }
+});
