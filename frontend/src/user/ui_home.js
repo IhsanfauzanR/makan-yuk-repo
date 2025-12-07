@@ -20,3 +20,8 @@ popupAd.addEventListener("click", (e) => {
         closePopup.click();
     }
 });
+
+document.getElementById("ExploreMenuBtn").addEventListener("click", () => {
+    window.location.href = "menu_page.html";
+});
+
