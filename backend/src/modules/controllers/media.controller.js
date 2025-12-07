@@ -1,3 +1,5 @@
+// src/modules/controllers/media.controller.js
+
 import {
   getAllMediaService,
   getMediaByIdService,

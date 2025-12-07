@@ -36,7 +36,7 @@ const addMenu = async (req, res) => {
       foto: req.file?.filename || null,
     };
 
-    // KONVERSI BOOLEAN
+    // Konversi Boolean
     if (payload.is_terfavorit !== undefined) {
       payload.is_terfavorit =
         payload.is_terfavorit === "true" ||
@@ -63,7 +63,7 @@ const editMenu = async (req, res) => {
       foto: req.file?.filename || null,
     };
 
-    // convert string → boolean
+    // Konversi Boolean
     if (payload.is_terfavorit !== undefined) {
       payload.is_terfavorit =
         payload.is_terfavorit === "true" ||

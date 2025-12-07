@@ -5,14 +5,14 @@ import fs from "fs";
 
 const MENU_PATH = "uploads/menu/";
 
-// ========== GET ALL ==========
+// GET ALL MENU
 const findAllMenu = async () => {
   return await prisma.menu.findMany({
     include: { kategori: true, media: true, admin: true },
   });
 };
 
-// ========== GET BY ID ==========
+// GET BY ID
 const findMenuById = async (id) => {
   return await prisma.menu.findUnique({
     where: { id: Number(id) },
@@ -20,7 +20,7 @@ const findMenuById = async (id) => {
   });
 };
 
-// ========== CREATE MENU ==========
+// CREATE MENU
 const createMenu = async (data) => {
   return await prisma.menu.create({
     data: {
@@ -43,7 +43,7 @@ const createMenu = async (data) => {
   });
 };
 
-// ========== UPDATE MENU ==========
+// UPDATE MENU
 const updateMenu = async (id, data) => {
   const menuId = Number(id);
 
@@ -95,7 +95,7 @@ const updateMenu = async (id, data) => {
   return await findMenuById(menuId);
 };
 
-// ========== DELETE MENU ==========
+// DELETE MENU 
 const deleteMenu = async (id) => {
   const menuId = Number(id);
 

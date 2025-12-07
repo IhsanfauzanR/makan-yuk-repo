@@ -1,3 +1,5 @@
+// src/modules/repositories/media.repository.js
+
 import prisma from "../../db/index.js";
 
 const findAllMedia = async () => {
