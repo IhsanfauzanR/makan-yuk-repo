@@ -297,6 +297,95 @@
     });
   </script>     
 
+<script>
+  // Ambil semua tombol tab dan kontennya
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+
+      // Hapus class aktif dari semua tombol
+      tabButtons.forEach(b => {
+        b.classList.remove('border-b-primary', 'text-primary');
+        b.classList.add('border-b-transparent', 'text-[#896961]', 'dark:text-gray-400');
+      });
+
+      // Tambahkan class aktif pada tombol yang diklik
+      btn.classList.add('border-b-primary', 'text-primary');
+      btn.classList.remove('border-b-transparent', 'text-[#896961]', 'dark:text-gray-400');
+
+      // Tampilkan konten sesuai tab
+      tabContents.forEach(content => {
+        if(content.getAttribute('data-content') === target){
+          content.style.display = '';
+        } else {
+          content.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Set default tab (Aktif)
+  document.querySelector('.tab-btn[data-tab="active"]').click();
+</script>
+
+<script>
+  const inputLink = document.getElementById('inputLink');
+  const startDate = document.getElementById('startDate');
+  const endDate = document.getElementById('endDate');
+  const saveBtn = document.querySelector('.bg-primary\\/20'); // tombol Simpan
+  const activeTbody = document.querySelector('tbody[data-content="active"]');
+
+  saveBtn.addEventListener('click', () => {
+    const title = inputTitle.value.trim();
+    const desc = inputDesc.value.trim();
+    const link = inputLink.value.trim() || "#";
+    const start = startDate.value;
+    const end = endDate.value;
+
+    if (!title || !desc || !start || !end) {
+      alert("Lengkapi semua field sebelum menyimpan!");
+      return;
+    }
+
+    // Gunakan gambar preview sebagai thumbnail
+    const bgImage = previewImage.style.backgroundImage;
+
+    // Buat elemen <tr> baru
+    const tr = document.createElement('tr');
+    tr.classList.add('border-t', 'border-[#e6dddb]', 'dark:border-[#3a2b27]');
+    tr.innerHTML = `
+      <td class="px-4 py-2">
+        <div class="bg-center bg-cover rounded-lg w-10 h-10" style="${bgImage}"></div>
+      </td>
+      <td class="px-4 py-2 text-sm">${title}</td>
+      <td class="px-4 py-2 text-sm">${start} - ${end}</td>
+      <td class="px-4 py-2">
+        <button class="min-w-[84px] h-8 px-4 rounded-full bg-green-100 text-green-800 text-sm font-medium">Aktif</button>
+      </td>
+      <td class="px-4 py-2 text-sm font-bold">
+        <a href="${link}" target="_blank" class="hover:text-primary">Lihat Promo</a>
+      </td>
+    `;
+
+    // Tambahkan <tr> ke tabel Aktif
+    activeTbody.appendChild(tr);
+
+    // Reset form
+    inputTitle.value = '';
+    inputDesc.value = '';
+    inputLink.value = '';
+    startDate.value = '';
+    endDate.value = '';
+    previewTitle.textContent = 'Judul Banner';
+    previewDesc.textContent = 'Deskripsi banner akan tampil di sini.';
+    previewImage.style.backgroundImage = "url('https://via.placeholder.com/600x200')";
+  });
+</script>
+
+
       <script type="module" src="/src/admin/ui_kelolabanner.js"></script>
 
 </body>
