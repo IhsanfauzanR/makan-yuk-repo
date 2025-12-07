@@ -31,7 +31,7 @@
                         display: ["Work Sans", "sans-serif"],
                     },
                     backgroundImage: {
-                        "hero": "linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFGADGHxqHM0RjG6TpNOSCcKVJCLqd7-rtw54uA4ytPozkI-mO1aR2mA6dBLnx5JjGMhQyqyZpqbSE7coHlWV7mezqaJhXatiIzTPisV-gUDQn_IWljQammAB0x_kXzeTK-AfuJL7agonPZplSKx4ViT4rtpIdd4_v7nggYzVnOu-1YqMO9GiYriJPaG7-xIfuwasKrXwlMlTVqtc0WGMxIg3nEarQOSPz8Rgz91FX-eRo4GpuBRMs_EFecPJb0-f787KFq375dd0')",
+                        "hero": "linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.35)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFGADGHxqHM0RjG6TpNOSCcKVJCLqd7-rtw54uA4ytPozkI-mO1aR2mA6dBLnx5JjGMhQyqyZpqbSE7coHlWV7mezqaJhXatiIzTPisV-gUDQn_IWljQammAB0x_kXzeTK-AfuJL7agonPZplSKx4ViT4rtpIdd4_v7nggYzVnOu-1YqMO9GiYriJPaG7-xIfuwasKrXwlMlTVqtc0WGMxIg3nEarQOSPz8Rgz91FX-eRo4GpuBRMs_EFecPJb0-f787KFq375dd0')",
 
                         "menu-1": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCg7H3Ay56ybsRv5Fo4JBZHguOQNE79obsdscj4weUmJIT6dv0e8sFJoNY_t5_I8w3gf6rn7wz4f7siF_1gX8Rrzar-AwPpj6KqPfXfqC1opS8LRu1-8RzLDlWPlQYsGM4wM05-KPrBRMlnX0jCe4khadwShUksY29FcPRPLLs5YjQAp9U2COttA2CWTbFtRUIGdtqexyMmcnIMWUsvpy3cDQ2DLIVOz8Qa8Wm_M09xaI6P1_qP_vo4wtNFK0tdR3e1ZIb-uaS_8uU')"
                     }
@@ -66,15 +66,25 @@
 
     <main class="pt-20">
 
-        <section
-            class="h-[560px] bg-hero bg-cover bg-center flex flex-col items-center justify-center text-white text-center gap-5">
-            <h1 class="text-5xl font-black">Gourmet Grove</h1>
-            <p class="text-xl">Experience Authentic Flavors</p>
+        <section class="h-[560px] bg-hero bg-cover bg-center rounded-3xl mx-4 md:mx-10 mt-2 
+         flex flex-col items-center justify-center text-white text-center gap-5
+         relative overflow-hidden">
 
-            <button id="ExploreMenuBtn" class="h-12 px-5 bg-primary rounded-lg font-bold">
-                Explore Our Menu
-            </button>
+            <div class="absolute inset-0 bg-black/10 backdrop-blur-[1px]"></div>
+
+            <!-- Isi Hero -->
+            <div class="relative z-10">
+                <h1 class="text-5xl font-black drop-shadow-lg">Gourmet Grove</h1>
+                <p class="text-xl drop-shadow-md">Experience Authentic Flavors</p>
+
+                <button id="ExploreMenuBtn"
+                    class="h-12 mt-4 px-5 bg-primary rounded-lg font-bold text-white shadow-md hover:shadow-lg transition">
+                    Explore Our Menu
+                </button>
+            </div>
+
         </section>
+
 
         <!-- BEST SELLER -->
         <h3 class="text-3xl font-bold text-center mt-12">Best Seller</h3>
