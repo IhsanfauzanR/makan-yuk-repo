@@ -410,12 +410,115 @@
       const tambahBtn = document.getElementById('tambahPopUpIklan');
       if (tambahBtn) {
         tambahBtn.addEventListener('click', function () {
-          window.location.href = "popupformpopup.html";
+          // === TOMBOL TAMBAH POP UP: buka modal ===
+            (function () {
+              const tambahBtn = document.getElementById('tambahPopUpIklan');
+              const addModal = document.getElementById('addPopupModal');
+
+              const addTitle = document.getElementById('addTitle');
+              const addDesc = document.getElementById('addDesc');
+              const addImage = document.getElementById('addImage');
+
+              const addCancel = document.getElementById('addCancel');
+              const addSave = document.getElementById('addSave');
+
+          // Buka modal
+            tambahBtn.addEventListener('click', function () {
+              addModal.classList.remove('hidden');
+              addTitle.value = "";
+              addDesc.value = "";
+              addImage.value = "";
+              addTitle.focus();
+          });
+
+          // Tutup modal
+            addCancel.addEventListener('click', function () {
+              addModal.classList.add('hidden');
+          });
+
+          // Klik di luar modal = tutup
+            addModal.addEventListener('click', function (e) {
+              if (e.target === addModal) addModal.classList.add('hidden');
+          });
+
+          // Save → Tambahkan elemen popup baru
+            addSave.addEventListener('click', function () {
+              const title = addTitle.value.trim();
+              const desc = addDesc.value.trim();
+              const img = addImage.value.trim();
+
+              if (!title || !desc || !img) {
+                alert("Semua field wajib diisi!");
+                return;
+              }
+
+          // Buat elemen popup baru
+            const newItem = document.createElement('div');
+            newItem.className = "popup-item flex items-center p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg";
+            newItem.dataset.title = title;
+            newItem.dataset.desc = desc;
+
+            newItem.innerHTML = `
+              <img class="w-16 h-16 object-cover rounded-md mr-4" src="${img}" />
+              <div class="flex-grow">
+                <p class="font-semibold text-black dark:text-white">${title}</p>
+                <p class="text-sm text-gray-500 dark:text-gray-400">${desc}</p>
+              </div>
+                <div class="flex items-center gap-4">
+                  <label class="relative inline-flex items-center cursor-pointer">
+                  <input class="toggle-active sr-only" type="checkbox" />
+                <div class="w-11 h-6 bg-gray-200 dark:bg-gray-700 rounded-full peer-checked:bg-primary relative"></div>
+                <span class="ml-3 text-sm font-medium text-gray-500 dark:text-gray-400">Inactive</span>
+                  </label>
+                <button class="btn-edit p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                  <span class="material-symbols-outlined">edit</span>
+                </button>
+                  <button class="btn-delete p-2 rounded-full hover:bg-red-100 dark:hover:bg-red-900/50 text-red-500">
+                    <span class="material-symbols-outlined">delete</span>
+                  </button>
+                </div>
+              `;
+
+                document.getElementById("popupList").appendChild(newItem);
+
+                addModal.classList.add('hidden');
+              });
+            })();
         });
       }
     })();
   </script>
   <script type="module" src="/src/admin/ui_kelolaqrcode.js"></script>
+
+  <!-- Modal Tambah Pop Up Iklan -->
+  <div id="addPopupModal" class="fixed inset-0 hidden z-50 flex items-center justify-center bg-black/40">
+    <div class="bg-white dark:bg-background-dark rounded-lg p-6 w-full max-w-md">
+      <h3 class="text-lg font-bold mb-3">Tambah Pop Up Iklan</h3>
+
+    <div class="space-y-3">
+      <label class="block">
+        <span class="text-sm">Title</span>
+        <input id="addTitle" type="text" class="w-full border rounded p-2" />
+      </label>
+
+      <label class="block">
+        <span class="text-sm">Description</span>
+        <input id="addDesc" type="text" class="w-full border rounded p-2" />
+      </label>
+
+      <label class="block">
+        <span class="text-sm">Image URL</span>
+        <input id="addImage" type="text" class="w-full border rounded p-2" placeholder="https://..." />
+      </label>
+
+      <div class="flex justify-end gap-3 pt-4">
+        <button id="addCancel" class="px-4 py-2 bg-gray-200 rounded">Cancel</button>
+        <button id="addSave" class="px-4 py-2 bg-primary text-white rounded">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 </body>
 </html>
