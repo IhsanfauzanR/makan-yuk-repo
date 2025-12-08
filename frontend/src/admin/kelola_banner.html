@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-
 <html class="light" lang="en">
 
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>Restaurant kelola Banner</title>
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&amp;display=swap"
+  <title>Restaurant Kelola Banner</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&display=swap"
     rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
@@ -16,8 +17,8 @@
       theme: {
         extend: {
           colors: {
-            "primary": "#2F4858",
-            "secondary": "#FF7B00",
+            primary: "#2F4858",
+            secondary: "#FF7B00",
             "background-light": "#F5F5F5",
             "background-dark": "#1a1a1a",
             "text-light": "#333333",
@@ -28,365 +29,329 @@
             "border-dark": "#444444"
           },
           fontFamily: {
-            "display": ["Work Sans", "sans-serif"]
+            display: ["Work Sans", "sans-serif"]
           },
           borderRadius: {
-            "DEFAULT": "0.5rem",
-            "lg": "0.75rem",
-            "xl": "1rem",
-            "full": "9999px"
+            DEFAULT: "0.5rem",
+            lg: "0.75rem",
+            xl: "1rem",
+            full: "9999px"
           },
         },
       },
     }
   </script>
-  <link rel="stylesheet" href="/src/Styles/kelolabanner.css">
 
+  <link rel="stylesheet" href="/src/Styles/kelolabanner.css">
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
-  <div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
-    <div class="layout-container flex h-full grow flex-col">
-      <header
-        class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 md:px-10 lg:px-20 py-4 bg-white dark:bg-background-dark sticky top-0 z-10">
-        <div class="flex items-center gap-4 text-primary">
-          <span class="material-symbols-outlined text-3xl">restaurant_menu</span>
-          <h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">Restaurant Admin</h2>
+
+  <div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header
+      class="flex items-center justify-between border-b border-border-light dark:border-border-dark px-6 md:px-10 lg:px-20 py-4 bg-white dark:bg-background-dark sticky top-0 z-10">
+
+      <div class="flex items-center gap-4 text-primary">
+        <span class="material-symbols-outlined text-3xl">restaurant_menu</span>
+        <h2 class="text-xl font-bold tracking-[-0.015em]">Restaurant Admin</h2>
+      </div>
+
+      <div class="relative group">
+        <div class="bg-center bg-cover rounded-full size-10 cursor-pointer"
+          style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuDaZe1V7KBYCtm_AiLnVjKN2QQZZYBReGv2XsK6cG3qCFycXfxPoEk2GI_vrewUciHGh8nK36QiEaersvzao7F9R3nWaL6e1UhzW1tmnYzGz7u05Tr96WwhuPPYl_IJZn9PUECqhXAEHF1alSa1_doGi-toI24KnWYGgafwxJrKX43X30iLZXiZBoE-VTmPdz-HbXDAYQz4ByTkBjavxapHufjcCXarRwfRTW9yat9rl5PjvdxX7mjgBgpB6FkyqIZ8qWZ_T2v1DGY');">
         </div>
 
-        <div class="flex items-center gap-4">
-          <div class="relative group">
-            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 cursor-pointer"
-              data-alt="User profile picture"
-              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDaZe1V7KBYCtm_AiLnVjKN2QQZZYBReGv2XsK6cG3qCFycXfxPoEk2GI_vrewUciHGh8nK36QiEaersvzao7F9R3nWaL6e1UhzW1tmnYzGz7u05Tr96WwhuPPYl_IJZn9PUECqhXAEHF1alSa1_doGi-toI24KnWYGgafwxJrKX43X30iLZXiZBoE-VTmPdz-HbXDAYQz4ByTkBjavxapHufjcCXarRwfRTW9yat9rl5PjvdxX7mjgBgpB6FkyqIZ8qWZ_T2v1DGY");'>
-            </div>
-            <div
-              class="absolute right-0 mt-2 w-48 bg-white dark:bg-background-dark rounded-lg shadow-lg py-1 hidden group-hover:block">
-              <a class="block px-4 py-2 text-sm text-text-light dark:text-text-dark hover:bg-background-light dark:hover:bg-gray-700"
-                href="ProfilAdmin.html">Profile</a>
-              <a class="block px-4 py-2 text-sm text-red-500 hover:bg-background-light dark:hover:bg-gray-700"
-                href="home_page.html">Logout</a>
-            </div>
-          </div>
+        <div
+          class="absolute right-0 mt-2 w-48 bg-white dark:bg-background-dark rounded-lg shadow-lg py-1 hidden group-hover:block">
+          <a class="block px-4 py-2 text-sm hover:bg-background-light dark:hover:bg-gray-700"
+            href="ProfilAdmin.html">Profile</a>
+          <a class="block px-4 py-2 text-sm text-red-500 hover:bg-background-light dark:hover:bg-gray-700"
+            href="home_page.html">Logout</a>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <main class="flex-1 px-6 md:px-10 lg:px-20 py-8">
-        <div class="max-w-7xl mx-auto">
-          <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
-            <div class="flex flex-col gap-2">
-              <p class="text-3xl lg:text-4xl font-black leading-tight tracking-[-0.033em]">Selamat Datang, Admin!</p>
-            </div>
+    <!-- NAV TABS -->
+    <nav class="flex justify-center gap-8 border-b border-border-light dark:border-border-dark px-6 md:px-10 lg:px-20 py-4 bg-white dark:bg-background-dark">
+      <a class="text-sm font-medium" href="admin_dashboard.html">Kelola Menu</a>
+      <a class="text-sm font-medium" href="kelola_kategori.html">Kelola Kategori</a>
+      <a class="text-sm font-medium" href="kelola_voucher.html">Kelola Voucher</a>
+      <a class="text-primary text-sm font-bold" href="kelola_banner.html">Kelola Banner</a>
+      <a class="text-sm font-medium" href="kelola_qr_code.html">Kelola QR Code & Pop Up</a>
+    </nav>
 
-          </div>
-          <header
-            class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 md:px-10 lg:px-20 py-4 bg-white dark:bg-background-dark sticky top-0 z-10">
-            <nav class="hidden md:flex flex-1 justify-center gap-8">
-              <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
-                href="admin_dashboard.html">Kelola Menu</a>
-              <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
-                href="kelola_kategori.html">Kelola
-                kategori</a>
-              <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
-                href="kelola_voucher.html">Kelola
-                Voucher</a>
-              <a class="text-primary text-sm font-bold" href="kelola_banner.html">Kelola Banner</a>
-              <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
-                href="kelola_qr_code.html">Kelola QR Code
-                & Pop Up</a>
-            </nav>
-          </header>
-        </div>
-      </main>
-    </div>
+    <main class="flex-1 px-4 md:px-10 lg:px-20 py-8 max-w-6xl mx-auto">
 
-    <div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
-      <div class="layout-container flex h-full grow flex-col">
-          <div class="px-4 flex flex-1 justify-center pt-1 pb-3">
-          <!-- ubah py-4 jadi pt-2 pb-4 -->
-            <div class="layout-content-container flex flex-col w-full max-w-[800px] mx-auto mt-[-15px]">
-            <!-- ubah mt-[-5px] jadi mt-[-10px] biar lebih naik -->
-            <div class="flex flex-wrap justify-between gap-3 p-4">
-              <div class="flex min-w-72 flex-col gap-3">
-                <p class="text-[#181411] dark:text-white text-3xl font-black leading-tight tracking-[-0.025em]">
-                  Kelola Banner
-                </p>
-              </div>
-            </div>
+      <h1 class="text-3xl font-black mb-6">Kelola Banner</h1>
 
+      <!-- TABS BAR -->
+      <div class="flex border-b border-[#e6dddb] dark:border-[#3a2b27] gap-8 mb-4">
+        <a data-tab="active"
+          class="tab-btn border-b-[3px] border-b-primary text-primary pb-3 pt-4 cursor-pointer">
+          <p class="text-sm font-bold">Aktif</p>
+        </a>
 
-            <!-- Tabs -->
-            <div class="pb-3 mt-2 px-6 md:px-10 lg:px-20">
-              <div class="flex border-b border-[#e6dddb] dark:border-b-[#3a2b27] gap-8">
-                <a data-tab="active"
-                  class="tab-btn flex flex-col items-center justify-center border-b-[3px] border-b-primary text-primary pb-[13px] pt-4 cursor-pointer">
-                  <p class="text-sm font-bold">Aktif</p>
-                </a>
+        <a data-tab="archive"
+          class="tab-btn border-b-[3px] border-b-transparent text-[#896961] dark:text-gray-400 pb-3 pt-4 cursor-pointer">
+          <p class="text-sm font-bold">Arsip</p>
+        </a>
+      </div>
 
-                <a data-tab="archive"
-                  class="tab-btn flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-[#896961] dark:text-gray-400 pb-[13px] pt-4 cursor-pointer">
-                  <p class="text-sm font-bold">Arsip</p>
-                </a>
+      <!-- TABLE -->
+      <div class="border rounded-lg overflow-hidden">
+        <table class="w-full">
+          <thead>
+            <tr class="bg-white dark:bg-[#2e1e1a]">
+              <th class="px-4 py-3 text-left text-sm font-medium">Banner</th>
+              <th class="px-4 py-3 text-left text-sm font-medium">Judul</th>
+              <th class="px-4 py-3 text-left text-sm font-medium">Jadwal</th>
+              <th class="px-4 py-3 text-left text-sm font-medium">Status</th>
+              <th class="px-4 py-3 text-left text-sm font-medium">Aksi</th>
+            </tr>
+          </thead>
 
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 p-4">
-              <div class="lg:col-span-2">
-                <div class="px-4 py-3 @container">
-                  <div
-                    class="flex overflow-hidden rounded-lg border border-[#e6dddb] dark:border-[#3a2b27] bg-white dark:bg-[#2e1e1a]">
-                    <table class="flex-1">
-                      <thead>
-                        <tr>
-                          <th class="px-4 py-3 text-left text-sm font-medium">Banner</th>
-                          <th class="px-4 py-3 text-left text-sm font-medium">Judul</th>
-                          <th class="px-4 py-3 text-left text-sm font-medium">Jadwal</th>
-                          <th class="px-4 py-3 text-left text-sm font-medium">Status</th>
-                          <th class="px-4 py-3 text-left text-sm font-medium">Aksi</th>
-                        </tr>
-                      </thead>
-
-                      <!-- ACTIVE LIST -->
-                      <tbody class="tab-content" data-content="active">
-                        <tr class="border-t border-[#e6dddb] dark:border-[#3a2b27]">
-                          <td class="px-4 py-2">
-                            <div class="bg-center bg-cover rounded-lg w-10 h-10"
-                              style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuBnkj-mpB62rZRJ-W-sYshhhMMf66DUrXAn_Onz0hbRGKX80eeM2wnJpEkfBO8wDy9JfZ_pgpGrsRyHVTa2N_YYmBaoICCnCSO9rcRxFbvKMWvjpXkLZrwmwhX7gnjSabxG6Hwe10o9sARRBsA3NyurV2Y3wQ6jvmF8T56zlgBPc4vlqcUJNbG5MpYKx9n9kpBeNAEeTfexvo4Q7Tq4-jtWBKdnnxY9oxPX0LzpPLdl-ZTmamfea5lpADzQwOLSxMaZH1PNRuYJ0FM");'>
-                            </div>
-                          </td>
-                          <td class="px-4 py-2 text-sm">Summer Special</td>
-                          <td class="px-4 py-2 text-sm">June 1 - July 31</td>
-                          <td class="px-4 py-2">
-                            <button
-                              class="min-w-[84px] h-8 px-4 rounded-full bg-green-100 text-green-800 text-sm font-medium">Aktif</button>
-                          </td>
-                          <td class="px-4 py-2 text-sm font-bold">
-                            <a class="hover:text-primary" href="#">Edit</a>
-                          </td>
-                        </tr>
-                      </tbody>
-
-                      <!-- ARCHIVE LIST -->
-                      <tbody class="tab-content" data-content="archive">
-                        <tr class="border-t border-[#e6dddb] dark:border-[#3a2b27]">
-                          <td class="px-4 py-2">
-                            <div class="bg-center bg-cover rounded-lg w-10 h-10"
-                              style='background-image:url("https://lh3.googleusercontent.com/aida-public/AB6AXuAUHToZwYb-SQV4W6yP6jrFon3Awj5swzSRdHG_j3d_IaHudDxr8G-H7_pukfSFoBrwWW3ydDQjBYAK0_i2JtKfSJSqqcsrBWY8iwJO_TpTNp0MUE289QEv9wmuOzeYu2NrDzv9tqKVn5MGNK732KASgLTtHS1vlblhI9m-tOoqDXcYCTqScfM4JBgcZ-D6dB4ijjc2tbNK8NSkRTxHklMAc0KzGCtRAuc_NNfRFju_kl_V4aEiQIe6GFRsBxH9THgRQCaK4arF0UA");'>
-                            </div>
-                          </td>
-                          <td class="px-4 py-2 text-sm">Weekend Brunch</td>
-                          <td class="px-4 py-2 text-sm">May 1 - May 31</td>
-                          <td class="px-4 py-2">
-                            <button
-                              class="min-w-[84px] h-8 px-4 rounded-full bg-gray-200 text-gray-800 text-sm font-medium">Arsip</button>
-                          </td>
-                          <td class="px-4 py-2 text-sm font-bold">
-                            <a class="hover:text-primary" href="#">View</a>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-
-                  </div>
+          <tbody class="tab-content" data-content="active">
+            <tr class="border-t border-[#e6dddb] dark:border-[#3a2b27]">
+              <td class="px-4 py-2">
+                <div class="bg-center bg-cover rounded-lg w-10 h-10"
+                  style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnkj-mpB62rZRJ-W-sYshhhMMf66DUrXAn_Onz0hbRGKX80eeM2wnJpEkfBO8wDy9JfZ_pgpGrsRyHVTa2N_YYmBaoICCnCSO9rcRxFbvKMWvjpXkLZrwmwhX7gnjSabxG6Hwe10o9sARRBsA3NyurV2Y3wQ6jvmF8T56zlgBPc4vlqcUJNbG5MpYKx9n9kpBeNAEeTfexvo4Q7Tq4-jtWBKdnnxY9oxPX0LzpPLdl-ZTmamfea5lpADzQwOLSxMaZH1PNRuYJ0FM');">
                 </div>
-                <div class="px-4 py-3">
-                  <div
-                    class="flex flex-col items-center gap-6 rounded-lg border-2 border-dashed border-[#e6dddb] dark:border-[#3a2b27] px-6 py-14">
-                    <div class="flex max-w-[480px] flex-col items-center gap-2">
-                      <p
-                        class="text-[#181211] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] max-w-[480px] text-center">
-                        No active banners</p>
-                      <p
-                        class="text-[#896961] dark:text-gray-400 text-sm font-normal leading-normal max-w-[480px] text-center">
-                        Create a new banner to start promoting your offers.
-                      </p>
-                    </div>
-                    <!-- Versi HTML yang sudah diperbaiki dan BAGIAN "Buat Banner" diisi DATANYA serta diletakkan DI BAWAH "Buat Banner Baru" -->
-<!-- Catatan: Anda bisa edit langsung pada canvas ini -->
+              </td>
+              <td class="px-4 py-2 text-sm">Summer Special</td>
+              <td class="px-4 py-2 text-sm">June 1 - July 31</td>
+              <td class="px-4 py-2">
+                <button class="min-w-[84px] rounded-full bg-green-100 text-green-800 px-4 py-1 text-sm">Aktif</button>
+              </td>
+              <td class="px-4 py-2 text-sm font-bold">
+                <a class="hover:text-primary" href="#">Edit</a>
+              </td>
+            </tr>
+          </tbody>
 
-
-
-<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
-
-  <!-- Seluruh konten lain tetap -->
-
-  <!-- ================================ -->
-  <!-- BAGIAN BUAT BANNER BARU (FORM)   -->
-  <!-- ================================ -->
-
-  <section class="p-4 max-w-[900px] mx-auto mt-10">
-    <h2 class="text-2xl font-bold mb-4">Buat Banner Baru</h2>
-
-    <!-- Upload -->
-    <div class="flex flex-col items-center gap-4 rounded-lg border-2 border-dashed border-[#e6dddb] dark:border-[#3a2b27] px-8 py-12 text-center">
-      <span class="material-symbols-outlined text-4xl text-[#896961] dark:text-gray-400">upload_file</span>
-      <p class="text-sm font-medium">Unggah gambar/video banner</p>
-      <input type="file" id="bannerFile" class="hidden" accept="image/*,video/*" />
-      <button onclick="document.getElementById('bannerFile').click()" class="h-10 px-4 rounded-lg bg-primary text-white text-sm font-bold">Pilih File</button>
-      <p class="text-xs text-[#896961] dark:text-gray-400">Rekomendasi ukuran: 1920x400px</p>
-    </div>
-
-    <!-- Form Input -->
-    <div class="space-y-4 mt-6">
-
-      <div>
-        <label class="block text-sm font-medium">Judul Banner</label>
-        <input id="inputTitle" class="form-input w-full rounded-lg border-[#e6dddb] dark:border-[#3a2b27]" type="text" placeholder="Masukkan judul banner" />
+          <tbody class="tab-content" data-content="archive">
+            <tr class="border-t border-[#e6dddb] dark:border-[#3a2b27]">
+              <td class="px-4 py-2">
+                <div class="bg-center bg-cover rounded-lg w-10 h-10"
+                  style="background-image:url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUHToZwYb-SQV4W6yP6jrFon3Awj5swzSRdHG_j3d_IaHudDxr8G-H7_pukfSFoBrwWW3ydDQjBYAK0_i2JtKfSJSqqcsrBWY8iwJO_TpTNp0MUE289QEv9wmuOzeYu2NrDzv9tqKVn5MGNK732KASgLTtHS1vlblhI9m-tOoqDXcYCTqScfM4JBgcZ-D6dB4ijjc2tbNK8NSkRTxHklMAc0KzGCtRAuc_NNfRFju_kl_V4aEiQIe6GFRsBxH9THgRQCaK4arF0UA');">
+                </div>
+              </td>
+              <td class="px-4 py-2 text-sm">Weekend Brunch</td>
+              <td class="px-4 py-2 text-sm">May 1 - May 31</td>
+              <td class="px-4 py-2">
+                <button class="min-w-[84px] rounded-full bg-gray-200 text-gray-800 px-4 py-1 text-sm">Arsip</button>
+              </td>
+              <td class="px-4 py-2 text-sm font-bold">
+                <a class="hover:text-primary" href="#">View</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
-      <div>
-        <label class="block text-sm font-medium">Deskripsi</label>
-        <textarea id="inputDesc" rows="3" class="form-textarea w-full rounded-lg border-[#e6dddb] dark:border-[#3a2b27]" placeholder="Tulis deskripsi..."></textarea>
-      </div>
+      <!-- FORM BUAT BANNER BARU -->
+      <section class="p-4 max-w-[900px] mx-auto mt-10">
+        <h2 class="text-2xl font-bold mb-4">Buat Banner Baru</h2>
 
-      <div>
-        <label class="block text-sm font-medium">Link Promo</label>
-        <input id="inputLink" class="form-input w-full rounded-lg border-[#e6dddb] dark:border-[#3a2b27]" type="url" placeholder="https://contoh.com" />
-      </div>
+        <!-- Upload -->
+        <div
+          class="flex flex-col items-center gap-4 rounded-lg border-2 border-dashed border-[#e6dddb] dark:border-[#3a2b27] px-8 py-12">
 
-      <div class="grid grid-cols-2 gap-4">
-        <div>
-          <label class="block text-sm font-medium">Tanggal Mulai</label>
-          <input id="startDate" type="datetime-local" class="form-input w-full rounded-lg border-[#e6dddb] dark:border-[#3a2b27]" />
+          <span class="material-symbols-outlined text-4xl text-[#896961]">upload_file</span>
+          <p class="text-sm font-medium">Unggah gambar/video banner</p>
+
+          <input type="file" id="bannerFile" class="hidden" accept="image/*,video/*" />
+
+          <button onclick="document.getElementById('bannerFile').click()"
+            class="h-10 px-4 rounded-lg bg-primary text-white text-sm font-bold">Pilih File</button>
+
+          <p class="text-xs text-[#896961]">Rekomendasi ukuran: 1920x400px</p>
         </div>
-        <div>
-          <label class="block text-sm font-medium">Tanggal Selesai</label>
-          <input id="endDate" type="datetime-local" class="form-input w-full rounded-lg border-[#e6dddb] dark:border-[#3a2b27]" />
+
+        <!-- FORM INPUT -->
+        <div class="space-y-4 mt-6">
+
+          <div>
+            <label class="block text-sm font-medium">Judul Banner</label>
+            <input id="inputTitle" class="form-input w-full rounded-lg border-[#e6dddb]" type="text"
+              placeholder="Masukkan judul banner" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium">Deskripsi</label>
+            <textarea id="inputDesc" rows="3" class="form-textarea w-full rounded-lg border-[#e6dddb]"
+              placeholder="Tulis deskripsi..."></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium">Link Promo</label>
+            <input id="inputLink" class="form-input w-full rounded-lg border-[#e6dddb]" type="url"
+              placeholder="https://contoh.com" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium">Tanggal Mulai</label>
+              <input id="startDate" type="datetime-local" class="form-input w-full rounded-lg border-[#e6dddb]" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium">Tanggal Selesai</label>
+              <input id="endDate" type="datetime-local" class="form-input w-full rounded-lg border-[#e6dddb]" />
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Live Preview -->
-    <div class="mt-6">
-      <h3 class="text-sm font-medium mb-2">Preview Banner</h3>
-      <div class="rounded-lg overflow-hidden border border-[#e6dddb] dark:border-[#3a2b27]">
-        <div id="previewImage" class="bg-center bg-cover h-32" style="background-image:url('https://via.placeholder.com/600x200');"></div>
-        <div class="p-4">
-          <h4 id="previewTitle" class="font-bold text-lg">Judul Banner</h4>
-          <p id="previewDesc" class="text-sm text-[#896961]">Deskripsi banner akan tampil di sini.</p>
+        <!-- PREVIEW -->
+        <div class="mt-6">
+          <h3 class="text-sm font-medium mb-2">Preview Banner</h3>
+
+          <div class="rounded-lg overflow-hidden border border-[#e6dddb]">
+            <div id="previewImage" class="bg-center bg-cover h-32"
+              style="background-image:url('https://via.placeholder.com/600x200');"></div>
+
+            <div class="p-4">
+              <h4 id="previewTitle" class="font-bold text-lg">Judul Banner</h4>
+              <p id="previewDesc" class="text-sm text-[#896961]">Deskripsi banner akan tampil di sini.</p>
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Tombol -->
-    <div class="flex gap-3 mt-6">
-      <button class="flex-1 bg-gray-300 rounded-lg h-10 font-bold">Batal</button>
-      <button class="flex-1 bg-primary/20 text-primary rounded-lg h-10 font-bold">Simpan</button>
-      <button class="flex-1 bg-primary text-white rounded-lg h-10 font-bold">Publikasi</button>
-    </div>
-  </section>
+        <!-- BUTTONS -->
+        <div class="flex gap-3 mt-6">
+          <button class="flex-1 bg-gray-300 rounded-lg h-10 font-bold">Batal</button>
 
-  <!-- Script Preview -->
+          <button id="btnSave"
+            class="flex-1 bg-primary/20 text-primary rounded-lg h-10 font-bold">Simpan</button>
+
+          <button id="btnPublish"
+            class="flex-1 bg-primary text-white rounded-lg h-10 font-bold">Publikasi</button>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- SCRIPT ALL IN ONE -->
   <script>
     const inputTitle = document.getElementById('inputTitle');
     const inputDesc = document.getElementById('inputDesc');
+    const inputLink = document.getElementById('inputLink');
     const bannerFile = document.getElementById('bannerFile');
+
     const previewTitle = document.getElementById('previewTitle');
     const previewDesc = document.getElementById('previewDesc');
     const previewImage = document.getElementById('previewImage');
 
-    inputTitle.addEventListener('input', () => previewTitle.textContent = inputTitle.value || 'Judul Banner');
-    inputDesc.addEventListener('input', () => previewDesc.textContent = inputDesc.value || 'Deskripsi banner akan tampil di sini.');
+    const activeTbody = document.querySelector('tbody[data-content="active"]');
+    const archiveTbody = document.querySelector('tbody[data-content="archive"]');
+
+    /* PREVIEW UPDATE */
+    inputTitle.addEventListener('input', () => {
+      previewTitle.textContent = inputTitle.value || "Judul Banner";
+    });
+
+    inputDesc.addEventListener('input', () => {
+      previewDesc.textContent = inputDesc.value || "Deskripsi banner akan tampil di sini.";
+    });
 
     bannerFile.addEventListener('change', () => {
       const file = bannerFile.files[0];
       if (!file) return;
+
       const url = URL.createObjectURL(file);
       previewImage.style.backgroundImage = `url('${url}')`;
     });
-  </script>     
 
-<script>
-  // Ambil semua tombol tab dan kontennya
-  const tabButtons = document.querySelectorAll('.tab-btn');
-  const tabContents = document.querySelectorAll('.tab-content');
+    /* TAB SWITCHING */
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
 
-  tabButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.getAttribute('data-tab');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
 
-      // Hapus class aktif dari semua tombol
-      tabButtons.forEach(b => {
-        b.classList.remove('border-b-primary', 'text-primary');
-        b.classList.add('border-b-transparent', 'text-[#896961]', 'dark:text-gray-400');
-      });
+        tabButtons.forEach(b => {
+          b.classList.remove('border-b-primary', 'text-primary');
+          b.classList.add('border-b-transparent', 'text-[#896961]');
+        });
 
-      // Tambahkan class aktif pada tombol yang diklik
-      btn.classList.add('border-b-primary', 'text-primary');
-      btn.classList.remove('border-b-transparent', 'text-[#896961]', 'dark:text-gray-400');
+        btn.classList.add('border-b-primary', 'text-primary');
 
-      // Tampilkan konten sesuai tab
-      tabContents.forEach(content => {
-        if(content.getAttribute('data-content') === target){
-          content.style.display = '';
-        } else {
-          content.style.display = 'none';
-        }
+        tabContents.forEach(c => {
+          c.style.display = c.getAttribute('data-content') === target ? "" : "none";
+        });
       });
     });
-  });
 
-  // Set default tab (Aktif)
-  document.querySelector('.tab-btn[data-tab="active"]').click();
-</script>
+    document.querySelector('.tab-btn[data-tab="active"]').click();
 
-<script>
-  const inputLink = document.getElementById('inputLink');
-  const startDate = document.getElementById('startDate');
-  const endDate = document.getElementById('endDate');
-  const saveBtn = document.querySelector('.bg-primary\\/20'); // tombol Simpan
-  const activeTbody = document.querySelector('tbody[data-content="active"]');
+    /* SAVE = ARSIP */
+    document.getElementById('btnSave').addEventListener('click', () => {
+      addBanner("archive");
+    });
 
-  saveBtn.addEventListener('click', () => {
-    const title = inputTitle.value.trim();
-    const desc = inputDesc.value.trim();
-    const link = inputLink.value.trim() || "#";
-    const start = startDate.value;
-    const end = endDate.value;
+    /* PUBLISH = AKTIF */
+    document.getElementById('btnPublish').addEventListener('click', () => {
+      addBanner("active");
+    });
 
-    if (!title || !desc || !start || !end) {
-      alert("Lengkapi semua field sebelum menyimpan!");
-      return;
+    /* ADD NEW BANNER */
+    function addBanner(type) {
+      const title = inputTitle.value.trim();
+      const desc = inputDesc.value.trim();
+      const link = inputLink.value.trim() || "#";
+      const start = document.getElementById('startDate').value;
+      const end = document.getElementById('endDate').value;
+
+      if (!title || !desc || !start || !end) {
+        alert("Lengkapi semua field!");
+        return;
+      }
+
+      const bgImage = previewImage.style.backgroundImage;
+
+      const tr = document.createElement('tr');
+      tr.classList.add("border-t", "border-[#e6dddb]");
+
+      tr.innerHTML = `
+        <td class="px-4 py-2">
+          <div class="bg-center bg-cover rounded-lg w-10 h-10" style="${bgImage}"></div>
+        </td>
+        <td class="px-4 py-2 text-sm">${title}</td>
+        <td class="px-4 py-2 text-sm">${start} - ${end}</td>
+        <td class="px-4 py-2">
+          <button class="min-w-[84px] rounded-full px-4 py-1 text-sm
+            ${type === "active" ? "bg-green-100 text-green-800" : "bg-gray-200 text-gray-800"}">
+            ${type === "active" ? "Aktif" : "Arsip"}
+          </button>
+        </td>
+        <td class="px-4 py-2 text-sm font-bold">
+          <a href="${link}" target="_blank" class="hover:text-primary">Lihat</a>
+        </td>
+      `;
+
+      if (type === "active") activeTbody.appendChild(tr);
+      else archiveTbody.appendChild(tr);
+
+      resetForm();
     }
 
-    // Gunakan gambar preview sebagai thumbnail
-    const bgImage = previewImage.style.backgroundImage;
+    /* RESET FORM */
+    function resetForm() {
+      inputTitle.value = "";
+      inputDesc.value = "";
+      inputLink.value = "";
+      document.getElementById('startDate').value = "";
+      document.getElementById('endDate').value = "";
 
-    // Buat elemen <tr> baru
-    const tr = document.createElement('tr');
-    tr.classList.add('border-t', 'border-[#e6dddb]', 'dark:border-[#3a2b27]');
-    tr.innerHTML = `
-      <td class="px-4 py-2">
-        <div class="bg-center bg-cover rounded-lg w-10 h-10" style="${bgImage}"></div>
-      </td>
-      <td class="px-4 py-2 text-sm">${title}</td>
-      <td class="px-4 py-2 text-sm">${start} - ${end}</td>
-      <td class="px-4 py-2">
-        <button class="min-w-[84px] h-8 px-4 rounded-full bg-green-100 text-green-800 text-sm font-medium">Aktif</button>
-      </td>
-      <td class="px-4 py-2 text-sm font-bold">
-        <a href="${link}" target="_blank" class="hover:text-primary">Lihat Promo</a>
-      </td>
-    `;
-
-    // Tambahkan <tr> ke tabel Aktif
-    activeTbody.appendChild(tr);
-
-    // Reset form
-    inputTitle.value = '';
-    inputDesc.value = '';
-    inputLink.value = '';
-    startDate.value = '';
-    endDate.value = '';
-    previewTitle.textContent = 'Judul Banner';
-    previewDesc.textContent = 'Deskripsi banner akan tampil di sini.';
-    previewImage.style.backgroundImage = "url('https://via.placeholder.com/600x200')";
-  });
-</script>
-
-
-      <script type="module" src="/src/admin/ui_kelolabanner.js"></script>
+      previewTitle.textContent = "Judul Banner";
+      previewDesc.textContent = "Deskripsi banner akan tampil di sini.";
+      previewImage.style.backgroundImage = "url('https://via.placeholder.com/600x200')";
+    }
+  </script>
 
 </body>
 
