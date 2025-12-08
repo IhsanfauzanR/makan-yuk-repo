@@ -258,6 +258,26 @@
         </div>
         </div>
 
+        <div id="modalEditMenu"
+    class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-[999]">
+    <div class="bg-white dark:bg-background-dark p-6 rounded-xl w-full max-w-md shadow-lg">
+
+        <h2 class="text-xl font-bold mb-4">Edit Menu</h2>
+
+        <div class="flex flex-col gap-3">
+            <input id="editNama" type="text" class="border p-2 rounded">
+            <input id="editDeskripsi" type="text" class="border p-2 rounded">
+            <input id="editHarga" type="number" class="border p-2 rounded">
+            <input id="editGambar" type="text" class="border p-2 rounded">
+        </div>
+
+        <div class="flex justify-end gap-3 mt-6">
+            <button id="closeEditMenu" class="px-4 py-2 bg-gray-300 rounded">Batal</button>
+            <button id="saveEditMenu" class="px-4 py-2 bg-primary text-white rounded">Simpan</button>
+        </div>
+    </div>
+</div>
+
     <script>
         const btnTambahMenu = document.getElementById("btnTambahMenu");
         const modalTambahMenu = document.getElementById("modalTambahMenu");
@@ -271,11 +291,80 @@
             modalTambahMenu.classList.add("hidden");
         });
     </script>
+<script>
+let currentCard = null;
+
+        // BUKA MODAL EDIT
+        document.addEventListener("click", (e) => {
+            if (e.target.textContent.trim() === "Edit") {
+
+            currentCard = e.target.closest(".relative");
+
+            const nama = currentCard.querySelector("p.text-lg").textContent;
+            const deskripsi = currentCard.querySelector("p.text-sm").textContent;
+            const harga = currentCard.querySelector("p.font-bold").textContent.replace("Rp", "");
+            const bg = currentCard.querySelector("[style]").style.backgroundImage;
+            const gambar = bg.slice(5, -2); // extract url("...")
+
+            document.getElementById("editNama").value = nama;
+            document.getElementById("editDeskripsi").value = deskripsi;
+            document.getElementById("editHarga").value = harga;
+            document.getElementById("editGambar").value = gambar;
+
+            document.getElementById("modalEditMenu").classList.remove("hidden");
+            }
+        });
+
+        // TUTUP MODAL
+        document.getElementById("closeEditMenu").addEventListener("click", () => {
+        document.getElementById("modalEditMenu").classList.add("hidden");
+        });
+
+        // SIMPAN PERUBAHAN
+        document.getElementById("saveEditMenu").addEventListener("click", () => {
+            if (!currentCard) return;
+
+        currentCard.querySelector("p.text-lg").textContent =
+            document.getElementById("editNama").value;
+
+        currentCard.querySelector("p.text-sm").textContent =
+            document.getElementById("editDeskripsi").value;
+
+        currentCard.querySelector("p.font-bold").textContent =
+            "Rp" + document.getElementById("editHarga").value;
+
+        currentCard.querySelector("[style]").style.backgroundImage =
+            `url("${document.getElementById("editGambar").value}")`;
+
+        document.getElementById("modalEditMenu").classList.add("hidden");
+    });
+</script>
+
+<script>
+function saveMenuToLocalStorage() {
+    const cards = document.querySelectorAll(".grid > .relative");
+    const menuList = [];
+
+    cards.forEach(card => {
+        const nama = card.querySelector("p.text-lg").textContent;
+        const deskripsi = card.querySelector("p.text-sm").textContent;
+        const harga = card.querySelector("p.font-bold").textContent.replace("Rp", "");
+        
+        const bg = card.querySelector("[style]").style.backgroundImage;
+        const gambar = bg.slice(5, -2);
+
+        menuList.push({ nama, deskripsi, harga, gambar });
+    });
+
+    localStorage.setItem("daftarMenu", JSON.stringify(menuList));
+}
+</script>
+
 
     <script>
-    const saveTambahMenu = document.getElementById("saveTambahMenu");
+const saveTambahMenu = document.getElementById("saveTambahMenu");
 
-    saveTambahMenu.addEventListener("click", () => {
+saveTambahMenu.addEventListener("click", () => {
 
     const nama = document.getElementById("menuNama").value.trim();
     const deskripsi = document.getElementById("menuDeskripsi").value.trim();
@@ -289,24 +378,32 @@
 
     const grid = document.querySelector(".grid");
 
-    const newCard = `
-    <div class="relative flex flex-col gap-3 pb-3 bg-white/50 dark:bg-black/20 rounded-xl overflow-hidden group">
-        <div class="absolute top-3 right-3 bg-primary/80 text-white text-xs font-bold px-2 py-1 rounded-full">Edit</div>
-        <div class="w-full bg-center bg-no-repeat aspect-video bg-cover"
-            style='background-image: url("${gambar}");'>
+    const newCard = document.createElement("div");
+    newCard.className = 
+        "relative flex flex-col gap-3 pb-3 bg-white/50 dark:bg-black/20 rounded-xl overflow-hidden group";
+
+    newCard.innerHTML = `
+        <div class="absolute top-3 right-3 bg-primary/80 text-white text-xs font-bold px-2 py-1 rounded-full">
+            Edit
         </div>
+
+        <div class="w-full bg-center bg-no-repeat aspect-video bg-cover"
+            style="background-image: url('${gambar}');"></div>
+
         <div class="p-4 pt-0">
             <p class="text-text-light dark:text-text-dark text-lg font-medium leading-normal">${nama}</p>
             <p class="text-subtext-light dark:text-subtext-dark text-sm font-normal leading-normal">${deskripsi}</p>
             <p class="text-text-light dark:text-text-dark text-base font-bold leading-normal mt-2">Rp${harga}</p>
         </div>
-    </div>
     `;
 
-    grid.insertAdjacentHTML("beforeend", newCard);
+    grid.appendChild(newCard);
+
+    // Simpan ke LocalStorage
+    saveMenuToLocalStorage();
 
     // Tutup modal
-    modalTambahMenu.classList.add("hidden");
+    document.getElementById("modalTambahMenu").classList.add("hidden");
 
     // Kosongkan input
     document.getElementById("menuNama").value = "";
@@ -315,6 +412,59 @@
     document.getElementById("menuGambar").value = "";
 });
 </script>
+
+</script>
+
+<script>
+function loadMenuFromLocalStorage() {
+    const data = localStorage.getItem("daftarMenu");
+    if (!data) return;
+
+    const menuList = JSON.parse(data);
+    const grid = document.querySelector(".grid");
+    grid.innerHTML = ""; // hapus yang default
+
+    menuList.forEach(item => {
+        const card = `
+        <div class="relative flex flex-col gap-3 pb-3 bg-white/50 dark:bg-black/20 rounded-xl overflow-hidden group">
+            <div class="absolute top-3 right-3 bg-primary/80 text-white text-xs font-bold px-2 py-1 rounded-full">Edit</div>
+            <div class="w-full bg-center bg-no-repeat aspect-video bg-cover"
+                style='background-image: url("${item.gambar}");'></div>
+            <div class="p-4 pt-0">
+                <p class="text-text-light dark:text-text-dark text-lg font-medium leading-normal">${item.nama}</p>
+                <p class="text-subtext-light dark:text-subtext-dark text-sm font-normal leading-normal">${item.deskripsi}</p>
+                <p class="text-text-light dark:text-text-dark text-base font-bold leading-normal mt-2">Rp${item.harga}</p>
+            </div>
+        </div>`;
+        grid.insertAdjacentHTML("beforeend", card);
+    });
+}
+
+// panggil saat halaman dibuka
+loadMenuFromLocalStorage();
+
+document.getElementById("saveEditMenu").addEventListener("click", () => {
+    if (!currentCard) return;
+
+    currentCard.querySelector("p.text-lg").textContent =
+        document.getElementById("editNama").value;
+
+    currentCard.querySelector("p.text-sm").textContent =
+        document.getElementById("editDeskripsi").value;
+
+    currentCard.querySelector("p.font-bold").textContent =
+        "Rp" + document.getElementById("editHarga").value;
+
+    currentCard.querySelector("[style]").style.backgroundImage =
+        `url("${document.getElementById("editGambar").value}")`;
+
+    // Simpan ke localStorage
+    saveMenuToLocalStorage();
+
+    document.getElementById("modalEditMenu").classList.add("hidden");
+});
+</script>
+
 
 </body>
     <script type="module" src="/src/admin/ui_admindashboard.js"></script>
