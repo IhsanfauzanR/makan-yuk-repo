@@ -1,3 +1,4 @@
+// src/modules/routes/admin.route.js
 // folder ini khusus buat ngatur routingan
 
 import express from "express";
@@ -22,4 +23,3 @@ router.get("/:adminId", getAdminByIdController);
 router.delete("/:adminId", deleteAdminByIdController);
 
 export default router;
-

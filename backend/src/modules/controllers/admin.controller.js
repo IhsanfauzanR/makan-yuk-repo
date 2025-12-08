@@ -1,3 +1,4 @@
+// src/modules/controllers/admin.controller.js
 // Folder ini khusus buat req & send
 
 import {
@@ -112,4 +113,5 @@ export {
   createAdminController,
   deleteAdminByIdController,
   loginAdminController,
+
 };

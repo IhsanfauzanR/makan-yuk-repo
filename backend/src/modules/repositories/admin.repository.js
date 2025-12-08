@@ -1,3 +1,4 @@
+// src/modules/repositories/admin.repository.js
 // Folder ini khusus buat ngatur query database
 
 import prisma from "../../db/index.js";
@@ -70,4 +71,8 @@ export {
   insertAdmin,
   deleteAdmin,
   editAdminById,
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> origin/crudKategori

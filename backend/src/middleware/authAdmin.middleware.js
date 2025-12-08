@@ -37,3 +37,4 @@ const authAdmin = (req, res, next) => {
 };
 
 export default authAdmin;
+
