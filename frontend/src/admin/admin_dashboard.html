@@ -361,11 +361,10 @@ function saveMenuToLocalStorage() {
 </script>
 
 
-    <script>
-const saveTambahMenu = document.getElementById("saveTambahMenu");
-
+    // =========================
+// TAMBAH MENU BARU
+// =========================
 saveTambahMenu.addEventListener("click", () => {
-
     const nama = document.getElementById("menuNama").value.trim();
     const deskripsi = document.getElementById("menuDeskripsi").value.trim();
     const harga = document.getElementById("menuHarga").value.trim();
@@ -379,7 +378,7 @@ saveTambahMenu.addEventListener("click", () => {
     const grid = document.querySelector(".grid");
 
     const newCard = document.createElement("div");
-    newCard.className = 
+    newCard.className =
         "relative flex flex-col gap-3 pb-3 bg-white/50 dark:bg-black/20 rounded-xl overflow-hidden group";
 
     newCard.innerHTML = `
@@ -388,7 +387,8 @@ saveTambahMenu.addEventListener("click", () => {
         </div>
 
         <div class="w-full bg-center bg-no-repeat aspect-video bg-cover"
-            style="background-image: url('${gambar}');"></div>
+            style='background-image: url("${gambar}");'>
+        </div>
 
         <div class="p-4 pt-0">
             <p class="text-text-light dark:text-text-dark text-lg font-medium leading-normal">${nama}</p>
@@ -399,50 +399,23 @@ saveTambahMenu.addEventListener("click", () => {
 
     grid.appendChild(newCard);
 
-    // Simpan ke LocalStorage
+    // simpan ke localStorage
     saveMenuToLocalStorage();
 
-    // Tutup modal
-    document.getElementById("modalTambahMenu").classList.add("hidden");
+    // tutup modal
+    modalTambahMenu.classList.add("hidden");
 
-    // Kosongkan input
+    // reset input
     document.getElementById("menuNama").value = "";
     document.getElementById("menuDeskripsi").value = "";
     document.getElementById("menuHarga").value = "";
     document.getElementById("menuGambar").value = "";
 });
-</script>
 
-</script>
 
-<script>
-function loadMenuFromLocalStorage() {
-    const data = localStorage.getItem("daftarMenu");
-    if (!data) return;
-
-    const menuList = JSON.parse(data);
-    const grid = document.querySelector(".grid");
-    grid.innerHTML = ""; // hapus yang default
-
-    menuList.forEach(item => {
-        const card = `
-        <div class="relative flex flex-col gap-3 pb-3 bg-white/50 dark:bg-black/20 rounded-xl overflow-hidden group">
-            <div class="absolute top-3 right-3 bg-primary/80 text-white text-xs font-bold px-2 py-1 rounded-full">Edit</div>
-            <div class="w-full bg-center bg-no-repeat aspect-video bg-cover"
-                style='background-image: url("${item.gambar}");'></div>
-            <div class="p-4 pt-0">
-                <p class="text-text-light dark:text-text-dark text-lg font-medium leading-normal">${item.nama}</p>
-                <p class="text-subtext-light dark:text-subtext-dark text-sm font-normal leading-normal">${item.deskripsi}</p>
-                <p class="text-text-light dark:text-text-dark text-base font-bold leading-normal mt-2">Rp${item.harga}</p>
-            </div>
-        </div>`;
-        grid.insertAdjacentHTML("beforeend", card);
-    });
-}
-
-// panggil saat halaman dibuka
-loadMenuFromLocalStorage();
-
+// =========================
+// SIMPAN PERUBAHAN EDIT
+// =========================
 document.getElementById("saveEditMenu").addEventListener("click", () => {
     if (!currentCard) return;
 
@@ -458,12 +431,48 @@ document.getElementById("saveEditMenu").addEventListener("click", () => {
     currentCard.querySelector("[style]").style.backgroundImage =
         `url("${document.getElementById("editGambar").value}")`;
 
-    // Simpan ke localStorage
-    saveMenuToLocalStorage();
-
     document.getElementById("modalEditMenu").classList.add("hidden");
+
+    // simpan setelah edit
+    saveMenuToLocalStorage();
 });
-</script>
+
+
+// =========================
+// LOAD MENU DARI LOCALSTORAGE SAAT HALAMAN DIBUKA
+// =========================
+window.addEventListener("DOMContentLoaded", () => {
+    const saved = localStorage.getItem("daftarMenu");
+    if (!saved) return;
+
+    const list = JSON.parse(saved);
+    const grid = document.querySelector(".grid");
+
+    grid.innerHTML = ""; // hapus contoh card statis
+
+    list.forEach(item => {
+        const card = document.createElement("div");
+        card.className =
+            "relative flex flex-col gap-3 pb-3 bg-white/50 dark:bg-black/20 rounded-xl overflow-hidden group";
+
+        card.innerHTML = `
+            <div class="absolute top-3 right-3 bg-primary/80 text-white text-xs font-bold px-2 py-1 rounded-full">
+                Edit
+            </div>
+            <div class="w-full bg-center bg-no-repeat aspect-video bg-cover"
+                style='background-image: url("${item.gambar}");'>
+            </div>
+            <div class="p-4 pt-0">
+                <p class="text-text-light dark:text-text-dark text-lg font-medium leading-normal">${item.nama}</p>
+                <p class="text-subtext-light dark:text-subtext-dark text-sm font-normal leading-normal">${item.deskripsi}</p>
+                <p class="text-text-light dark:text-text-dark text-base font-bold leading-normal mt-2">Rp${item.harga}</p>
+            </div>
+        `;
+
+        grid.appendChild(card);
+    });
+});
+
 
 
 </body>
