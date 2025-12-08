@@ -71,8 +71,4 @@ export {
   insertAdmin,
   deleteAdmin,
   editAdminById,
-<<<<<<< HEAD
 };
-=======
-};
->>>>>>> origin/crudKategori
