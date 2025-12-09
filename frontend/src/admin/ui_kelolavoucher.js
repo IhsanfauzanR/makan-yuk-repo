@@ -3,20 +3,19 @@ const tabButtons = document.querySelectorAll(".tab-btn");
 const tabContents = document.querySelectorAll(".tab-content");
 
 // Set tab pertama sebagai aktif di awal
-tabButtons[0].classList.add("border-primary", "text-primary");
+tabButtons[0].classList.add("border-primary", "text-primary", "font-bold");
 
-// Event Tab
 tabButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     const tabTarget = btn.getAttribute("data-tab");
 
     tabButtons.forEach(b => {
-      b.classList.remove("border-primary", "text-primary");
-      b.classList.add("border-transparent", "text-text-light");
+      b.classList.remove("border-primary", "text-primary", "font-bold");
+      b.classList.add("border-transparent", "text-[#897561]");
     });
 
-    btn.classList.remove("text-text-light");
-    btn.classList.add("border-primary", "text-primary");
+    btn.classList.remove("border-transparent", "text-[#897561]");
+    btn.classList.add("border-primary", "text-primary", "font-bold");
 
     tabContents.forEach(content => content.classList.add("hidden"));
 
@@ -24,6 +23,7 @@ tabButtons.forEach(btn => {
       .classList.remove("hidden");
   });
 });
+
 
 
 // MODAL LOGIC
@@ -52,7 +52,7 @@ adminAvatar.addEventListener("click", () => {
   profileDropdown.classList.toggle("hidden");
 });
 
-// Jika klik di luar dropdown → tutup dropdown
+// Jika klik di luar dropdown 
 document.addEventListener("click", (e) => {
   if (!adminAvatar.contains(e.target) && !profileDropdown.contains(e.target)) {
     profileDropdown.classList.add("hidden");
