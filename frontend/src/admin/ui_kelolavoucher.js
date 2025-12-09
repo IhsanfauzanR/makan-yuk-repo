@@ -1,72 +1,64 @@
-// ================= TAB HANDLER =================
+// TAB SWITCH SYSTEM
+const tabButtons = document.querySelectorAll(".tab-btn");
+const tabContents = document.querySelectorAll(".tab-content");
 
-document.addEventListener("DOMContentLoaded", () => {
-  const tabs = document.querySelectorAll(".tab-btn");
-  const contents = document.querySelectorAll(".tab-content");
+// Set tab pertama sebagai aktif di awal
+tabButtons[0].classList.add("border-primary", "text-primary");
 
-  function activateTab(name) {
-    contents.forEach(c => {
-      c.classList.toggle("hidden", c.dataset.content !== name);
+// Event Tab
+tabButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tabTarget = btn.getAttribute("data-tab");
+
+    tabButtons.forEach(b => {
+      b.classList.remove("border-primary", "text-primary");
+      b.classList.add("border-transparent", "text-text-light");
     });
 
-    tabs.forEach(t => {
-      if (t.dataset.tab === name) {
-        t.classList.add("text-primary", "border-primary");
-        t.classList.remove("text-text-light");
-      } else {
-        t.classList.remove("text-primary", "border-primary");
-        t.classList.add("text-text-light");
-      }
-    });
-  }
+    btn.classList.remove("text-text-light");
+    btn.classList.add("border-primary", "text-primary");
 
-  activateTab("active");
+    tabContents.forEach(content => content.classList.add("hidden"));
 
-  tabs.forEach(tab => {
-    tab.addEventListener("click", () => activateTab(tab.dataset.tab));
+    document.querySelector(`.tab-content[data-content="${tabTarget}"]`)
+      .classList.remove("hidden");
   });
 });
 
-// ================= MODAL HANDLER =================
+
+// MODAL LOGIC
+const btnEdit = document.getElementById("btn-edit");
+const btnUpcomingDetails = document.getElementById("btn-upcoming-details");
+const btnExpiredDetails = document.getElementById("btn-expired-details");
 
 const modalEdit = document.getElementById("modal-edit");
 const modalDetails = document.getElementById("modal-details");
 
-document.getElementById("btn-edit")?.addEventListener("click", () => {
-  modalEdit.classList.remove("hidden");
-});
+const closeEdit = document.getElementById("close-edit");
+const closeDetails = document.getElementById("close-details");
 
-document.getElementById("close-edit")?.addEventListener("click", () => {
-  modalEdit.classList.add("hidden");
-});
+btnEdit?.addEventListener("click", () => modalEdit.classList.remove("hidden"));
+btnUpcomingDetails?.addEventListener("click", () => modalDetails.classList.remove("hidden"));
+btnExpiredDetails?.addEventListener("click", () => modalDetails.classList.remove("hidden"));
 
-document.getElementById("btn-upcoming-details")?.addEventListener("click", () => {
-  modalDetails.classList.remove("hidden");
-});
+closeEdit.addEventListener("click", () => modalEdit.classList.add("hidden"));
+closeDetails.addEventListener("click", () => modalDetails.classList.add("hidden"));
 
-document.getElementById("btn-expired-details")?.addEventListener("click", () => {
-  modalDetails.classList.remove("hidden");
-});
 
-document.getElementById("close-details")?.addEventListener("click", () => {
-  modalDetails.classList.add("hidden");
-});
-
-// ================= SAVE EDIT =================
-
-document.getElementById("save-edit")?.addEventListener("click", () => {
-
-  const updated = {
+// SAVE EDIT HANDLER
+document.getElementById("save-edit").addEventListener("click", () => {
+  const updatedVoucher = {
     name: document.getElementById("edit-name").value,
     discount: document.getElementById("edit-discount").value,
     start: document.getElementById("edit-start").value,
     end: document.getElementById("edit-end").value
   };
 
-  document.getElementById("active-voucher-name").textContent = updated.name;
-  document.getElementById("active-voucher-discount").textContent = updated.discount;
+  if (updatedVoucher.name) document.getElementById("active-voucher-name").textContent = updatedVoucher.name;
+  if (updatedVoucher.discount) document.getElementById("active-voucher-discount").textContent = updatedVoucher.discount;
+
   document.getElementById("active-voucher-date").textContent =
-    `Valid ${updated.start} to ${updated.end} • Min purchase $50`;
+    `Valid ${updatedVoucher.start} to ${updatedVoucher.end} • Min purchase $50`;
 
   modalEdit.classList.add("hidden");
 });
