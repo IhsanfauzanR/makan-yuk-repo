@@ -46,20 +46,21 @@ const tabs = document.querySelectorAll(".tab-btn");
 const contents = document.querySelectorAll(".tab-content");
 
 function activateTab(name) {
-  contents.forEach(c => {
-    c.style.display = c.dataset.content === name ? "table-row-group" : "none";
-  });
-
   tabs.forEach(t => {
     if (t.dataset.tab === name) {
-      t.classList.add("border-b-[3px]", "border-primary", "text-primary", "font-bold");
-      t.classList.remove("text-[#896961]");
+      t.classList.add("border-primary", "text-primary", "font-bold");
+      t.classList.remove("border-transparent", "text-[#896961]");
     } else {
-      t.classList.remove("border-b-[3px]", "border-primary", "text-primary", "font-bold");
-      t.classList.add("text-[#896961]");
+      t.classList.add("border-transparent", "text-[#896961]");
+      t.classList.remove("border-primary", "text-primary", "font-bold");
     }
   });
+
+  contents.forEach(c => {
+    c.style.display = (c.dataset.content === name) ? "table-row-group" : "none";
+  });
 }
+
 
 tabs.forEach(tab => {
   tab.addEventListener("click", () => activateTab(tab.dataset.tab));
@@ -235,6 +236,7 @@ document.getElementById("editSave").addEventListener("click", () => {
   // TUTUP MODAL
   document.getElementById("editModal").classList.add("hidden");
 });
+
 
 
 //   VIEW BANNER (TAB ARSIP)
