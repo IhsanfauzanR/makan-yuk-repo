@@ -18,6 +18,25 @@ const btnSave = document.getElementById("btnSave");
 const btnPublish = document.getElementById("btnPublish");
 const btnCancel = document.getElementById("btnCancel");
 
+// =====================
+// AVATAR DROPDOWN LOGIC
+// =====================
+const adminAvatar = document.getElementById("adminAvatar");
+const profileDropdown = document.getElementById("profileDropdown");
+
+adminAvatar.addEventListener("click", (e) => {
+  e.stopPropagation(); // agar tidak langsung tertutup oleh click document
+  profileDropdown.classList.toggle("hidden");
+});
+
+// klik di luar dropdown -> dropdown tertutup
+document.addEventListener("click", (e) => {
+  if (!profileDropdown.contains(e.target)) {
+    profileDropdown.classList.add("hidden");
+  }
+});
+
+
 
 // PREVIEW UPDATE
 
