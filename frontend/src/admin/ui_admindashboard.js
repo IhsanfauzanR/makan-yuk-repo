@@ -103,7 +103,7 @@ document.addEventListener("click", (e) => {
         const deskripsi = currentCard.querySelector("p.text-subtext-light, p.text-subtext-dark").textContent;
         const harga = currentCard.querySelector("p.font-bold").textContent.replace("Rp", "");
         const bg = currentCard.querySelector("[style]").style.backgroundImage;
-        const gambar = bg.slice(5, -2); 
+        const gambar = bg.slice(5, -2);
 
         document.getElementById("editNama").value = nama;
         document.getElementById("editDeskripsi").value = deskripsi;
