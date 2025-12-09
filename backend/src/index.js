@@ -28,25 +28,14 @@ app.use(express.urlencoded({ extended: true }));
 // FILE STATIC
 app.use("/uploads", express.static("uploads"));
 
-// BANNER admin
-app.use("/admin/banner", bannerRouter);
-
-//ADMIN INFORMASI
-app.use("/admin/informasi", informasiRouter);
-
-// ADMIN ROUTER
-app.use("/admin", adminRouter);
-
-// ROUTE PUBLIK
-app.use("/banner", publicBannerRouter);
-
-//ROUTE INFORMASI
-app.use("/informasi", publicInformasiRouter);
-
 // Admin Routes
 app.use("/admin/kategori", kategoriAdminRoute);
 app.use("/admin/menu", menuAdminRoute);
 app.use("/admin/media", mediaAdminRoute);
+// BANNER admin
+app.use("/admin/banner", bannerRouter);
+//ADMIN INFORMASI
+app.use("/admin/informasi", informasiRouter);
 
 // Auth Admin
 app.use("/admin", adminRouter);
@@ -55,6 +44,11 @@ app.use("/admin", adminRouter);
 app.use("/user/kategori", kategoriUserRoute);
 app.use("/user/menu", menuUserRoute);
 app.use("/user/media", mediaUserRoute);
+// ROUTE PUBLIK
+app.use("/banner", publicBannerRouter);
+
+//ROUTE INFORMASI
+app.use("/informasi", publicInformasiRouter);
 
 app.listen(port, () => {
   console.log(`Server berjalan di http://localhost:${port}`);
