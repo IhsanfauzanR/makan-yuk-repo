@@ -35,10 +35,10 @@ if (popupAd && closePopupButton) {
 
 // Tombol Login Admin
 document.getElementById("loginBtn")?.addEventListener("click", () => {
-  window.location.href = "/admin/login.html"; 
+  window.location.href = "/public/admin/login.html"; 
 });
 
 // Tombol Explore Menu
 document.getElementById("ExploreMenuBtn")?.addEventListener("click", () => {
-  window.location.href = "/user/menu_page.html"; 
+  window.location.href = "/public/user/menu_page.html"; 
 });

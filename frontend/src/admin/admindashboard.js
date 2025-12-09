@@ -7,7 +7,7 @@
     profileGroup.addEventListener("mouseenter", () => {
         hoverTimer = setTimeout(() => {
             dropdown.style.display = "block";
-        }, 250); // delay 250ms (bisa atur 300ms kalau mau lebih lambat)
+        }, 300); // delay 250ms (bisa atur 300ms kalau mau lebih lambat)
     });
 
     profileGroup.addEventListener("mouseleave", () => {
@@ -34,5 +34,5 @@
     });
 
 document.getElementById("btnTambahMenu").addEventListener("click", function () {
-            window.location.href = "/admin/popups/popupform.html";
+            window.location.href = "/public/admin/popups/popupform.html";
         });
