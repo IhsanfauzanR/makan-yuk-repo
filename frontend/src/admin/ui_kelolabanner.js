@@ -166,12 +166,12 @@ document.querySelectorAll('tbody[data-content="active"] a[href="#"]').forEach(ed
   });
 });
 
-/* BATalkan / Tutup Modal */
+
 document.getElementById("editCancel").addEventListener("click", () => {
   document.getElementById("editModal").classList.add("hidden");
 });
 
-/* SIMPAN PERUBAHAN */
+
 document.getElementById("editSave").addEventListener("click", () => {
   const title = document.getElementById("editTitle").value.trim();
   const start = document.getElementById("editStart").value;
@@ -235,8 +235,6 @@ document.getElementById("editSave").addEventListener("click", () => {
   // TUTUP MODAL
   document.getElementById("editModal").classList.add("hidden");
 });
-
-
 
 
 //   VIEW BANNER (TAB ARSIP)

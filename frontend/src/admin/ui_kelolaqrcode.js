@@ -1,6 +1,6 @@
-// ==========================
+
 // PROFILE DROPDOWN
-// ==========================
+
 const adminAvatar = document.getElementById("adminAvatar");
 const profileDropdown = document.getElementById("profileDropdown");
 
@@ -14,9 +14,9 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// ==========================
+
 // QR CODE GENERATOR
-// ==========================
+
 (function () {
   const inputUrl = document.getElementById("qrInputUrl");
   const btnGenerate = document.getElementById("generateQrBtn");
@@ -72,9 +72,9 @@ document.addEventListener("click", (e) => {
   });
 })();
 
-// ==========================
+
 // POPUP DATA
-// ==========================
+
 const popupList = document.getElementById("popupList");
 
 let popupData = [
@@ -92,9 +92,9 @@ let popupData = [
   }
 ];
 
-// ==========================
+
 // RENDER POPUP LIST
-// ==========================
+
 function renderPopups() {
   popupList.innerHTML = "";
 
@@ -142,9 +142,9 @@ function renderPopups() {
 
 renderPopups();
 
-// ==========================
+
 // TAMBAH POPUP
-// ==========================
+
 const addModal = document.getElementById("addPopupModal");
 const addTitle = document.getElementById("addTitle");
 const addDesc = document.getElementById("addDesc");
@@ -171,9 +171,7 @@ document.getElementById("addSave").onclick = () => {
   addModal.classList.add("hidden");
 };
 
-// ==========================
-// TOGGLE ACTIVE
-// ==========================
+
 popupList.addEventListener("change", (e) => {
   if (e.target.classList.contains("toggle-active")) {
     const index = e.target.dataset.index;
@@ -181,9 +179,7 @@ popupList.addEventListener("change", (e) => {
   }
 });
 
-// ==========================
-// DELETE POPUP
-// ==========================
+
 popupList.addEventListener("click", (e) => {
   if (e.target.closest(".btn-delete")) {
     const i = e.target.closest(".btn-delete").dataset.index;
@@ -194,9 +190,9 @@ popupList.addEventListener("click", (e) => {
   }
 });
 
-// ==========================
+
 // EDIT POPUP
-// ==========================
+
 const editModal = document.getElementById("editPopupModal");
 const modalTitle = document.getElementById("modalTitle");
 const modalDesc = document.getElementById("modalDesc");
