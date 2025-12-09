@@ -1,91 +1,85 @@
+import {
+  fetchAdminProfile,
+  updateAdminProfile,
+  deleteAdmin,
+  getAdminId,
+} from "../api/admin.js";
 
-  // =============================
-  // Aksi Cepat - Modal Password
-  // =============================
-  const passwordModal = document.getElementById("passwordModal");
-  const btnOpenPasswordModal = document.getElementById("btnOpenPasswordModal");
-  const btnCloseModal = document.getElementById("btnCloseModal");
-  const btnSavePassword = document.getElementById("btnSavePassword");
+import { requireAdminAuth } from "/src/utils/helpers.js";
+requireAdminAuth();
 
-  // Buka modal
-  btnOpenPasswordModal.addEventListener("click", () => {
-    passwordModal.classList.remove("hidden");
-  });
+// Proteksi halaman
+if (!localStorage.getItem("adminToken")) {
+  window.location.href = "/public/admin/login.html";
+}
 
-  // Tutup modal
-  btnCloseModal.addEventListener("click", () => {
-    passwordModal.classList.add("hidden");
-  });
+// ========================
+// LOAD DATA ADMIN
+// ========================
+let adminData = null;
 
-  // SIMPAN PASSWORD
-  btnSavePassword.addEventListener("click", () => {
-    const oldPass = document.getElementById("oldPass").value;
-    const newPass = document.getElementById("newPass").value;
-    const confirmPass = document.getElementById("confirmPass").value;
+async function loadProfile() {
+  try {
+    adminData = await fetchAdminProfile();
 
-    if (oldPass !== profile.password) {
-      alert("Password lama salah!");
-      return;
-    }
+    document.getElementById("profileName").textContent = adminData.nama;
+    document.getElementById("profileEmail").textContent = adminData.email;
+    document.getElementById("fullName").value = adminData.nama;
+    document.getElementById("email").value = adminData.email;
+    document.getElementById("adminId").textContent = adminData.id;
+  } catch (err) {
+    alert("Gagal memuat data admin!");
+    console.error(err);
+  }
+}
 
-    if (newPass.length < 4) {
-      alert("Password baru minimal 4 karakter!");
-      return;
-    }
+loadProfile();
 
-    if (newPass !== confirmPass) {
-      alert("Konfirmasi password tidak cocok!");
-      return;
-    }
+// ========================
+// UPDATE PROFIL
+// ========================
+document.getElementById("formProfile").addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-    // UPDATE LOCAL STORAGE
-    profile.password = newPass;
-    localStorage.setItem("adminProfile", JSON.stringify(profile));
+  const nama = document.getElementById("fullName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const newPass = document.getElementById("newPassword").value.trim();
+  const confirmPass = document.getElementById("confirmPassword").value.trim();
 
-    alert("Password berhasil diperbarui!");
-    passwordModal.classList.add("hidden");
+  if (!nama || !email) return alert("Nama dan email wajib diisi");
 
-    // Reset field
-    document.getElementById("oldPass").value = "";
-    document.getElementById("newPass").value = "";
-    document.getElementById("confirmPass").value = "";
-  });
+  if (newPass && newPass !== confirmPass) {
+    return alert("Password baru tidak sama!");
+  }
 
+  try {
+    const payload = { nama, email };
+    if (newPass) payload.password = newPass;
 
-document.getElementById("formProfile").addEventListener("submit", (e) => {
-      e.preventDefault();
+    await updateAdminProfile(payload);
 
-      const name = fullName.value.trim();
-      const email = email.value.trim();
-      const pass = newPassword.value.trim();
-      const confirm = confirmPassword.value.trim();
+    alert("Profil berhasil diperbarui!");
+    location.reload();
+  } catch (err) {
+    alert(err.message);
+  }
+});
 
-      if (!name || !email) return alert("Nama & Email tidak boleh kosong");
+// ========================
+// DELETE ADMIN
+// ========================
+document.getElementById("btnDelete").addEventListener("click", async () => {
+  if (!confirm("Yakin ingin menghapus akun?")) return;
 
-      if (pass || confirm) {
-        if (pass !== confirm) return alert("Password tidak sama!");
-        profile.password = pass;
-      }
+  try {
+    await deleteAdmin();
+    alert("Akun berhasil dihapus");
 
-      profile.name = name;
-      profile.email = email;
+    localStorage.removeItem("adminToken");
+    localStorage.removeItem("adminId");
 
-      localStorage.setItem("adminProfile", JSON.stringify(profile));
-
-      alert("Profil berhasil diperbarui!");
-      location.reload();
-    });
-
-    // DELETE ACCOUNT
-    document.getElementById("btnDelete").addEventListener("click", () => {
-      if (confirm("Yakin ingin menghapus akun?")) {
-        localStorage.removeItem("adminProfile");
-        alert("Akun berhasil dihapus");
-        window.location.href = "login.html";
-      }
-    });
-
-    // BACK
-    document.getElementById("btnBack").onclick = () => {
-      window.location.href = "admin_dashboard.html";
-    };
+    window.location.href = "/public/admin/login.html";
+  } catch (err) {
+    alert("Gagal menghapus akun");
+  }
+});

@@ -9,17 +9,19 @@ import {
   loginAdminController,
 } from "../controllers/admin.controller.js";
 
+import authAdmin from "../../middleware/authAdmin.middleware.js";
+
 const router = express.Router();
 
-router.get("/", getAllAdminController);
+router.get("/", authAdmin, getAllAdminController);
 router.post("/", createAdminController);
 
 // login
 router.post("/login", loginAdminController);
 
 // dynamic routes
-router.get("/:adminId", getAdminByIdController);
-router.delete("/:adminId", deleteAdminByIdController);
+router.get("/:adminId", authAdmin, getAdminByIdController);
+router.delete("/:adminId", authAdmin, deleteAdminByIdController);
 
 export default router;
 

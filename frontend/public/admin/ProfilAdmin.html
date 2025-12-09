@@ -129,163 +129,23 @@
       </div>
     </div>
 
-    <!-- AKSI CEPAT -->
-    <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow">
-      <h3 class="font-semibold mb-3">Aksi Cepat</h3>
-
-      <div class="space-y-3">
-
-        <button id="btnOpenPasswordModal"
-          class="flex items-center w-full gap-3 bg-slate-100 dark:bg-slate-700 px-4 py-2 rounded-lg">
-          <span class="material-symbols-outlined">lock</span> Ganti Password
-        </button>
-
-
-      </div>
-    </div>
 
   </main>
 
   <!-- FOOTER MENU -->
   <nav class="fixed bottom-0 w-full bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700">
     <div class="flex justify-around py-3">
-      <a href="admin_dashboard.html" class="flex flex-col items-center text-slate-500">
+      <a href="/public/admin/admin_dashboard.html" class="flex flex-col items-center text-slate-500">
         <span class="material-symbols-outlined text-2xl">dashboard</span>
         <span class="text-xs">Dashboard</span>
       </a>
 
-      <a href="ProfilAdmin.html" class="flex flex-col items-center text-primary">
+      <a href="/public/admin/ProfilAdmin.html" class="flex flex-col items-center text-primary">
         <span class="material-symbols-outlined text-2xl">account_circle</span>
         <span class="text-xs font-bold">Profile</span>
       </a>
     </div>
   </nav>
-
-  <!-- ========================================================= -->
-  <!-- SCRIPT CRUD PROFIL ADMIN -->
-  <!-- ========================================================= -->
-  <script>
-    const defaultProfile = {
-      id: "ADM-001",
-      name: "Alex Doe",
-      email: "alex.doe@example.com",
-      password: "123456",
-      photo: "https://i.pravatar.cc/300",
-      lastActive: "1 menit lalu",
-    };
-
-    let profile = JSON.parse(localStorage.getItem("adminProfile")) || defaultProfile;
-
-    // SHOW DATA
-    document.getElementById("fullName").value = profile.name;
-    document.getElementById("email").value = profile.email;
-    document.getElementById("profileName").textContent = profile.name;
-    document.getElementById("profileEmail").textContent = profile.email;
-    document.getElementById("profilePhoto").style.backgroundImage = `url('${profile.photo}')`;
-    document.getElementById("adminId").textContent = profile.id;
-    document.getElementById("lastActive").textContent = profile.lastActive;
-
-    
-  </script>
-
-  <script type="Module" scr="/src/admin/ui_profiladmin.js"></script>
-
-  <!-- =============================== -->
-<!-- MODAL GANTI PASSWORD -->
-<!-- =============================== -->
-<div id="passwordModal"
-  class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-  <div class="bg-white dark:bg-slate-800 p-6 rounded-xl w-80 shadow-lg">
-
-    <h3 class="text-lg font-semibold mb-4">Ganti Password</h3>
-
-    <div class="space-y-3">
-      <div>
-        <label class="text-sm font-medium">Password Lama</label>
-        <input id="oldPass" type="password"
-          class="w-full mt-1 rounded-lg border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700">
-      </div>
-
-      <div>
-        <label class="text-sm font-medium">Password Baru</label>
-        <input id="newPass" type="password"
-          class="w-full mt-1 rounded-lg border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700">
-      </div>
-
-      <div>
-        <label class="text-sm font-medium">Konfirmasi Password Baru</label>
-        <input id="confirmPass" type="password"
-          class="w-full mt-1 rounded-lg border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700">
-      </div>
-    </div>
-
-    <div class="mt-5 flex gap-3">
-      <button id="btnCloseModal"
-        class="w-1/2 bg-slate-300 dark:bg-slate-700 py-2 rounded-lg font-medium">
-        Batal
-      </button>
-
-      <button id="btnSavePassword"
-        class="w-1/2 bg-primary text-white py-2 rounded-lg font-semibold">
-        Simpan
-      </button>
-    </div>
-  </div>
-</div>
-
-<script>
-  // =============================
-  // Aksi Cepat - Modal Password
-  // =============================
-  const passwordModal = document.getElementById("passwordModal");
-  const btnOpenPasswordModal = document.getElementById("btnOpenPasswordModal");
-  const btnCloseModal = document.getElementById("btnCloseModal");
-  const btnSavePassword = document.getElementById("btnSavePassword");
-
-  // Buka modal
-  btnOpenPasswordModal.addEventListener("click", () => {
-    passwordModal.classList.remove("hidden");
-  });
-
-  // Tutup modal
-  btnCloseModal.addEventListener("click", () => {
-    passwordModal.classList.add("hidden");
-  });
-
-  // SIMPAN PASSWORD
-  btnSavePassword.addEventListener("click", () => {
-    const oldPass = document.getElementById("oldPass").value;
-    const newPass = document.getElementById("newPass").value;
-    const confirmPass = document.getElementById("confirmPass").value;
-
-    if (oldPass !== profile.password) {
-      alert("Password lama salah!");
-      return;
-    }
-
-    if (newPass.length < 4) {
-      alert("Password baru minimal 4 karakter!");
-      return;
-    }
-
-    if (newPass !== confirmPass) {
-      alert("Konfirmasi password tidak cocok!");
-      return;
-    }
-
-    // UPDATE LOCAL STORAGE
-    profile.password = newPass;
-    localStorage.setItem("adminProfile", JSON.stringify(profile));
-
-    alert("Password berhasil diperbarui!");
-    passwordModal.classList.add("hidden");
-
-    // Reset field
-    document.getElementById("oldPass").value = "";
-    document.getElementById("newPass").value = "";
-    document.getElementById("confirmPass").value = "";
-  });
-</script>
 
 <script type="module" src="/src/admin/profiladmin.js"></script>
 
