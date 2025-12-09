@@ -44,6 +44,21 @@ btnExpiredDetails?.addEventListener("click", () => modalDetails.classList.remove
 closeEdit.addEventListener("click", () => modalEdit.classList.add("hidden"));
 closeDetails.addEventListener("click", () => modalDetails.classList.add("hidden"));
 
+// AVATAR DROPDOWN LOGIC
+const adminAvatar = document.getElementById("adminAvatar");
+const profileDropdown = document.getElementById("profileDropdown");
+
+adminAvatar.addEventListener("click", () => {
+  profileDropdown.classList.toggle("hidden");
+});
+
+// Jika klik di luar dropdown → tutup dropdown
+document.addEventListener("click", (e) => {
+  if (!adminAvatar.contains(e.target) && !profileDropdown.contains(e.target)) {
+    profileDropdown.classList.add("hidden");
+  }
+});
+
 
 // SAVE EDIT HANDLER
 document.getElementById("save-edit").addEventListener("click", () => {
