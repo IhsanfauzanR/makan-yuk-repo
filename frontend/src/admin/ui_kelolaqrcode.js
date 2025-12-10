@@ -144,31 +144,40 @@ renderPopups();
 
 
 // TAMBAH POPUP
-
 const addModal = document.getElementById("addPopupModal");
 const addTitle = document.getElementById("addTitle");
 const addDesc = document.getElementById("addDesc");
-const addImage = document.getElementById("addImage");
+const addImageFile = document.getElementById("addImageFile");
 
-document.getElementById("tambahPopUpIklan").onclick = () =>
+document.getElementById("tambahPopUpIklan").onclick = () => {
   addModal.classList.remove("hidden");
+};
 
-document.getElementById("addCancel").onclick = () =>
+document.getElementById("addCancel").onclick = () => {
   addModal.classList.add("hidden");
+};
 
-document.getElementById("addSave").onclick = () => {
-  if (!addTitle.value || !addDesc.value || !addImage.value)
+document.getElementById("addSave").onclick = async () => {
+  if (!addTitle.value || !addDesc.value || addImageFile.files.length === 0)
     return alert("Semua field wajib diisi!");
+
+  const file = addImageFile.files[0];
+  const base64 = await convertFileToBase64(file);
 
   popupData.push({
     title: addTitle.value,
     desc: addDesc.value,
-    img: addImage.value,
+    img: base64,
     active: false
   });
 
   renderPopups();
   addModal.classList.add("hidden");
+
+  // reset input
+  addTitle.value = "";
+  addDesc.value = "";
+  addImageFile.value = "";
 };
 
 
@@ -220,3 +229,12 @@ document.getElementById("modalSave").onclick = () => {
   renderPopups();
   editModal.classList.add("hidden");
 };
+
+function convertFileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
