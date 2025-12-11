@@ -31,7 +31,9 @@
                         display: ["Work Sans", "sans-serif"],
                     },
                     backgroundImage: {
-                        "hero": "linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.35)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFGADGHxqHM0RjG6TpNOSCcKVJCLqd7-rtw54uA4ytPozkI-mO1aR2mA6dBLnx5JjGMhQyqyZpqbSE7coHlWV7mezqaJhXatiIzTPisV-gUDQn_IWljQammAB0x_kXzeTK-AfuJL7agonPZplSKx4ViT4rtpIdd4_v7nggYzVnOu-1YqMO9GiYriJPaG7-xIfuwasKrXwlMlTVqtc0WGMxIg3nEarQOSPz8Rgz91FX-eRo4GpuBRMs_EFecPJb0-f787KFq375dd0')",
+                        "hero-1": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFGADGHxqHM0RjG6TpNOSCcKVJCLqd7-rtw54uA4ytPozkI-mO1aR2mA6dBLnx5JjGMhQyqyZpqbSE7coHlWV7mezqaJhXatiIzTPisV-gUDQn_IWljQammAB0x_kXzeTK-AfuJL7agonPZplSKx4ViT4rtpIdd4_v7nggYzVnOu-1YqMO9GiYriJPaG7-xIfuwasKrXwlMlTVqtc0WGMxIg3nEarQOSPz8Rgz91FX-eRo4GpuBRMs_EFecPJb0-f787KFq375dd0')",
+                        "hero-2": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBot4j3rDWfwgrtW7P0x-H-hniMUEEMQZWIWxzvDY-mm5s3RRZawJ4T8HdwWfWVC3JUsoDRvEQWxqY4FyaTz96Pfsk_Pxvsr7ArxlEHqcim6sKI5tpEVnX0r7Xw8jbFeu2Cwacpzuvps7vUttBfj28cyMqHDB_yGcvab5ruwAyCQtaqaP8ut01URdtEkVVCZw_uKHo9iq57LdJwAAoEUPf3OiMqbXwlvqEEecu4f-M6VzyCTfys5231w6iPfyL7_29EQRxRpHhQfWk')",
+                        "hero-3": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCg7H3Ay56ybsRv5Fo4JBZHguOQNE79obsdscj4weUmJIT6dv0e8sFJoNY_t5_I8w3gf6rn7wz4f7siF_1gX8Rrzar-AwPpj6KqPfXfqC1opS8LRu1-8RzLDlWPlQYsGM4wM05-KPrBRMlnX0jCe4khadwShUksY29FcPRPLLs5YjQAp9U2COttA2CWTbFtRUIGdtqexyMmcnIMWUsvpy3cDQ2DLIVOz8Qa8Wm_M09xaI6P1_qP_vo4wtNFK0tdR3e1ZIb-uaS_8uU')",
 
                         "menu-1": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCg7H3Ay56ybsRv5Fo4JBZHguOQNE79obsdscj4weUmJIT6dv0e8sFJoNY_t5_I8w3gf6rn7wz4f7siF_1gX8Rrzar-AwPpj6KqPfXfqC1opS8LRu1-8RzLDlWPlQYsGM4wM05-KPrBRMlnX0jCe4khadwShUksY29FcPRPLLs5YjQAp9U2COttA2CWTbFtRUIGdtqexyMmcnIMWUsvpy3cDQ2DLIVOz8Qa8Wm_M09xaI6P1_qP_vo4wtNFK0tdR3e1ZIb-uaS_8uU')"
                     }
@@ -66,25 +68,28 @@
 
     <main class="pt-20">
 
-        <section class="h-[560px] bg-hero bg-cover bg-center rounded-3xl mx-4 md:mx-10 mt-2 
-         flex flex-col items-center justify-center text-white text-center gap-5
-         relative overflow-hidden">
+        <section class="relative h-[560px] rounded-3xl mx-4 md:mx-10 mt-2 overflow-hidden">
 
-            <div class="absolute inset-0 bg-black/10 backdrop-blur-[1px]"></div>
+            <!-- Slides -->
+            <div
+                class="slide absolute inset-0 bg-hero-1 bg-cover bg-center opacity-100 transition-opacity duration-700">
+            </div>
+            <div class="slide absolute inset-0 bg-hero-2 bg-cover bg-center opacity-0 transition-opacity duration-700">
+            </div>
+            <div class="slide absolute inset-0 bg-hero-3 bg-cover bg-center opacity-0 transition-opacity duration-700">
+            </div>
 
-            <!-- Isi Hero -->
-            <div class="relative z-10">
-                <h1 class="text-5xl font-black drop-shadow-lg">Gourmet Grove</h1>
-                <p class="text-xl drop-shadow-md">Experience Authentic Flavors</p>
 
-                <button id="ExploreMenuBtn"
-                    class="h-12 mt-4 px-5 bg-primary rounded-lg font-bold text-white shadow-md hover:shadow-lg transition">
-                    Explore Our Menu
-                </button>
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/10 to-black/40"></div>
+
+            <!-- Content -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-white z-10">
+                <h1 class="text-5xl font-black">Gourmet Grove</h1>
+                <p class="text-xl">Experience Authentic Flavors</p>
             </div>
 
         </section>
-
 
         <!-- BEST SELLER -->
         <h3 class="text-3xl font-bold text-center mt-12">Best Seller</h3>
@@ -160,7 +165,7 @@
 
     </main>
 
-      <!-- POPUP AD -->
+    <!-- POPUP AD -->
     <div id="popup-ad"
         class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 opacity-0 pointer-events-none transition-all duration-300">
 
@@ -184,63 +189,75 @@
 
 
     <!-- FOOTER SECTION -->
-    <footer
-    class="bg-secondary/50 dark:bg-background-dark dark:border-t dark:border-gray-700 px-5 py-10 text-center">
-    <div class="max-w-7xl mx-auto @container">
+    <footer class="bg-secondary/50 dark:bg-background-dark dark:border-t dark:border-gray-700 px-5 py-10 text-center">
+        <div class="max-w-7xl mx-auto @container">
 
-        <div class="flex flex-wrap items-start justify-center gap-8 @[480px]:flex-row @[480px]:justify-around">
+            <!-- 3 Kolom Utama -->
+            <div class="flex flex-wrap items-start justify-center gap-8 @[480px]:flex-row @[480px]:justify-around">
 
-            <!-- Operating Hours -->
-            <div
-                class="flex flex-col items-center @[480px]:items-start gap-2 min-w-40 text-center @[480px]:text-left">
-                <h4 class="font-bold text-lg text-text-dark dark:text-white">Operating Hours</h4>
-                <p class="text-gray-700 dark:text-gray-300 text-base leading-normal">
-                    Daily: 11am - 10pm
-                </p>
+                <!-- Operating Hours -->
+                <div
+                    class="flex flex-col items-center @[480px]:items-start gap-2 min-w-40 text-center @[480px]:text-left">
+                    <h4 class="font-bold text-lg text-text-dark dark:text-white">Operating Hours</h4>
+                    <p class="text-gray-700 dark:text-gray-300 text-base leading-normal">
+                        Daily: 11am - 10pm
+                    </p>
+                </div>
+
+                <!-- Address -->
+                <div
+                    class="flex flex-col items-center @[480px]:items-start gap-2 min-w-40 text-center @[480px]:text-left">
+                    <h4 class="font-bold text-lg text-text-dark dark:text-white">Address</h4>
+                    <p class="text-gray-700 dark:text-gray-300 text-base leading-normal">
+                        123 Foodie Lane, Gourmet City
+                    </p>
+                    <a class="text-primary hover:underline" href="#">Get Directions</a>
+                </div>
+
+                <!-- Quick Links -->
+                <div
+                    class="flex flex-col items-center @[480px]:items-start gap-2 min-w-40 text-center @[480px]:text-left">
+                    <h4 class="font-bold text-lg text-text-dark dark:text-white">Quick Links</h4>
+
+                    <a href="menu_page.html" class="text-gray-700 dark:text-gray-300 hover:text-primary text-base">
+                        Menu
+                    </a>
+
+                    <a href="public_voucher_page.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary text-base">
+                        Vouchers
+                    </a>
+
+                    <a href="public_about_us_page.html"
+                        class="text-gray-700 dark:text-gray-300 hover:text-primary text-base">
+                        About Us
+                    </a>
+                </div>
             </div>
 
-            <!-- Address -->
-            <div
-                class="flex flex-col items-center @[480px]:items-start gap-2 min-w-40 text-center @[480px]:text-left">
-                <h4 class="font-bold text-lg text-text-dark dark:text-white">Address</h4>
-                <p class="text-gray-700 dark:text-gray-300 text-base leading-normal">
-                    123 Foodie Lane, Gourmet City
-                </p>
-                <a class="text-primary hover:underline" href="#">Get Directions</a>
+            <!-- Social Icons -->
+            <div class="flex justify-center gap-6 mt-10 mb-4">
+                <a href="#">
+                    <img class="dark:invert w-6 h-6"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbCyjModdrr1Uof7C65RYku5sooLd-U9bsfIoqyUTl6WbFJB5jRXOr5MXdFFGeSNh1gtwxm9dzCWHWCTrspImySImxRUAq8RsCIAaOwnEBU2f7ToLnM_n-edDLTVGpnBgplhd_yDoriuH72PGvV-l9y6Y4BTj7qWPIwhOcfefYL4_kuUpqaJAFPsjUWdciCT3utHD5cr8UHH8FIaAWo4HZ0dpyxmGtBtZbydRhfamKMQ8kWt8th_RyR0c7Xr_P0xQahtx2o8t2DCM" />
+                </a>
+                <a href="#">
+                    <img class="dark:invert w-6 h-6"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbCyjModdrr1Uof7C65RYku5sooLd-U9bsfIoqyUTl6WbFJB5jRXOr5MXdFFGeSNh1gtwxm9dzCWHWCTrspImySImxRUAq8RsCIAaOwnEBU2f7ToLnM_n-edDLTVGpnBgplhd_yDoriuH72PGvV-l9y6Y4BTj7qWPIwhOcfefYL4_kuUpqaJAFPsjUWdciCT3utHD5cr8UHH8FIaAWo4HZ0dpyxmGtBtZbydRhfamKMQ8kWt8th_RyR0c7Xr_P0xQahtx2o8t2DCM" />
+                </a>
+                <a href="#">
+                    <img class="dark:invert w-6 h-6"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbCyjModdrr1Uof7C65RYku5sooLd-U9bsfIoqyUTl6WbFJB5jRXOr5MXdFFGeSNh1gtwxm9dzCWHWCTrspImySImxRUAq8RsCIAaOwnEBU2f7ToLnM_n-edDLTVGpnBgplhd_yDoriuH72PGvV-l9y6Y4BTj7qWPIwhOcfefYL4_kuUpqaJAFPsjUWdciCT3utHD5cr8UHH8FIaAWo4HZ0dpyxmGtBtZbydRhfamKMQ8kWt8th_RyR0c7Xr_P0xQahtx2o8t2DCM" />
+                </a>
             </div>
 
-            <!-- Share -->
-            <div class="flex flex-col items-center gap-2 min-w-40">
-                <h4 class="font-bold text-lg text-text-dark dark:text-white">Share</h4>
-
-                <img class="rounded-lg w-[320px] h-[320px] object-cover"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8PYaBO4S8RvE21loFFSbXMtS6HXDbTQPw5LkcXXgtaQt3l01T7_bGtqdf9I0xHDvABk8eIez--kdCWHvNNEWte0jvTAsnDe9lNwHeGTFvpiMS0XgpfB4_IIO-1c853V31DvAoOJ5JZgkKlJ7HpRptO2zDon9bjKINKLZ24gJxE07rqzdSkHH6sbfpM7tvWCA_T6jr8Xs_0Za11CKAk5DtgHtMvq2JeZ2exqBNUs58RZkp04wRBwCyJv7uC2pxumWCbrtDuJn-uGM" />
-            </div>
+            <p class="text-gray-600 dark:text-gray-400 text-sm leading-normal">
+                © 2023 Gourmet Grove. All Rights Reserved.
+            </p>
 
         </div>
+    </footer>
 
-        <!-- Social Icons -->
-        <div class="flex justify-center gap-6 mt-8 mb-4">
-            <a href="#">
-                <img class="dark:invert w-6 h-6"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbCyjModdrr1Uof7C65RYku5sooLd-U9bsfIoqyUTl6WbFJB5jRXOr5MXdFFGeSNh1gtwxm9dzCWHWCTrspImySImxRUAq8RsCIAaOwnEBU2f7ToLnM_n-edDLTVGpnBgplhd_yDoriuH72PGvV-l9y6Y4BTj7qWPIwhOcfefYL4_kuUpqaJAFPsjUWdciCT3utHD5cr8UHH8FIaAWo4HZ0dpyxmGtBtZbydRhfamKMQ8kWt8th_RyR0c7Xr_P0xQahtx2o8t2DCM" />
-            </a>
-            <a href="#">
-                <img class="dark:invert w-6 h-6"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbCyjModdrr1Uof7C65RYku5sooLd-U9bsfIoqyUTl6WbFJB5jRXOr5MXdFFGeSNh1gtwxm9dzCWHWCTrspImySImxRUAq8RsCIAaOwnEBU2f7ToLnM_n-edDLTVGpnBgplhd_yDoriuH72PGvV-l9y6Y4BTj7qWPIwhOcfefYL4_kuUpqaJAFPsjUWdciCT3utHD5cr8UHH8FIaAWo4HZ0dpyxmGtBtZbydRhfamKMQ8kWt8th_RyR0c7Xr_P0xQahtx2o8t2DCM" />
-            </a>
-            <a href="#">
-                <img class="dark:invert w-6 h-6"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbCyjModdrr1Uof7C65RYku5sooLd-U9bsfIoqyUTl6WbFJB5jRXOr5MXdFFGeSNh1gtwxm9dzCWHWCTrspImySImxRUAq8RsCIAaOwnEBU2f7ToLnM_n-edDLTVGpnBgplhd_yDoriuH72PGvV-l9y6Y4BTj7qWPIwhOcfefYL4_kuUpqaJAFPsjUWdciCT3utHD5cr8UHH8FIaAWo4HZ0dpyxmGtBtZbydRhfamKMQ8kWt8th_RyR0c7Xr_P0xQahtx2o8t2DCM" />
-            </a>
-        </div>
-
-        <p class="text-gray-600 dark:text-gray-400 text-sm leading-normal">
-            © 2023 Gourmet Grove. All Rights Reserved.
-        </p>
-
-    </div>
-</footer>
 
     <!-- Link ke file JS -->
     <script type="module" src="ui_home.js"></script>
