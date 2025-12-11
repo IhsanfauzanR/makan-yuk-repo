@@ -1,6 +1,4 @@
-
 // PROFILE DROPDOWN
-
 const adminAvatar = document.getElementById("adminAvatar");
 const profileDropdown = document.getElementById("profileDropdown");
 
@@ -16,7 +14,6 @@ document.addEventListener("click", (e) => {
 
 
 // QR CODE GENERATOR
-
 (function () {
   const inputUrl = document.getElementById("qrInputUrl");
   const btnGenerate = document.getElementById("generateQrBtn");
@@ -73,28 +70,35 @@ document.addEventListener("click", (e) => {
 })();
 
 
-// POPUP DATA
-
+// POPUP DATA SYSTEM
 const popupList = document.getElementById("popupList");
 
-let popupData = [
-  {
-    title: "Summer Special",
-    desc: "Grilled Chicken Promo",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBcFY492Z3-NZrVPMx4ykiT5XYcO6cRo71cObZ53d4N4j3sSkxI2H7qRmb6ms2kFVaAR7aJO0hba5VscBJpdn07Hf9yHHmOJAvS5MFgZA7QndT0L3mHnPQhiwb9Cc73qZZshYlRUAUL3Z5EShv3S4aMYjDZdP49u0HHCNUcClzDJB3h42jfxqluSkRMXXpG22licHRYYVzWS8l5PJl2kltKFfZbiPzDSkgNZwzsVb5ZHT8bAHTwEuhURUUcELrXV0KQVPAffsen6hI",
-    active: true
-  },
-  {
-    title: "Healthy Bowls",
-    desc: "New Salad Menu",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtoDdd1BnOyNhmEAnXGDvz7UavoP2D7GbFFvTuPIc-RSauxFX95hAtqSvswYYH7oIVccz_yC8SLlxJyzJHO_66o_QlfMOYTgCShsu4R35NTLDWAn4Sp7AdOOuEPc_jldSsvPhtyTK-66cTc5JUhcYVo2Hy_S5s59aBlhUx6oWyh4DQJbtH8e-zbdHp1lErw-oifmx2sw_ckCmtcJ-OxBKYGfiy6QUCN6k_ku17sDpcfVCj-JWcThx8or7k_OFOpkXkX6w6KtBgJSs",
-    active: false
-  }
-];
+
+// ➤ LOAD DATA dari localStorage atau pakai default
+let popupData =
+  JSON.parse(localStorage.getItem("popupList")) || [
+    {
+      title: "Summer Special",
+      desc: "Grilled Chicken Promo",
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBcFY492Z3-NZrVPMx4ykiT5XYcO6cRo71cObZ53d4N4j3sSkxI2H7qRmb6ms2kFVaAR7aJO0hba5VscBJpdn07Hf9yHHmOJAvS5MFgZA7QndT0L3mHnPQhiwb9Cc73qZZshYlRUAUL3Z5EShv3S4aMYjDZdP49u0HHCNUcClzDJB3h42jfxqluSkRMXXpG22licHRYYVzWS8l5PJl2kltKFfZbiPzDSkgNZwzsVb5ZHT8bAHTwEuhURUUcELrXV0KQVPAffsen6hI",
+      active: true
+    },
+    {
+      title: "Healthy Bowls",
+      desc: "New Salad Menu",
+      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtoDdd1BnOyNhmEAnXGDvz7UavoP2D7GbFFvTuPIc-RSauxFX95hAtqSvswYYH7oIVccz_yC8SLlxJyzJHO_66o_QlfMOYTgCShsu4R35NTLDWAn4Sp7AdOOuEPc_jldSsvPhtyTK-66cTc5JUhcYVo2Hy_S5s59aBlhUx6oWyh4DQJbtH8e-zbdHp1lErw-oifmx2sw_ckCmtcJ-OxBKYGfiy6QUCN6k_ku17sDpcfVCj-JWcThx8or7k_OFOpkXkX6w6KtBgJSs",
+      active: false
+    }
+  ];
+
+
+// ➤ SIMPAN DATA
+function savePopupData() {
+  localStorage.setItem("popupList", JSON.stringify(popupData));
+}
 
 
 // RENDER POPUP LIST
-
 function renderPopups() {
   popupList.innerHTML = "";
 
@@ -110,22 +114,21 @@ function renderPopups() {
       </div>
 
       <label class="relative inline-flex items-center cursor-pointer mr-4">
-  <input 
-    type="checkbox" 
-    class="toggle-active sr-only peer"
-    data-index="${index}"
-    ${popup.active ? "checked" : ""}>
-  
-  <div class="w-11 h-6 bg-gray-300 rounded-full transition
-              peer-checked:bg-primary
-              after:content-[''] 
-              after:absolute after:top-[2px] after:left-[2px] 
-              after:bg-white after:border-gray-300 after:border 
-              after:rounded-full after:h-5 after:w-5 after:transition-all
-              peer-checked:after:translate-x-full">
-  </div>
-</label>
-
+        <input 
+          type="checkbox" 
+          class="toggle-active sr-only peer"
+          data-index="${index}"
+          ${popup.active ? "checked" : ""}>
+        
+        <div class="w-11 h-6 bg-gray-300 rounded-full transition
+                    peer-checked:bg-primary
+                    after:content-[''] 
+                    after:absolute after:top-[2px] after:left-[2px] 
+                    after:bg-white after:border-gray-300 after:border 
+                    after:rounded-full after:h-5 after:w-5 after:transition-all
+                    peer-checked:after:translate-x-full">
+        </div>
+      </label>
 
       <button class="btn-edit p-2 text-gray-600 hover:bg-gray-200 rounded-full" data-index="${index}">
         <span class="material-symbols-outlined">edit</span>
@@ -171,29 +174,31 @@ document.getElementById("addSave").onclick = async () => {
     active: false
   });
 
+  savePopupData();
   renderPopups();
   addModal.classList.add("hidden");
 
-  // reset input
   addTitle.value = "";
   addDesc.value = "";
   addImageFile.value = "";
 };
 
 
+// HAPUS & TOGGLE
 popupList.addEventListener("change", (e) => {
   if (e.target.classList.contains("toggle-active")) {
     const index = e.target.dataset.index;
     popupData[index].active = e.target.checked;
+    savePopupData();
   }
 });
-
 
 popupList.addEventListener("click", (e) => {
   if (e.target.closest(".btn-delete")) {
     const i = e.target.closest(".btn-delete").dataset.index;
     if (confirm("Hapus popup ini?")) {
       popupData.splice(i, 1);
+      savePopupData();
       renderPopups();
     }
   }
@@ -201,7 +206,6 @@ popupList.addEventListener("click", (e) => {
 
 
 // EDIT POPUP
-
 const editModal = document.getElementById("editPopupModal");
 const modalTitle = document.getElementById("modalTitle");
 const modalDesc = document.getElementById("modalDesc");
@@ -226,10 +230,13 @@ document.getElementById("modalSave").onclick = () => {
   popupData[editingIndex].title = modalTitle.value;
   popupData[editingIndex].desc = modalDesc.value;
 
+  savePopupData();
   renderPopups();
   editModal.classList.add("hidden");
 };
 
+
+// FILE TO BASE64
 function convertFileToBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
