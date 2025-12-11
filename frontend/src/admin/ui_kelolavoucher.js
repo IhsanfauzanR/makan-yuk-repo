@@ -129,3 +129,38 @@ function renderVouchers() {
         list.appendChild(li);
     });
 }
+
+document.getElementById("save-edit").addEventListener("click", () => {
+  const updatedVoucher = {
+    name: document.getElementById("edit-name").value,
+    discount: document.getElementById("edit-discount").value,
+    start: document.getElementById("edit-start").value,
+    end: document.getElementById("edit-end").value
+  };
+
+  // Update tampilan
+  if (updatedVoucher.name) document.getElementById("active-voucher-name").textContent = updatedVoucher.name;
+  if (updatedVoucher.discount) document.getElementById("active-voucher-discount").textContent = updatedVoucher.discount;
+
+  document.getElementById("active-voucher-date").textContent =
+    `Valid ${updatedVoucher.start} to ${updatedVoucher.end} • Min purchase $50`;
+
+  // ===============================
+  // ⏺ SIMPAN KE LOCAL STORAGE
+  // ===============================
+  localStorage.setItem("activeVoucher", JSON.stringify(updatedVoucher));
+
+  modalEdit.classList.add("hidden");
+});
+
+// ======================================
+// 🔄 LOAD DATA DARI LOCAL STORAGE
+// ======================================
+const savedVoucher = JSON.parse(localStorage.getItem("activeVoucher"));
+
+if (savedVoucher) {
+  document.getElementById("active-voucher-name").textContent = savedVoucher.name;
+  document.getElementById("active-voucher-discount").textContent = savedVoucher.discount;
+  document.getElementById("active-voucher-date").textContent =
+    `Valid ${savedVoucher.start} to ${savedVoucher.end} • Min purchase $50`;
+}
