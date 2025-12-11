@@ -85,7 +85,7 @@ model menu {
   updated_at    DateTime @updatedAt
 
   admin       admin?         @relation(fields: [admin_id], references: [id], onUpdate: Cascade)
-  kategori    kategori_menu? @relation(fields: [kategori_id], references: [id], onUpdate: Cascade)
+  kategori    kategori_menu? @relation(fields: [kategori_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
   media       media[]
 }
 
