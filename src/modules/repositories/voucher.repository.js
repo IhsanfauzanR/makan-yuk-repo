@@ -1,37 +1,28 @@
-// src/modules/repositories/voucher.repository.js
+import prisma from "../../db/index.js";
 
-import prisma from "../../../prisma/index.js";
-
-// GET all voucher
-export const findAllVoucher = async() => {
-    return await prisma.voucher.findMany();
+export const findAllVoucher = () => {
+    return prisma.voucher.findMany();
 };
 
-// GET detail voucher by ID
-export const findVoucherById = async(id) => {
-    return await prisma.voucher.findUnique({
+export const findVoucherById = (id) => {
+    return prisma.voucher.findUnique({
         where: { id },
     });
 };
 
-// CREATE new voucher
-export const createVoucher = async(data) => {
-    return await prisma.voucher.create({
-        data,
-    });
+export const createVoucher = (data) => {
+    return prisma.voucher.create({ data });
 };
 
-// UPDATE voucher
-export const updateVoucher = async(id, data) => {
-    return await prisma.voucher.update({
+export const updateVoucher = (id, data) => {
+    return prisma.voucher.update({
         where: { id },
         data,
     });
 };
 
-// DELETE voucher
-export const deleteVoucher = async(id) => {
-    return await prisma.voucher.delete({
+export const deleteVoucher = (id) => {
+    return prisma.voucher.delete({
         where: { id },
     });
 };

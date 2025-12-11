@@ -1,51 +1,66 @@
-import prisma from "../../prisma/index.js";
 import { customAlphabet } from "nanoid";
+import {
+    findAllVoucher,
+    findVoucherById,
+    createVoucher,
+    updateVoucher,
+    deleteVoucher,
+} from "../repositories/voucher.repository.js";
 
-const nanoid = customAlphabet("ABCDEFGHIJKLMNOPQRSUTVWXYZ0123456789", 10);
+const nanoid = customAlphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 10);
 
-// GET ALL
 export const getAllVoucherService = async() => {
-    return await prisma.voucher.findMany();
+    return await findAllVoucher();
 };
 
-// GET DETAIL
 export const getVoucherDetailService = async(id) => {
-    return await prisma.voucher.findUnique({ where: { id } });
+    const data = await findVoucherById(id);
+
+    if (!data) {
+        return { status: false, message: "Voucher tidak ditemukan" };
+    }
+
+    return { status: true, data };
 };
 
-// CREATE
 export const createVoucherService = async(body) => {
-    const kode = nanoid(); // generate kode unik
+    const kode = nanoid();
 
-    const data = await prisma.voucher.create({
-        data: {
-            kode: kode,
-            deskripsi: body.deskripsi,
-            diskon: body.diskon,
-            tanggal_mulai: new Date(body.tanggal_mulai),
-            tanggal_selesai: new Date(body.tanggal_selesai),
-        },
+    const data = await createVoucher({
+        kode,
+        deskripsi: body.deskripsi,
+        diskon: Number(body.diskon),
+        tanggal_mulai: new Date(body.tanggal_mulai),
+        tanggal_selesai: new Date(body.tanggal_selesai),
+        admin_id: body.admin_id ? Number(body.admin_id) : null,
     });
 
-    return data;
+    return { status: true, data };
 };
 
-// UPDATE
 export const updateVoucherService = async(id, body) => {
-    const data = await prisma.voucher.update({
-        where: { id },
-        data: {
-            deskripsi: body.deskripsi,
-            diskon: body.diskon,
-            tanggal_mulai: new Date(body.tanggal_mulai),
-            tanggal_selesai: new Date(body.tanggal_selesai),
-        },
+    const exist = await findVoucherById(id);
+    if (!exist) {
+        return { status: false, message: "Voucher tidak ditemukan" };
+    }
+
+    const data = await updateVoucher(id, {
+        deskripsi: body.deskripsi,
+        diskon: Number(body.diskon),
+        tanggal_mulai: new Date(body.tanggal_mulai),
+        tanggal_selesai: new Date(body.tanggal_selesai),
+        admin_id: body.admin_id ? Number(body.admin_id) : null,
     });
 
-    return data;
+    return { status: true, data };
 };
 
-// DELETE
 export const deleteVoucherService = async(id) => {
-    return await prisma.voucher.delete({ where: { id } });
+    const exist = await findVoucherById(id);
+    if (!exist) {
+        return { status: false, message: "Voucher tidak ditemukan" };
+    }
+
+    await deleteVoucher(id);
+    return { status: true };
 };

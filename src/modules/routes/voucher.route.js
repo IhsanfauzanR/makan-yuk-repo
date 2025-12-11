@@ -1,18 +1,18 @@
 import express from "express";
 import {
-    getVouchers,
+    getVoucher,
     getVoucherDetail,
-    addVoucher,
-    editVoucher,
-    deleteVoucher
+    createVoucher,
+    updateVoucher,
+    deleteVoucher,
 } from "../controllers/voucher.controller.js";
 
 const router = express.Router();
 
-router.get("/", getVouchers);
+router.get("/", getVoucher);
 router.get("/:id", getVoucherDetail);
-router.post("/", addVoucher);
-router.put("/:id", editVoucher);
+router.post("/", createVoucher);
+router.put("/:id", updateVoucher);
 router.delete("/:id", deleteVoucher);
 
 export default router;

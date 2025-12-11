@@ -116,6 +116,7 @@ model voucher {
   id         Int      @id @default(autoincrement())
   kode       String   @unique
   deskripsi  String?
+  diskon     Int
   tanggal_mulai   DateTime
   tanggal_selesai DateTime
   admin_id        Int?
