@@ -148,17 +148,11 @@
                         <p class="text-[#897561] text-sm">Active</p>
                       </div>
 
-                      <p id="active-name" class="text-[#181411] dark:text-white text-lg font-bold">
-                        Weekend Special
-                      </p>
+                      <p class="text-[#181411] dark:text-white text-lg font-bold">Weekend Special</p>
 
                       <div class="flex flex-col">
-                        <p id="active-discount" class="text-primary text-lg font-bold">
-                          20% Off
-                        </p>
-                        <p id="active-period" class="text-[#897561] text-sm">
-                          Valid 2023-10-27 to 2023-10-29 • Min purchase $50
-                        </p>
+                        <p class="text-primary text-lg font-bold">20% Off</p>
+                        <p class="text-[#897561] text-sm">Valid 2023-10-27 to 2023-10-29 • Min purchase $50</p>
                       </div>
 
                       <button id="btn-edit"
@@ -247,6 +241,30 @@
 
         </div>
       </div>
+
+<div>
+    <h2>Tambah Voucher</h2>
+    <input id="voucherName" placeholder="Nama Voucher">
+    
+    <select id="voucherStatus">
+        <option value="active">Active</option>
+        <option value="upcoming">Upcoming</option>
+        <option value="expired">Expired</option>
+    </select>
+
+    <button onclick="addVoucher()">Tambah Voucher</button>
+</div>
+
+<hr>
+
+<div>
+    <button onclick="changeTab('active')">Active</button>
+    <button onclick="changeTab('upcoming')">Upcoming</button>
+    <button onclick="changeTab('expired')">Expired</button>
+</div>
+
+<h3 id="tabTitle">Active</h3>
+<ul id="voucherList"></ul>
 
 
       <!-- Modal Edit -->

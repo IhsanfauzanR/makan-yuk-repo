@@ -78,51 +78,54 @@ document.getElementById("save-edit").addEventListener("click", () => {
   modalEdit.classList.add("hidden");
 });
 
-// ====== OPEN EDIT MODAL ======
-document.getElementById("btn-edit")?.addEventListener("click", () => {
-  document.getElementById("modal-edit").classList.remove("hidden");
-});
+let activeVouchers = [];
+let upcomingVouchers = [];
+let expiredVouchers = [];
 
-// ====== CLOSE EDIT MODAL ======
-document.getElementById("close-edit")?.addEventListener("click", () => {
-  document.getElementById("modal-edit").classList.add("hidden");
-});
+let currentTab = 'active';
 
-document.getElementById("save-edit")?.addEventListener("click", () => {
-  const name = document.getElementById("edit-name").value;
-  const discount = document.getElementById("edit-discount").value;
-  const start = document.getElementById("edit-start").value;
-  const end = document.getElementById("edit-end").value;
+function addVoucher() {
+    const name = document.getElementById("voucherName").value;
+    const status = document.getElementById("voucherStatus").value;
 
-  // ==== SIMPAN KE localStorage ====
-  const voucherData = {
-    name: name,
-    discount: discount,
-    start: start,
-    end: end
-  };
+    if (!name) {
+        alert("Nama voucher tidak boleh kosong!");
+        return;
+    }
 
-  localStorage.setItem("voucherActive", JSON.stringify(voucherData));
+    const newVoucher = { name: name };
 
-  // ==== UPDATE TAMPILAN ====
-  updateActiveVoucher(voucherData);
+    // Masukkan ke kategori yang sesuai
+    if (status === "active") activeVouchers.push(newVoucher);
+    if (status === "upcoming") upcomingVouchers.push(newVoucher);
+    if (status === "expired") expiredVouchers.push(newVoucher);
 
-  document.getElementById("modal-edit").classList.add("hidden");
-  alert("Voucher berhasil disimpan!");
-});
+    // Setelah tambah voucher, render ulang tab yang sedang dibuka
+    renderVouchers();
 
-function updateActiveVoucher(data) {
-  document.getElementById("active-name").textContent = data.name;
-  document.getElementById("active-discount").textContent = data.discount;
-  document.getElementById("active-period").textContent =
-    `Valid ${data.start} to ${data.end}`;
+    // Bersihkan input
+    document.getElementById("voucherName").value = "";
 }
-// ==== LOAD DATA SAAT HALAMAN DIBUKA ====
-document.addEventListener("DOMContentLoaded", () => {
-  const saved = localStorage.getItem("voucherActive");
 
-  if (saved) {
-    const data = JSON.parse(saved);
-    updateActiveVoucher(data);
-  }
-});
+function changeTab(tab) {
+    currentTab = tab;
+    document.getElementById("tabTitle").textContent = tab.charAt(0).toUpperCase() + tab.slice(1);
+    renderVouchers();
+}
+
+function renderVouchers() {
+    const list = document.getElementById("voucherList");
+    list.innerHTML = "";
+
+    let vouchersToShow = [];
+
+    if (currentTab === "active") vouchersToShow = activeVouchers;
+    if (currentTab === "upcoming") vouchersToShow = upcomingVouchers;
+    if (currentTab === "expired") vouchersToShow = expiredVouchers;
+
+    vouchersToShow.forEach(voucher => {
+        const li = document.createElement("li");
+        li.textContent = voucher.name;
+        list.appendChild(li);
+    });
+}
