@@ -1,4 +1,3 @@
-
 //ELEMENTS
 
 const inputTitle = document.getElementById("inputTitle");
@@ -287,4 +286,3 @@ document.querySelectorAll('tbody[data-content="archive"] a[href="#"]').forEach(v
 viewClose.addEventListener("click", () => {
   viewModal.classList.add("hidden");
 });
-
