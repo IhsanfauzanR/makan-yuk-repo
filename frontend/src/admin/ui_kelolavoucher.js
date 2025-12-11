@@ -77,3 +77,52 @@ document.getElementById("save-edit").addEventListener("click", () => {
 
   modalEdit.classList.add("hidden");
 });
+
+// ====== OPEN EDIT MODAL ======
+document.getElementById("btn-edit")?.addEventListener("click", () => {
+  document.getElementById("modal-edit").classList.remove("hidden");
+});
+
+// ====== CLOSE EDIT MODAL ======
+document.getElementById("close-edit")?.addEventListener("click", () => {
+  document.getElementById("modal-edit").classList.add("hidden");
+});
+
+document.getElementById("save-edit")?.addEventListener("click", () => {
+  const name = document.getElementById("edit-name").value;
+  const discount = document.getElementById("edit-discount").value;
+  const start = document.getElementById("edit-start").value;
+  const end = document.getElementById("edit-end").value;
+
+  // ==== SIMPAN KE localStorage ====
+  const voucherData = {
+    name: name,
+    discount: discount,
+    start: start,
+    end: end
+  };
+
+  localStorage.setItem("voucherActive", JSON.stringify(voucherData));
+
+  // ==== UPDATE TAMPILAN ====
+  updateActiveVoucher(voucherData);
+
+  document.getElementById("modal-edit").classList.add("hidden");
+  alert("Voucher berhasil disimpan!");
+});
+
+function updateActiveVoucher(data) {
+  document.getElementById("active-name").textContent = data.name;
+  document.getElementById("active-discount").textContent = data.discount;
+  document.getElementById("active-period").textContent =
+    `Valid ${data.start} to ${data.end}`;
+}
+// ==== LOAD DATA SAAT HALAMAN DIBUKA ====
+document.addEventListener("DOMContentLoaded", () => {
+  const saved = localStorage.getItem("voucherActive");
+
+  if (saved) {
+    const data = JSON.parse(saved);
+    updateActiveVoucher(data);
+  }
+});
