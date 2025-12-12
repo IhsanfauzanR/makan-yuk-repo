@@ -1,118 +1,91 @@
-import {
-  findAllBanner,
-  findBannerById,
-  findActiveBanner,
-  createBanner,
-  updateBannerById,
-  deleteBannerById,
-} from "../repositories/banner.repository.js";
+// Business Logic Layer - OOP Version
 
-const parseBoolean = (value, defaultValue = false) => {
-  if (value === undefined || value === null || value === "") {
+import bannerRepository from "../repositories/banner.repository.js";
+
+class BannerService {
+  parseBoolean(value, defaultValue = false) {
+    if (value === undefined || value === null || value === "") {
+      return defaultValue;
+    }
+    if (typeof value === "boolean") return value;
+
+    const lower = String(value).toLowerCase();
+    if (["true", "1", "yes"].includes(lower)) return true;
+    if (["false", "0", "no"].includes(lower)) return false;
+
     return defaultValue;
   }
-  if (typeof value === "boolean") return value;
-  const lower = String(value).toLowerCase();
-  if (lower === "true" || lower === "1" || lower === "yes") return true;
-  if (lower === "false" || lower === "0" || lower === "no") return false;
-  return defaultValue;
-};
 
-const normalizeImagePath = (filePath) => {
-  if (!filePath) return null;
-  const normalized = filePath.replace(/\\/g, "/");
-  return normalized.startsWith("/") ? normalized : `/${normalized}`;
-};
-
-const getAllBannerService = async () => {
-  const banners = await findAllBanner();
-  return banners;
-};
-
-const getBannerByIdService = async (bannerId) => {
-  const banner = await findBannerById(bannerId);
-  if (!banner) {
-    throw new Error("Banner tidak ditemukan");
-  }
-  return banner;
-};
-
-const getActiveBannerService = async () => {
-  const banners = await findActiveBanner();
-  return banners;
-};
-
-const createBannerService = async (payload) => {
-  const { judul, tautan, isAktif, file, adminId } = payload;
-
-  if (!adminId) {
-    throw new Error("Admin tidak valid");
+  normalizeImagePath(filePath) {
+    if (!filePath) return null;
+    const normalized = filePath.replace(/\\/g, "/");
+    return normalized.startsWith("/") ? normalized : `/${normalized}`;
   }
 
-  if (!judul) {
-    throw new Error("Judul banner wajib diisi");
+  async getAll() {
+    return bannerRepository.findAll();
   }
 
-  if (!file) {
-    throw new Error("Gambar banner wajib diupload");
+  async getById(bannerId) {
+    const banner = await bannerRepository.findById(bannerId);
+    if (!banner) {
+      throw new Error("Banner tidak ditemukan");
+    }
+    return banner;
   }
 
-  const isAktifBool = parseBoolean(isAktif, false);
-  const gambarPath = normalizeImagePath(file.path);
-
-  const bannerData = {
-    judul,
-    tautan: tautan || null,
-    isAktif: isAktifBool,
-    gambar: gambarPath,
-    adminId,
-  };
-
-  const banner = await createBanner(bannerData);
-  return banner;
-};
-
-const updateBannerService = async (bannerId, payload) => {
-  const { judul, tautan, isAktif, file, adminId } = payload;
-
-  const existingBanner = await findBannerById(bannerId);
-  if (!existingBanner) {
-    throw new Error("Banner tidak ditemukan");
+  async getActive() {
+    return bannerRepository.findActive();
   }
 
-  const isAktifBool =
-    isAktif !== undefined
-      ? parseBoolean(isAktif, existingBanner.isAktif)
-      : existingBanner.isAktif;
+  async create(payload) {
+    const { judul, tautan, isAktif, file, adminId } = payload;
 
-  const gambarPath = file ? normalizeImagePath(file.path) : undefined;
+    if (!adminId) throw new Error("Admin tidak valid");
+    if (!judul) throw new Error("Judul banner wajib diisi");
+    if (!file) throw new Error("Gambar banner wajib diupload");
 
-  const bannerData = {
-    judul: judul ?? existingBanner.judul,
-    tautan: tautan ?? existingBanner.tautan,
-    isAktif: isAktifBool,
-    gambar: gambarPath,
-    adminId: adminId ?? existingBanner.admin_id,
-  };
+    const bannerData = {
+      judul,
+      tautan: tautan || null,
+      isAktif: this.parseBoolean(isAktif, false),
+      gambar: this.normalizeImagePath(file.path),
+      adminId,
+    };
 
-  const updated = await updateBannerById(bannerId, bannerData);
-  return updated;
-};
-
-const deleteBannerService = async (bannerId) => {
-  const existingBanner = await findBannerById(bannerId);
-  if (!existingBanner) {
-    throw new Error("Banner tidak ditemukan");
+    return bannerRepository.create(bannerData);
   }
 
-  await deleteBannerById(bannerId);
-};
+  async update(bannerId, payload) {
+    const existing = await bannerRepository.findById(bannerId);
+    if (!existing) {
+      throw new Error("Banner tidak ditemukan");
+    }
 
-export {
-  getAllBannerService,
-  getBannerByIdService,
-  getActiveBannerService,
-  createBannerService,
-  updateBannerService,
-  deleteBannerService,
-};
+    const bannerData = {
+      judul: payload.judul ?? existing.judul,
+      tautan: payload.tautan ?? existing.tautan,
+      isAktif:
+        payload.isAktif !== undefined
+          ? this.parseBoolean(payload.isAktif, existing.isAktif)
+          : existing.isAktif,
+      gambar: payload.file
+        ? this.normalizeImagePath(payload.file.path)
+        : undefined,
+      adminId: payload.adminId ?? existing.admin_id,
+    };
+
+    return bannerRepository.updateById(bannerId, bannerData);
+  }
+
+  async delete(bannerId) {
+    const existing = await bannerRepository.findById(bannerId);
+    if (!existing) {
+      throw new Error("Banner tidak ditemukan");
+    }
+
+    return bannerRepository.deleteById(bannerId);
+  }
+}
+
+export default new BannerService();

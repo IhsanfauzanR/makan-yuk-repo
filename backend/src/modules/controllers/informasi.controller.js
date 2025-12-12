@@ -1,13 +1,9 @@
-import {
-  getInformasiService,
-  updateInformasiService,
-} from "../services/informasi.service.js";
-
+import informasiService from "../services/informasi.service.js";
 
 // GET INFORMASI RESTORAN (ADMIN & PUBLIC)
-export const getInformasiController = async (req, res) => {
+const getInformasiController = async (req, res) => {
   try {
-    const data = await getInformasiService();
+    const data = await informasiService.get();
 
     res.status(200).json({
       success: true,
@@ -25,18 +21,18 @@ export const getInformasiController = async (req, res) => {
 };
 
 // UPDATE INFORMASI RESTORAN (ADMIN)
-export const updateInformasiController = async (req, res) => {
+const updateInformasiController = async (req, res) => {
   try {
-    const { jam_buka, visi, misi } = req.body;
+    const { jam_buka, visi, misi, latar_belakang } = req.body;
 
-    // file multiple → logo, fav_icon
     const logoFile = req.files?.logo?.[0] || null;
     const favIconFile = req.files?.fav_icon?.[0] || null;
 
-    const updated = await updateInformasiService({
+    const updated = await informasiService.update({
       jam_buka,
       visi,
       misi,
+      latar_belakang,
       logoFile,
       favIconFile,
       adminId: req.adminId,
@@ -55,4 +51,9 @@ export const updateInformasiController = async (req, res) => {
       error: error.message,
     });
   }
+};
+
+export {
+  getInformasiController,
+  updateInformasiController,
 };
