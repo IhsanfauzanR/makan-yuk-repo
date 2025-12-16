@@ -1,75 +1,61 @@
-import {
-  findInformasi,
-  createInformasiDefault,
-  updateInformasi,
-} from "../repositories/informasi.repository.js";
+// Business Logic Layer - OOP Version
 
-// normalisasi path file (Windows => slash)
-const normalizeImagePath = (filePath) => {
-  if (!filePath) return null;
-  const normalized = filePath.replace(/\\/g, "/");
-  return normalized.startsWith("/") ? normalized : `/${normalized}`;
-};
+import informasiRepository from "../repositories/informasi.repository.js";
 
-// ===============================
-// GET INFORMASI RESTORAN
-// ===============================
-const getInformasiService = async () => {
-  let info = await findInformasi();
-
-  // Jika belum ada row → buat default sekali
-  if (!info) {
-    info = await createInformasiDefault();
+class InformasiService {
+  normalizeImagePath(filePath) {
+    if (!filePath) return null;
+    const normalized = filePath.replace(/\\/g, "/");
+    return normalized.startsWith("/") ? normalized : `/${normalized}`;
   }
 
-  return info;
-};
+  async get() {
+    let info = await informasiRepository.findFirst();
 
-// ===============================
-// UPDATE INFORMASI RESTORAN
-// ===============================
-const updateInformasiService = async (payload) => {
-  const {
-    jam_buka,
-    visi,
-    misi,
-    latar_belakang,
-    adminId,
-    logoFile,
-    favIconFile,
-  } = payload;
+    // Single-row pattern: buat default jika belum ada
+    if (!info) {
+      info = await informasiRepository.createDefault();
+    }
 
-  // Validasi wajib
-  if (!jam_buka) throw new Error("Jam buka wajib diisi");
-  if (!visi) throw new Error("Visi wajib diisi");
-  if (!adminId) throw new Error("Admin tidak valid");
-
-  // Ambil data awal untuk merge
-  let info = await findInformasi();
-  if (!info) {
-    info = await createInformasiDefault();
+    return info;
   }
 
-  // Normalisasi file
-  const logoPath = logoFile ? normalizeImagePath(logoFile.path) : info.logo;
-  const favIconPath = favIconFile
-    ? normalizeImagePath(favIconFile.path)
-    : info.fav_icon;
+  async update(payload) {
+    const {
+      jam_buka,
+      visi,
+      misi,
+      latar_belakang,
+      adminId,
+      logoFile,
+      favIconFile,
+    } = payload;
 
-  // Build data update
-  const dataToUpdate = {
-    logo: logoPath,
-    fav_icon: favIconPath,
-    jam_buka,
-    visi,
-    misi: misi ?? info.misi,
-    latar_belakang: latar_belakang ?? info.latar_belakang,
-    admin_id: adminId,
-  };
+    if (!jam_buka) throw new Error("Jam buka wajib diisi");
+    if (!visi) throw new Error("Visi wajib diisi");
+    if (!adminId) throw new Error("Admin tidak valid");
 
-  // Update database
-  const updatedInfo = await updateInformasi(dataToUpdate);
-  return updatedInfo;
-};
+    let info = await informasiRepository.findFirst();
+    if (!info) {
+      info = await informasiRepository.createDefault();
+    }
 
-export { getInformasiService, updateInformasiService };
+    const dataToUpdate = {
+      logo: logoFile
+        ? this.normalizeImagePath(logoFile.path)
+        : info.logo,
+      fav_icon: favIconFile
+        ? this.normalizeImagePath(favIconFile.path)
+        : info.fav_icon,
+      jam_buka,
+      visi,
+      misi: misi ?? info.misi,
+      latar_belakang: latar_belakang ?? info.latar_belakang,
+      admin_id: adminId,
+    };
+
+    return informasiRepository.updateById(info.id, dataToUpdate);
+  }
+}
+
+export default new InformasiService();

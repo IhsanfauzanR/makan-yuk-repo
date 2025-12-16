@@ -1,17 +1,11 @@
-// src/modules/controllers/admin.controller.js
-// Folder ini khusus buat req & send
+// Folder ini khusus buat handle HTTP request & response (Controller Layer)
 
-import {
-  createAdminService,
-  deleteAdminByIdService,
-  getAdminByIdService,
-  getAllAdminService,
-  loginAdminService,
-} from "../services/admin.service.js";
+import adminService from "../services/admin.service.js";
 
+// GET /admin
 const getAllAdminController = async (req, res) => {
   try {
-    const admin = await getAllAdminService();
+    const admin = await adminService.getAll();
 
     res.status(200).json({
       success: true,
@@ -28,10 +22,11 @@ const getAllAdminController = async (req, res) => {
   }
 };
 
+// GET /admin/:adminId
 const getAdminByIdController = async (req, res) => {
   try {
     const adminId = parseInt(req.params.adminId);
-    const admin = await getAdminByIdService(adminId);
+    const admin = await adminService.getById(adminId);
 
     res.status(200).json({
       success: true,
@@ -48,15 +43,16 @@ const getAdminByIdController = async (req, res) => {
   }
 };
 
+// POST /admin
 const createAdminController = async (req, res) => {
   try {
     const adminData = req.body;
-    const admin = await createAdminService(adminData);
+    const admin = await adminService.create(adminData);
 
     res.status(201).json({
       success: true,
       code: 201,
-      message: "create data succes brow!",
+      message: "Create data success",
       data: admin,
     });
   } catch (error) {
@@ -68,15 +64,16 @@ const createAdminController = async (req, res) => {
   }
 };
 
+// DELETE /admin/:adminId
 const deleteAdminByIdController = async (req, res) => {
   try {
     const adminId = parseInt(req.params.adminId);
-    await deleteAdminByIdService(adminId);
+    await adminService.deleteById(adminId);
 
     res.status(200).json({
       success: true,
       code: 200,
-      message: "data berhasil dihapus brow!",
+      message: "Data berhasil dihapus",
     });
   } catch (error) {
     res.status(404).json({
@@ -87,10 +84,11 @@ const deleteAdminByIdController = async (req, res) => {
   }
 };
 
+// POST /admin/login
 const loginAdminController = async (req, res) => {
   try {
     const { email, password } = req.body;
-    const result = await loginAdminService({ email, password });
+    const result = await adminService.login({ email, password });
 
     res.status(200).json({
       success: true,

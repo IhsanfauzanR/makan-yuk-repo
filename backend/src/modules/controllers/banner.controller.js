@@ -1,18 +1,10 @@
-import {
-  getAllBannerService,
-  getBannerByIdService,
-  getActiveBannerService,
-  createBannerService,
-  updateBannerService,
-  deleteBannerService,
-} from "../services/banner.service.js";
+import bannerService from "../services/banner.service.js";
 
 // ============== ADMIN CONTROLLER ==================
 
 const getAllBannerController = async (req, res) => {
   try {
-    const banners = await getAllBannerService();
-
+    const banners = await bannerService.getAll();
     res.status(200).json({
       success: true,
       code: 200,
@@ -23,8 +15,7 @@ const getAllBannerController = async (req, res) => {
     res.status(500).json({
       success: false,
       code: 500,
-      error: "Gagal mengambil data banner",
-      details: error.message,
+      error: error.message,
     });
   }
 };
@@ -32,7 +23,7 @@ const getAllBannerController = async (req, res) => {
 const getBannerByIdController = async (req, res) => {
   try {
     const bannerId = parseInt(req.params.bannerId);
-    const banner = await getBannerByIdService(bannerId);
+    const banner = await bannerService.getById(bannerId);
 
     res.status(200).json({
       success: true,
@@ -54,7 +45,7 @@ const createBannerController = async (req, res) => {
     const { judul, tautan, isAktif } = req.body;
     const file = req.file;
 
-    const banner = await createBannerService({
+    const banner = await bannerService.create({
       judul,
       tautan,
       isAktif,
@@ -83,7 +74,7 @@ const updateBannerController = async (req, res) => {
     const { judul, tautan, isAktif } = req.body;
     const file = req.file;
 
-    const banner = await updateBannerService(bannerId, {
+    const banner = await bannerService.update(bannerId, {
       judul,
       tautan,
       isAktif,
@@ -110,7 +101,7 @@ const updateBannerController = async (req, res) => {
 const deleteBannerController = async (req, res) => {
   try {
     const bannerId = parseInt(req.params.bannerId);
-    await deleteBannerService(bannerId);
+    await bannerService.delete(bannerId);
 
     res.status(200).json({
       success: true,
@@ -130,7 +121,7 @@ const deleteBannerController = async (req, res) => {
 
 const getActiveBannerController = async (req, res) => {
   try {
-    const banners = await getActiveBannerService();
+    const banners = await bannerService.getActive();
 
     res.status(200).json({
       success: true,
@@ -142,8 +133,7 @@ const getActiveBannerController = async (req, res) => {
     res.status(500).json({
       success: false,
       code: 500,
-      error: "Gagal mengambil banner aktif",
-      details: error.message,
+      error: error.message,
     });
   }
 };
