@@ -1,19 +1,17 @@
 <!DOCTYPE html>
-<html class="light" lang="en">
+<html class="light" lang="id">
 
 <head>
   <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>Restaurant Kelola Kategori</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Admin - Kelola Kategori</title>
 
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
 
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-
   <script>
     tailwind.config = {
       darkMode: "class",
@@ -32,122 +30,152 @@
             "border-dark": "#444444"
           },
           fontFamily: {
-            display: ["Work Sans", "sans-serif"]
+            display: ["Work Sans", "sans-serif"],
           }
-        }
-      }
+        },
+      },
     };
   </script>
 </head>
 
 <body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
 
-  <div class="relative flex min-h-screen flex-col">
+  <div class="relative flex flex-col min-h-screen w-full">
 
     <!-- HEADER UTAMA -->
-    <header
-      class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 md:px-10 lg:px-20 py-4 bg-white dark:bg-background-dark sticky top-0 z-10">
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 md:px-10 lg:px-20 py-4 bg-white dark:bg-background-dark sticky top-0 z-10">
       <div class="flex items-center gap-4 text-primary">
         <span class="material-symbols-outlined text-3xl">restaurant_menu</span>
         <h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">Restaurant Admin</h2>
       </div>
 
-      <div class="flex items-center gap-4">
-        <div class="relative group/profile">
-          <!-- avatar clickable  -->
-          <div id="adminAvatar"
-            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10 cursor-pointer"
-            data-alt="User profile picture"
-            style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDaZe1V7KBYCtm_AiLnVjKN2QQZZYBReGv2XsK6cG3qCFycXfxPoEk2GI_vrewUciHGh8nK36QiEaersvzao7F9R3nWaL6e1UhzW1tmnYzGz7u05Tr96WwhuPPYl_IJZn9PUECqhXAEHF1alSa1_doGi-toI24KnWYGgafwxJrKX43X30iLZXiZBoE-VTmPdz-HbXDAYQz4ByTkBjavxapHufjcCXarRwfRTW9yat9rl5PjvdxX7mjgBgpB6FkyqIZ8qWZ_T2v1DGY");'>
-          </div>
-
-          <!-- dropdown menu -->
-          <div id="profileDropdown"
-            class="absolute right-0 mt-2 w-48 bg-white dark:bg-background-dark rounded-lg shadow-lg py-1 hidden">
-            <a class="block px-4 py-2 text-sm text-text-light dark:text-text-dark hover:bg-background-light dark:hover:bg-gray-700"
-              href="ProfilAdmin.html">Profile</a>
-            <a class="block px-4 py-2 text-sm text-red-500 hover:bg-background-light dark:hover:bg-gray-700"
-              href="home_page.html">Logout</a>
-          </div>
+      <div class="relative">
+        <div id="adminAvatar" class="bg-center bg-no-repeat bg-cover rounded-full w-10 h-10 cursor-pointer" style="background-image:url('https://i.pravatar.cc/100')"></div>
+        <div id="profileDropdown" class="absolute right-0 mt-2 w-48 bg-white dark:bg-background-dark rounded-lg shadow-lg py-1 hidden">
+          <a class="block px-4 py-2 text-sm hover:bg-background-light" href="#">Profile</a>
+          <a class="block px-4 py-2 text-sm text-red-500 hover:bg-background-light" href="#">Logout</a>
         </div>
       </div>
     </header>
-    <!-- /HEADER UTAMA -->
 
     <main class="flex-1 px-6 md:px-10 lg:px-20 py-8">
       <div class="max-w-7xl mx-auto">
-        <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
-          <div class="flex flex-col gap-2">
-            <p class="text-3xl lg:text-4xl font-black leading-tight tracking-[-0.033em]">Selamat Datang, Admin!</p>
-          </div>
+
+        <!-- WELCOME -->
+        <div class="mb-8">
+          <p class="text-3xl lg:text-4xl font-black leading-tight tracking-[-0.033em]">Selamat Datang, Admin!</p>
         </div>
 
-        <!-- SUB-HEADER NAV ADMIN -->
-        <header
-          class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 py-4 bg-white dark:bg-background-dark sticky top-[64px] z-10">
-          <nav class="hidden md:flex flex-1 justify-center gap-8">
-            <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
-              href="admin_dashboard.html">Kelola Menu</a>
-            <a class="text-primary text-sm font-bold"
-              href="kelola_kategori.html">Kelola kategori</a>
-            <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
-              href="kelola_voucher.html">Kelola Voucher</a>
-            <a class="" href="kelola_banner.html">Kelola Banner</a>
-            <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
-              href="kelola_qr_code.html">Kelola QR Code &amp; Pop Up</a>
+        <!-- NAV ADMIN -->
+        <header class="border-b border-border-light dark:border-border-dark bg-white dark:bg-background-dark px-6 py-4 mb-6">
+          <nav class="flex justify-center gap-8 text-sm">
+            <a href="kelola_menu.html">Kelola Menu</a>
+            <a href="kelola_kategori.html" class="font-bold text-primary">Kelola Kategori</a>
+            <a href="kelola_voucher.html">Kelola Voucher</a>
+            <a href="kelola_banner.html">Kelola Banner</a>
+            <a href="kelola_qr_code.html">Kelola QR Code & Pop Up</a>
           </nav>
         </header>
-    <!-- CONTENT -->
-    <section class="mt-4 mb-10">
 
-      <div class="bg-white dark:bg-background-dark p-6 rounded-lg shadow-md">
+        <!-- CONTENT -->
+        <h1 class="text-3xl font-black mb-6">Kelola Kategori</h1>
 
-        <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary">category</span>
-          Kelola Kategori
-        </h3>
+        <!-- FORM -->
+        <div class="flex flex-wrap gap-4 mb-6">
+          <input id="inputKategori" type="text" placeholder="Nama kategori" class="border border-border-light rounded-lg px-4 py-2 w-full md:w-1/3" />
 
-        <!-- Tabs -->
-        <div class="flex mb-6">
-          <button id="kategoriHidanganTab"
-            class="flex-1 py-2 bg-primary text-white rounded-l-lg font-medium">
-            🍽️ Kategori Hidangan
-          </button>
+          <select id="tipeKategori" class="border border-border-light rounded-lg px-4 py-2">
+            <option value="hidangan">Hidangan</option>
+            <option value="minuman">Minuman</option>
+          </select>
 
-          <button id="kategoriMinumanTab"
-            class="flex-1 py-2 bg-gray-200 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-r-lg font-medium">
-            ☕ Kategori Minuman
-          </button>
+          <button id="btnTambahKategori" class="bg-secondary text-white px-6 py-2 rounded-lg font-bold hover:opacity-90">+ Tambah Kategori</button>
         </div>
 
-        <!-- Form -->
-        <div class="mb-6 flex items-center justify-between">
-          <h4 id="judulForm" class="text-lg font-semibold">Tambah Kategori Hidangan Baru</h4>
-
-          <div class="flex gap-3 w-2/3">
-            <input id="inputKategori" type="text" placeholder="Nama Kategori"
-              class="flex-1 border rounded-lg px-4 py-2 bg-background-light dark:bg-gray-800" />
-
-            <button id="btnTambahKategori"
-              class="bg-secondary text-white px-5 py-2 rounded-lg font-medium hover:bg-orange-500">
-              + Tambah Kategori
-            </button>
-          </div>
+        <!-- LIST -->
+        <div class="bg-white dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg p-6">
+          <h3 class="font-bold mb-4">Daftar Kategori</h3>
+          <div id="listKategori" class="flex flex-wrap gap-3"></div>
         </div>
-
-        <!-- List -->
-        <div>
-          <h4 id="judulList" class="text-lg font-semibold mb-3">Kategori Hidangan Saat Ini</h4>
-          <div id="listKategori" class="flex flex-wrap gap-4"></div>
-        </div>
-
       </div>
-    </section>
-
+    </main>
   </div>
 
-  <script type="module" src="ui_kelolakategori.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let data = JSON.parse(localStorage.getItem("kategori")) || {
+        hidangan: ["Dessert", "Hidangan Utama"],
+        minuman: ["Minuman"]
+      };
+
+      const inputKategori = document.getElementById("inputKategori");
+      const tipeKategori = document.getElementById("tipeKategori");
+      const btnTambah = document.getElementById("btnTambahKategori");
+      const listKategori = document.getElementById("listKategori");
+      const avatar = document.getElementById("adminAvatar");
+      const dropdown = document.getElementById("profileDropdown");
+
+      const save = () => localStorage.setItem("kategori", JSON.stringify(data));
+
+      const getAll = () => [
+        ...data.hidangan.map(n => ({ nama: n, tipe: "hidangan" })),
+        ...data.minuman.map(n => ({ nama: n, tipe: "minuman" }))
+      ];
+
+      function render() {
+        listKategori.innerHTML = "";
+        getAll().forEach(item => {
+          const card = document.createElement("div");
+          card.className = "flex items-center gap-3 bg-background-light px-4 py-2 rounded-lg";
+
+          const name = document.createElement("span");
+          name.textContent = `${item.nama} (${item.tipe})`;
+
+          const edit = document.createElement("button");
+          edit.innerHTML = "<span class='material-symbols-outlined text-sm'>edit</span>";
+          edit.onclick = () => {
+            const baru = prompt("Edit kategori", item.nama);
+            if (!baru) return;
+            const arr = data[item.tipe];
+            const idx = arr.indexOf(item.nama);
+            if (idx > -1) arr[idx] = baru;
+            save();
+            render();
+          };
+
+          const del = document.createElement("button");
+          del.innerHTML = "<span class='material-symbols-outlined text-sm text-red-500'>delete</span>";
+          del.onclick = () => {
+            if (!confirm("Hapus kategori?")) return;
+            data[item.tipe] = data[item.tipe].filter(k => k !== item.nama);
+            save();
+            render();
+          };
+
+          card.append(name, edit, del);
+          listKategori.appendChild(card);
+        });
+      }
+
+      btnTambah.onclick = () => {
+        const nama = inputKategori.value.trim();
+        if (!nama) return alert("Nama kategori kosong");
+        data[tipeKategori.value].push(nama);
+        save();
+        inputKategori.value = "";
+        render();
+      };
+
+      avatar.onclick = () => dropdown.classList.toggle("hidden");
+      document.addEventListener("click", e => {
+        if (!avatar.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.classList.add("hidden");
+        }
+      });
+
+      render();
+    });
+  </script>
 
 </body>
-
 </html>

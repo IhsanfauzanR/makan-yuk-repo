@@ -102,9 +102,17 @@
             <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
               <div class="flex flex-wrap justify-between gap-3 p-4">
                 <div class="flex min-w-72 flex-col gap-3">
-                  <p class="text-[#181411] dark:text-white text-3xl font-black leading-tight tracking-[-0.025em]">
-                    Kelola Voucher
-                  </p>
+                  <div class="flex justify-between items-center">
+  <p class="text-[#181411] dark:text-white text-3xl font-black leading-tight tracking-[-0.025em]">
+    Kelola Voucher
+  </p>
+
+  <button id="btnAddVoucher"
+    class="flex items-center gap-2 bg-primary text-white px-5 py-2 rounded-full font-bold hover:bg-opacity-90">
+    <span class="material-symbols-outlined">add</span>
+    Tambah Voucher
+  </button>
+</div>
                 </div>
               </div>
 
@@ -291,6 +299,52 @@
             class="mt-3 w-full bg-gray-600 text-white p-2 rounded-lg hover:bg-opacity-90">Close</button>
         </div>
       </div>
+      <!-- MODAL TAMBAH VOUCHER -->
+<div id="modalAddVoucher"
+  class="fixed inset-0 bg-black/50 hidden flex items-center justify-center z-50">
+
+  <div class="bg-white dark:bg-background-dark rounded-xl w-[420px] p-6 shadow-xl">
+
+    <h2 class="text-xl font-black mb-4">Tambah Voucher Baru</h2>
+
+    <label class="text-sm font-medium">Nama Voucher</label>
+    <input id="newName" class="w-full border rounded-lg p-2 mb-3">
+
+    <label class="text-sm font-medium">Promo</label>
+    <input id="newPromo" class="w-full border rounded-lg p-2 mb-3"
+      placeholder="20% Off / Free Drink">
+
+    <div class="grid grid-cols-2 gap-3 mb-3">
+      <div>
+        <label class="text-sm font-medium">Mulai</label>
+        <input id="newStart" type="date" class="w-full border rounded-lg p-2">
+      </div>
+      <div>
+        <label class="text-sm font-medium">Berakhir</label>
+        <input id="newEnd" type="date" class="w-full border rounded-lg p-2">
+      </div>
+    </div>
+
+    <label class="text-sm font-medium">Status</label>
+    <select id="newStatus" class="w-full border rounded-lg p-2 mb-5">
+      <option value="active">Active</option>
+      <option value="upcoming">Upcoming</option>
+      <option value="expired">Expired</option>
+    </select>
+
+    <div class="flex gap-3">
+      <button id="cancelAdd"
+        class="flex-1 bg-gray-300 py-2 rounded-lg font-bold">
+        Batal
+      </button>
+      <button id="saveAdd"
+        class="flex-1 bg-primary text-white py-2 rounded-lg font-bold">
+        Simpan
+      </button>
+    </div>
+
+  </div>
+</div>
   </main>
 
   <!-- SCRIPT -->

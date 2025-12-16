@@ -1,8 +1,9 @@
+// ===============================
 // TAB SWITCH SYSTEM
+// ===============================
 const tabButtons = document.querySelectorAll(".tab-btn");
 const tabContents = document.querySelectorAll(".tab-content");
 
-// Set tab pertama sebagai aktif di awal
 tabButtons[0].classList.add("border-primary", "text-primary", "font-bold");
 
 tabButtons.forEach(btn => {
@@ -14,37 +15,19 @@ tabButtons.forEach(btn => {
       b.classList.add("border-transparent", "text-[#897561]");
     });
 
-    btn.classList.remove("border-transparent", "text-[#897561]");
     btn.classList.add("border-primary", "text-primary", "font-bold");
 
     tabContents.forEach(content => content.classList.add("hidden"));
-
-    document.querySelector(`.tab-content[data-content="${tabTarget}"]`)
+    document
+      .querySelector(`.tab-content[data-content="${tabTarget}"]`)
       .classList.remove("hidden");
   });
 });
 
 
-
-// MODAL LOGIC
-const btnEdit = document.getElementById("btn-edit");
-const btnUpcomingDetails = document.getElementById("btn-upcoming-details");
-const btnExpiredDetails = document.getElementById("btn-expired-details");
-
-const modalEdit = document.getElementById("modal-edit");
-const modalDetails = document.getElementById("modal-details");
-
-const closeEdit = document.getElementById("close-edit");
-const closeDetails = document.getElementById("close-details");
-
-btnEdit?.addEventListener("click", () => modalEdit.classList.remove("hidden"));
-btnUpcomingDetails?.addEventListener("click", () => modalDetails.classList.remove("hidden"));
-btnExpiredDetails?.addEventListener("click", () => modalDetails.classList.remove("hidden"));
-
-closeEdit.addEventListener("click", () => modalEdit.classList.add("hidden"));
-closeDetails.addEventListener("click", () => modalDetails.classList.add("hidden"));
-
-// AVATAR DROPDOWN LOGIC
+// ===============================
+// AVATAR DROPDOWN
+// ===============================
 const adminAvatar = document.getElementById("adminAvatar");
 const profileDropdown = document.getElementById("profileDropdown");
 
@@ -52,7 +35,6 @@ adminAvatar.addEventListener("click", () => {
   profileDropdown.classList.toggle("hidden");
 });
 
-// Jika klik di luar dropdown 
 document.addEventListener("click", (e) => {
   if (!adminAvatar.contains(e.target) && !profileDropdown.contains(e.target)) {
     profileDropdown.classList.add("hidden");
@@ -60,107 +42,149 @@ document.addEventListener("click", (e) => {
 });
 
 
-// SAVE EDIT HANDLER
+// ===============================
+// MODAL EDIT (VOUCHER DEFAULT)
+// ===============================
+const modalEdit = document.getElementById("modal-edit");
+const btnEdit = document.getElementById("btn-edit");
+const closeEdit = document.getElementById("close-edit");
+
+btnEdit?.addEventListener("click", () => modalEdit.classList.remove("hidden"));
+closeEdit?.addEventListener("click", () => modalEdit.classList.add("hidden"));
+
 document.getElementById("save-edit").addEventListener("click", () => {
-  const updatedVoucher = {
+  const data = {
     name: document.getElementById("edit-name").value,
     discount: document.getElementById("edit-discount").value,
     start: document.getElementById("edit-start").value,
-    end: document.getElementById("edit-end").value
+    end: document.getElementById("edit-end").value,
   };
 
-  if (updatedVoucher.name) document.getElementById("active-voucher-name").textContent = updatedVoucher.name;
-  if (updatedVoucher.discount) document.getElementById("active-voucher-discount").textContent = updatedVoucher.discount;
+  if (data.name)
+    document.getElementById("active-voucher-name").textContent = data.name;
+  if (data.discount)
+    document.getElementById("active-voucher-discount").textContent = data.discount;
 
   document.getElementById("active-voucher-date").textContent =
-    `Valid ${updatedVoucher.start} to ${updatedVoucher.end} • Min purchase $50`;
+    `Valid ${data.start} to ${data.end} • Min purchase $50`;
 
+  localStorage.setItem("activeVoucher", JSON.stringify(data));
   modalEdit.classList.add("hidden");
 });
 
-let activeVouchers = [];
-let upcomingVouchers = [];
-let expiredVouchers = [];
-
-let currentTab = 'active';
-
-function addVoucher() {
-    const name = document.getElementById("voucherName").value;
-    const status = document.getElementById("voucherStatus").value;
-
-    if (!name) {
-        alert("Nama voucher tidak boleh kosong!");
-        return;
-    }
-
-    const newVoucher = { name: name };
-
-    // Masukkan ke kategori yang sesuai
-    if (status === "active") activeVouchers.push(newVoucher);
-    if (status === "upcoming") upcomingVouchers.push(newVoucher);
-    if (status === "expired") expiredVouchers.push(newVoucher);
-
-    // Setelah tambah voucher, render ulang tab yang sedang dibuka
-    renderVouchers();
-
-    // Bersihkan input
-    document.getElementById("voucherName").value = "";
-}
-
-function changeTab(tab) {
-    currentTab = tab;
-    document.getElementById("tabTitle").textContent = tab.charAt(0).toUpperCase() + tab.slice(1);
-    renderVouchers();
-}
-
-function renderVouchers() {
-    const list = document.getElementById("voucherList");
-    list.innerHTML = "";
-
-    let vouchersToShow = [];
-
-    if (currentTab === "active") vouchersToShow = activeVouchers;
-    if (currentTab === "upcoming") vouchersToShow = upcomingVouchers;
-    if (currentTab === "expired") vouchersToShow = expiredVouchers;
-
-    vouchersToShow.forEach(voucher => {
-        const li = document.createElement("li");
-        li.textContent = voucher.name;
-        list.appendChild(li);
-    });
-}
-
-document.getElementById("save-edit").addEventListener("click", () => {
-  const updatedVoucher = {
-    name: document.getElementById("edit-name").value,
-    discount: document.getElementById("edit-discount").value,
-    start: document.getElementById("edit-start").value,
-    end: document.getElementById("edit-end").value
-  };
-
-  // Update tampilan
-  if (updatedVoucher.name) document.getElementById("active-voucher-name").textContent = updatedVoucher.name;
-  if (updatedVoucher.discount) document.getElementById("active-voucher-discount").textContent = updatedVoucher.discount;
-
-  document.getElementById("active-voucher-date").textContent =
-    `Valid ${updatedVoucher.start} to ${updatedVoucher.end} • Min purchase $50`;
-
-  // ===============================
-  // ⏺ SIMPAN KE LOCAL STORAGE
-  // ===============================
-  localStorage.setItem("activeVoucher", JSON.stringify(updatedVoucher));
-
-  modalEdit.classList.add("hidden");
-});
-
-// ======================================
-// 🔄 LOAD DATA DARI LOCAL STORAGE
-// ======================================
 const savedVoucher = JSON.parse(localStorage.getItem("activeVoucher"));
-
 if (savedVoucher) {
   document.getElementById("active-voucher-name").textContent = savedVoucher.name;
   document.getElementById("active-voucher-discount").textContent = savedVoucher.discount;
   document.getElementById("active-voucher-date").textContent =
     `Valid ${savedVoucher.start} to ${savedVoucher.end} • Min purchase $50`;
 }
+
+
+// ===============================
+// MODAL TAMBAH VOUCHER
+// ===============================
+const btnAddVoucher = document.getElementById("btnAddVoucher");
+const modalAddVoucher = document.getElementById("modalAddVoucher");
+const cancelAdd = document.getElementById("cancelAdd");
+const saveAdd = document.getElementById("saveAdd");
+
+btnAddVoucher.addEventListener("click", () => {
+  modalAddVoucher.classList.remove("hidden");
+});
+
+cancelAdd.addEventListener("click", () => {
+  modalAddVoucher.classList.add("hidden");
+});
+
+
+// ===============================
+// CREATE VOUCHER (CARD STYLE)
+// ===============================
+saveAdd.addEventListener("click", () => {
+  const name = document.getElementById("newName").value;
+  const promo = document.getElementById("newPromo").value;
+  const start = document.getElementById("newStart").value;
+  const end = document.getElementById("newEnd").value;
+  const status = document.getElementById("newStatus").value;
+
+  if (!name || !promo || !start || !end) {
+    alert("Lengkapi semua data voucher!");
+    return;
+  }
+
+  const statusColor = {
+    active: "bg-green-500",
+    upcoming: "bg-orange-400",
+    expired: "bg-gray-400"
+  };
+
+  const card = `
+  <div class="p-4 @container voucher-card">
+    <div class="flex flex-col @xl:flex-row bg-white dark:bg-background-dark/50 rounded-lg shadow hover:shadow-lg transition">
+
+      <div class="w-full @xl:w-1/3 bg-cover aspect-video rounded-lg"
+        style="background-image:url('https://via.placeholder.com/600x400')"></div>
+
+      <div class="relative flex-1 p-4">
+        <div class="flex items-center gap-2">
+          <div class="w-2.5 h-2.5 rounded-full ${statusColor[status]}"></div>
+          <p class="text-sm capitalize">${status}</p>
+        </div>
+
+        <p class="text-lg font-bold">${name}</p>
+        <p class="text-primary font-bold">${promo}</p>
+        <p class="text-sm text-gray-500">
+          Valid ${start} to ${end}
+        </p>
+
+        <button class="edit-generated absolute right-4 bottom-4 px-4 py-1.5 bg-primary text-white text-sm rounded-full">
+          Edit
+        </button>
+      </div>
+    </div>
+  </div>
+  `;
+
+  document
+    .querySelector(`.tab-content[data-content="${status}"]`)
+    .insertAdjacentHTML("beforeend", card);
+
+  document.querySelector(`.tab-btn[data-tab="${status}"]`).click();
+
+  document.getElementById("newName").value = "";
+  document.getElementById("newPromo").value = "";
+  document.getElementById("newStart").value = "";
+  document.getElementById("newEnd").value = "";
+  document.getElementById("newStatus").value = "active";
+
+  modalAddVoucher.classList.add("hidden");
+});
+
+
+// ===============================
+// EDIT VOUCHER BARU (DYNAMIC)
+// ===============================
+document.addEventListener("click", (e) => {
+  if (e.target.classList.contains("edit-generated")) {
+    const card = e.target.closest(".voucher-card");
+
+    document.getElementById("edit-name").value =
+      card.querySelector("p.text-lg").textContent;
+
+    document.getElementById("edit-discount").value =
+      card.querySelector(".text-primary").textContent;
+
+    modalEdit.classList.remove("hidden");
+
+    document.getElementById("save-edit").onclick = () => {
+      card.querySelector("p.text-lg").textContent =
+        document.getElementById("edit-name").value;
+
+      card.querySelector(".text-primary").textContent =
+        document.getElementById("edit-discount").value;
+
+      modalEdit.classList.add("hidden");
+    };
+  }
+});
