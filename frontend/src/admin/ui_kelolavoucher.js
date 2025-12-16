@@ -188,3 +188,38 @@ document.addEventListener("click", (e) => {
     };
   }
 });
+
+// ==============================
+// VIEW DETAILS (UPCOMING & EXPIRED)
+// ==============================
+
+const btnUpcomingDetails = document.getElementById("btn-upcoming-details");
+const btnExpiredDetails = document.getElementById("btn-expired-details");
+const modalDetails = document.getElementById("modal-details");
+const closeDetails = document.getElementById("close-details");
+
+// Upcoming → buka modal
+if (btnUpcomingDetails) {
+  btnUpcomingDetails.addEventListener("click", () => {
+    modalDetails.classList.remove("hidden");
+  });
+}
+
+// Expired → buka modal
+if (btnExpiredDetails) {
+  btnExpiredDetails.addEventListener("click", () => {
+    modalDetails.classList.remove("hidden");
+  });
+}
+
+// Close modal
+closeDetails.addEventListener("click", () => {
+  modalDetails.classList.add("hidden");
+});
+
+// Klik background hitam → tutup modal
+modalDetails.addEventListener("click", (e) => {
+  if (e.target === modalDetails) {
+    modalDetails.classList.add("hidden");
+  }
+});
