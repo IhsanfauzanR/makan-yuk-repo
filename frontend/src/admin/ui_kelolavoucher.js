@@ -169,31 +169,80 @@ saveAdd.addEventListener("click", () => {
 
 
 // ===============================
-// EDIT VOUCHER BARU (DYNAMIC)
+// EDIT VOUCHER BARU (DYNAMIC) - LENGKAP
 // ===============================
 document.addEventListener("click", (e) => {
   if (e.target.classList.contains("edit-generated")) {
     const card = e.target.closest(".voucher-card");
+    const nameEl = card.querySelector("h3.text-lg.font-bold");
+    const promoEl = card.querySelector(".text-primary");
+    const dateEl = card.querySelector("p.text-sm.text-gray-500");
+    const statusDot = card.querySelector("span.w-2.5");
+    const cardImage = card.querySelector("div.w-48"); // div image
 
-    document.getElementById("edit-name").value =
-      card.querySelector("p.text-lg").textContent;
+    // Set modal edit
+    document.getElementById("edit-name").value = nameEl.textContent;
+    document.getElementById("edit-discount").value = promoEl.textContent;
 
-    document.getElementById("edit-discount").value =
-      card.querySelector(".text-primary").textContent;
+    const dateText = dateEl.textContent.match(/\d{4}-\d{2}-\d{2}/g) || [];
+    document.getElementById("edit-start").value = dateText[0] || "";
+    document.getElementById("edit-end").value = dateText[1] || "";
+
+    // Set status
+    const currentStatus = statusDot.classList.contains("bg-green-500") ? "active"
+      : statusDot.classList.contains("bg-orange-400") ? "upcoming" : "expired";
+    document.getElementById("edit-status").value = currentStatus;
 
     modalEdit.classList.remove("hidden");
 
-    document.getElementById("save-edit").onclick = () => {
-      card.querySelector("p.text-lg").textContent =
-        document.getElementById("edit-name").value;
+    // Upload gambar baru
+    let editImageBase64 = "";
+    const editImageInput = document.getElementById("edit-image");
+    editImageInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => editImageBase64 = e.target.result;
+      reader.readAsDataURL(file);
+    });
 
-      card.querySelector(".text-primary").textContent =
-        document.getElementById("edit-discount").value;
+    // Hapus listener lama sebelum menambahkan baru
+    const saveBtn = document.getElementById("save-edit");
+    const newSave = saveBtn.cloneNode(true);
+    saveBtn.parentNode.replaceChild(newSave, saveBtn);
+
+    newSave.addEventListener("click", () => {
+      nameEl.textContent = document.getElementById("edit-name").value;
+      promoEl.textContent = document.getElementById("edit-discount").value;
+      const start = document.getElementById("edit-start").value;
+      const end = document.getElementById("edit-end").value;
+      const newStatus = document.getElementById("edit-status").value;
+
+      // Update tanggal
+      if (newStatus === "expired") {
+        dateEl.textContent = `Expired on ${end}`;
+      } else {
+        dateEl.textContent = `Valid ${start} to ${end} • Min purchase $50`;
+      }
+
+      // Update dot color & status text
+      const statusColor = { active: "bg-green-500", upcoming: "bg-orange-400", expired: "bg-gray-400" };
+      statusDot.className = `w-2.5 h-2.5 rounded-full ${statusColor[newStatus]}`;
+      card.querySelector("span.text-sm").textContent = newStatus;
+
+      // Update image jika diganti
+      if (editImageBase64) {
+        cardImage.style.backgroundImage = `url('${editImageBase64}')`;
+      }
+
+      // Pindahkan card ke tab sesuai status baru
+      document.querySelector(`.tab-content[data-content="${newStatus}"]`).appendChild(card);
 
       modalEdit.classList.add("hidden");
-    };
+    });
   }
 });
+
 
 // ==============================
 // VIEW DETAILS (UPCOMING & EXPIRED)
