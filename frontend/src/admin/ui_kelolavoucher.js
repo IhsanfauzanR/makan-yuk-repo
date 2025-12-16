@@ -120,31 +120,37 @@ saveAdd.addEventListener("click", () => {
   };
 
   const card = `
-  <div class="p-4 @container voucher-card">
-    <div class="flex flex-col @xl:flex-row bg-white dark:bg-background-dark/50 rounded-lg shadow hover:shadow-lg transition">
+<div class="p-4 voucher-card">
+  <div class="flex bg-white rounded-xl shadow hover:shadow-lg transition overflow-hidden">
 
-      <div class="w-full @xl:w-1/3 bg-cover aspect-video rounded-lg"
-        style="background-image:url('https://via.placeholder.com/600x400')"></div>
-
-      <div class="relative flex-1 p-4">
-        <div class="flex items-center gap-2">
-          <div class="w-2.5 h-2.5 rounded-full ${statusColor[status]}"></div>
-          <p class="text-sm capitalize">${status}</p>
-        </div>
-
-        <p class="text-lg font-bold">${name}</p>
-        <p class="text-primary font-bold">${promo}</p>
-        <p class="text-sm text-gray-500">
-          Valid ${start} to ${end}
-        </p>
-
-        <button class="edit-generated absolute right-4 bottom-4 px-4 py-1.5 bg-primary text-white text-sm rounded-full">
-          Edit
-        </button>
-      </div>
+    <!-- IMAGE -->
+    <div class="w-48 h-36 bg-cover bg-center"
+      style="background-image:url('${imageBase64 || "https://via.placeholder.com/400x300"}')">
     </div>
+
+    <!-- CONTENT -->
+    <div class="flex-1 p-4 relative">
+      <div class="flex items-center gap-2 mb-1">
+        <span class="w-2.5 h-2.5 rounded-full ${statusColor[status]}"></span>
+        <span class="text-sm capitalize text-gray-600">${status}</span>
+      </div>
+
+      <h3 class="text-lg font-bold">${name}</h3>
+      <p class="text-primary font-bold">${promo}</p>
+      <p class="text-sm text-gray-500">
+        Valid ${start} to ${end} • Min purchase $50
+      </p>
+
+      <button
+        class="edit-generated absolute right-4 top-1/2 -translate-y-1/2 px-5 py-2 bg-[#2C3E50] text-white rounded-full text-sm">
+        Edit
+      </button>
+    </div>
+
   </div>
-  `;
+</div>
+`;
+
 
   document
     .querySelector(`.tab-content[data-content="${status}"]`)
@@ -223,3 +229,44 @@ modalDetails.addEventListener("click", (e) => {
     modalDetails.classList.add("hidden");
   }
 });
+
+// ==============================
+// UPLOAD IMAGE (LOCAL)
+// ==============================
+
+const newImage = document.getElementById("newImage");
+let imageBase64 = "";
+
+// Convert image → Base64
+newImage?.addEventListener("change", function () {
+  const file = this.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function (e) {
+    imageBase64 = e.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+const voucher = {
+  id: Date.now(),
+  name: newName.value,
+  promo: newPromo.value,
+  start: newStart.value,
+  end: newEnd.value,
+  status: newStatus.value,
+  image: imageBase64 // ⬅️ TAMBAHAN
+};
+
+const imageUrl = v.image || 
+  "https://via.placeholder.com/300x300?text=Voucher";
+
+block.innerHTML = `
+  <div class="w-full bg-center bg-cover aspect-video rounded-lg mb-3"
+    style="background-image:url('${imageUrl}')"></div>
+
+  <p class="text-lg font-bold">${v.name}</p>
+  <p class="text-primary text-sm">${v.promo}</p>
+  <p class="text-xs text-[#897561]">Valid: ${v.start} → ${v.end}</p>
+`;
