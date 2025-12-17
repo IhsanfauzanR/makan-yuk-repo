@@ -31,6 +31,13 @@
                         "xl": "0.75rem",
                         "full": "9999px"
                     },
+                    backgroundImage: {
+                        "hero-1": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFGADGHxqHM0RjG6TpNOSCcKVJCLqd7-rtw54uA4ytPozkI-mO1aR2mA6dBLnx5JjGMhQyqyZpqbSE7coHlWV7mezqaJhXatiIzTPisV-gUDQn_IWljQammAB0x_kXzeTK-AfuJL7agonPZplSKx4ViT4rtpIdd4_v7nggYzVnOu-1YqMO9GiYriJPaG7-xIfuwasKrXwlMlTVqtc0WGMxIg3nEarQOSPz8Rgz91FX-eRo4GpuBRMs_EFecPJb0-f787KFq375dd0')",
+                        "hero-2": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBot4j3rDWfwgrtW7P0x-H-hniMUEEMQZWIWxzvDY-mm5s3RRZawJ4T8HdwWfWVC3JUsoDRvEQWxqY4FyaTz96Pfsk_Pxvsr7ArxlEHqcim6sKI5tpEVnX0r7Xw8jbFeu2Cwacpzuvps7vUttBfj28cyMqHDB_yGcvab5ruwAyCQtaqaP8ut01URdtEkVVCZw_uKHo9iq57LdJwAAoEUPf3OiMqbXwlvqEEecu4f-M6VzyCTfys5231w6iPfyL7_29EQRxRpHhQfWk')",
+                        "hero-3": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCg7H3Ay56ybsRv5Fo4JBZHguOQNE79obsdscj4weUmJIT6dv0e8sFJoNY_t5_I8w3gf6rn7wz4f7siF_1gX8Rrzar-AwPpj6KqPfXfqC1opS8LRu1-8RzLDlWPlQYsGM4wM05-KPrBRMlnX0jCe4khadwShUksY29FcPRPLLs5YjQAp9U2COttA2CWTbFtRUIGdtqexyMmcnIMWUsvpy3cDQ2DLIVOz8Qa8Wm_M09xaI6P1_qP_vo4wtNFK0tdR3e1ZIb-uaS_8uU')",
+
+                        "menu-1": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCg7H3Ay56ybsRv5Fo4JBZHguOQNE79obsdscj4weUmJIT6dv0e8sFJoNY_t5_I8w3gf6rn7wz4f7siF_1gX8Rrzar-AwPpj6KqPfXfqC1opS8LRu1-8RzLDlWPlQYsGM4wM05-KPrBRMlnX0jCe4khadwShUksY29FcPRPLLs5YjQAp9U2COttA2CWTbFtRUIGdtqexyMmcnIMWUsvpy3cDQ2DLIVOz8Qa8Wm_M09xaI6P1_qP_vo4wtNFK0tdR3e1ZIb-uaS_8uU')"
+                    }
                 },
             },
         }
@@ -73,14 +80,32 @@
             <main class="flex-1">
                 <div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-5">
                     <div class="layout-content-container flex flex-col max-w-[960px] flex-1 gap-12">
-                        <div class="bg-cover bg-center flex flex-col justify-end overflow-hidden rounded-xl min-h-[400px]"
-                            data-alt="Interior of the restaurant showing a warm and inviting ambiance."
-                            style='background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 40%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuBot4j3rDWfwgrtW7P0x-H-hniMUEEMQZWIWxzvDY-mm5s3RRZawJ4T8HdwWfWVC3JUsoDRvEQWxqY4FyaTz96Pfsk_Pxvsr7ArxlEHqcim6sKI5tpEVnX0r7Xw8jbFeu2Cwacpzuvps7vUttBfj28cyMqHDB_yGcvab5ruwAyCQtaqaP8ut01URdtEkVVCZw_uKHo9iq57LdJwAAoEUPf3OiMqbXwlvqEEecu4f-M6VzyCTfys5231w6iPfyL7_29EQRxRpHhQfWk");'>
-                            <div class="flex p-8">
-                                <h1 class="text-white text-4xl md:text-5xl font-bold leading-tight tracking-tight">
-                                    Selamat Datang di MakanYuk!<br />Destinasi perjalanan Kulinermu.</h1>
+                        <div class="relative overflow-hidden rounded-xl min-h-[400px]">
+
+                            <!-- Slides -->
+                            <div
+                                class="slide absolute inset-0 bg-hero-1 bg-cover bg-center opacity-100 transition-opacity duration-700">
                             </div>
+                            <div
+                                class="slide absolute inset-0 bg-hero-2 bg-cover bg-center opacity-0 transition-opacity duration-700">
+                            </div>
+                            <div
+                                class="slide absolute inset-0 bg-hero-3 bg-cover bg-center opacity-0 transition-opacity duration-700">
+                            </div>
+
+                            <!-- Gradient Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/10"></div>
+
+                            <!-- Text Content -->
+                            <div class="relative flex p-8 h-full items-end">
+                                <h1 class="text-white text-4xl md:text-5xl font-bold leading-tight tracking-tight">
+                                    Selamat Datang di MakanYuk!<br />
+                                    Destinasi perjalanan Kulinermu.
+                                </h1>
+                            </div>
+
                         </div>
+
                         <section>
                             <p
                                 class="text-text-light dark:text-text-dark text-lg font-normal leading-relaxed text-center px-4">
@@ -202,6 +227,9 @@
             </footer>
         </div>
     </div>
+
+    <!-- External JS -->
+    <script type="module" src="ui_AboutUs.js"></script>
 </body>
 
 </html>
