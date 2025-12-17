@@ -1,92 +1,125 @@
-import {
-    getAllKategori,
-    addKategori,
-    updateKategori,
-    deleteKategori,
-} from "../api/kategori.js";
+document.addEventListener("DOMContentLoaded", () => {
 
-// ================ TAMPILKAN LIST KATEGORI ==================
-async function loadKategori() {
-    const tableBody = document.getElementById("kategoriTableBody");
-    tableBody.innerHTML = "";
+  // DATA STORAGE
+  let data = JSON.parse(localStorage.getItem("kategori")) || {
+    hidangan: ["Dessert", "Hidangan Utama"],
+    minuman: ["Minuman"]
+  };
 
-    const res = await getAllKategori();
+  let activeTab = "hidangan";
 
-    if (!res.status) {
-        alert("Gagal memuat kategori!");
-        return;
+  // ELEMENTS
+  const tabHidangan = document.getElementById("kategoriHidanganTab");
+  const tabMinuman = document.getElementById("kategoriMinumanTab");
+  const judulForm = document.getElementById("judulForm");
+  const judulList = document.getElementById("judulList");
+  const inputKategori = document.getElementById("inputKategori");
+  const btnTambah = document.getElementById("btnTambahKategori");
+  const listKategori = document.getElementById("listKategori");
+
+  const avatar = document.getElementById("adminAvatar");
+  const dropdown = document.getElementById("profileDropdown");
+
+  // SAVE FUNCTION
+  const save = () =>
+    localStorage.setItem("kategori", JSON.stringify(data));
+
+  // RENDER LIST
+  function renderList() {
+    listKategori.innerHTML = "";
+
+    data[activeTab].forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className =
+        "flex items-center justify-between bg-background-light dark:bg-gray-800 px-4 py-2 rounded-lg min-w-[180px]";
+
+      const name = document.createElement("span");
+      name.className = "font-medium";
+      name.textContent = item;
+
+      const buttons = document.createElement("div");
+      buttons.className = "flex gap-2";
+
+      // EDIT
+      const btnEdit = document.createElement("button");
+      btnEdit.className = "p-1 bg-gray-200 dark:bg-gray-700 rounded";
+      btnEdit.innerHTML = `<span class='material-symbols-outlined text-sm'>edit</span>`;
+      btnEdit.onclick = () => {
+        const newName = prompt("Edit kategori:", item);
+        if (newName?.trim()) {
+          data[activeTab][idx] = newName.trim();
+          save();
+          renderList();
+        }
+      };
+
+      // DELETE
+      const btnDel = document.createElement("button");
+      btnDel.className = "p-1 bg-red-600 text-white rounded";
+      btnDel.innerHTML = `<span class='material-symbols-outlined text-sm'>delete</span>`;
+      btnDel.onclick = () => {
+        if (confirm("Hapus kategori ini?")) {
+          data[activeTab].splice(idx, 1);
+          save();
+          renderList();
+        }
+      };
+
+      buttons.append(btnEdit, btnDel);
+      card.append(name, buttons);
+      listKategori.append(card);
+    });
+  }
+
+  // SWITCH TAB
+  function switchTab(tab) {
+    activeTab = tab;
+
+    if (tab === "hidangan") {
+      tabHidangan.classList.add("bg-primary", "text-white");
+      tabMinuman.classList.remove("bg-primary", "text-white");
+      tabMinuman.classList.add("bg-gray-200");
+
+      judulForm.textContent = "Tambah Kategori Hidangan Baru";
+      judulList.textContent = "Kategori Hidangan Saat Ini";
+    } else {
+      tabMinuman.classList.add("bg-primary", "text-white");
+      tabHidangan.classList.remove("bg-primary", "text-white");
+      tabHidangan.classList.add("bg-gray-200");
+
+      judulForm.textContent = "Tambah Kategori Minuman Baru";
+      judulList.textContent = "Kategori Minuman Saat Ini";
     }
 
-    res.data.forEach((item) => {
-        tableBody.innerHTML += `
-            <tr>
-                <td>${item.id}</td>
-                <td>${item.nama_kategori}</td>
-                <td>
-                    <button class="editBtn" data-id="${item.id}" data-nama="${item.nama_kategori}">Edit</button>
-                    <button class="deleteBtn" data-id="${item.id}">Hapus</button>
-                </td>
-            </tr>
-        `;
-    });
+    renderList();
+  }
 
-    initButtons();
-}
-
-// ================ TAMBAH KATEGORI ==================
-document.getElementById("addKategoriBtn").addEventListener("click", async () => {
-    const nama = document.getElementById("namaKategori").value;
-
+  // ADD CATEGORY
+  btnTambah.addEventListener("click", () => {
+    const nama = inputKategori.value.trim();
     if (!nama) return alert("Nama kategori tidak boleh kosong!");
 
-    const res = await addKategori(nama);
+    data[activeTab].push(nama);
+    save();
+    inputKategori.value = "";
+    renderList();
+  });
 
-    if (res.status) {
-        alert("Kategori berhasil ditambahkan!");
-        loadKategori();
-    } else {
-        alert(res.message);
+  // TAB EVENTS
+  tabHidangan.addEventListener("click", () => switchTab("hidangan"));
+  tabMinuman.addEventListener("click", () => switchTab("minuman"));
+
+  // PROFILE DROPDOWN
+  avatar.addEventListener("click", () => {
+    dropdown.classList.toggle("hidden");
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!avatar.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.add("hidden");
     }
+  });
+
+  // INIT
+  switchTab("hidangan");
 });
-
-// ================ EDIT KATEGORI ==================
-function initButtons() {
-    document.querySelectorAll(".editBtn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-            const id = btn.dataset.id;
-            const nama = prompt("Edit nama kategori:", btn.dataset.nama);
-
-            if (!nama) return;
-
-            const res = await updateKategori(id, nama);
-
-            if (res.status) {
-                alert("Kategori berhasil diedit!");
-                loadKategori();
-            } else {
-                alert(res.message);
-            }
-        });
-    });
-
-    // ================ HAPUS KATEGORI ==================
-    document.querySelectorAll(".deleteBtn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-            const id = btn.dataset.id;
-
-            if (!confirm("Yakin ingin menghapus kategori ini?")) return;
-
-            const res = await deleteKategori(id);
-
-            if (res.status) {
-                alert("Kategori berhasil dihapus!");
-                loadKategori();
-            } else {
-                alert(res.message);
-            }
-        });
-    });
-}
-
-// load list pertama kali
-loadKategori();
