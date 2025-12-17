@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | MakanYuk!</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#2F4858",
+            backgroundLight: "#F5F5F5",
+            backgroundDark: "#1a1a1a",
+          },
+          fontFamily: {
+            display: ["Work Sans", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="bg-backgroundLight dark:bg-backgroundDark font-display text-gray-800 dark:text-gray-200">
+
+  <!-- HEADER -->
+  <header class="border-b px-6 py-4 flex justify-between items-center bg-white dark:bg-backgroundDark">
+    <div class="flex items-center gap-3 text-primary font-bold text-xl">
+      <span class="material-symbols-outlined">restaurant_menu</span>
+      MakanYuk!
+    </div>
+
+    <nav class="flex gap-6 text-sm">
+      <a href="home_page.html" class="hover:text-primary">Home</a>
+      <a href="menu_page.html" class="hover:text-primary">Menu</a>
+      <a href="about_us_page.html" class="text-primary font-semibold">About Us</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="max-w-4xl mx-auto px-6 py-12 space-y-12">
+
+    <!-- HERO -->
+    <section class="text-center">
+      <h1 class="text-4xl font-black text-primary mb-4">Tentang MakanYuk!</h1>
+      <p class="text-lg leading-relaxed">
+        MakanYuk! adalah restoran yang menghadirkan pengalaman kuliner terbaik
+        dengan perpaduan rasa tradisional dan modern.
+      </p>
+    </section>
+
+    <!-- KISAH -->
+    <section class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 class="text-2xl font-bold mb-3">Kisah Kami</h2>
+        <p class="leading-relaxed">
+          Didirikan pada tahun 2005, MakanYuk! berawal dari usaha kecil yang
+          berfokus pada kualitas dan kehangatan pelayanan. Hingga kini, kami
+          terus berkembang menjadi restoran favorit keluarga.
+        </p>
+      </div>
+      <div class="h-64 bg-gray-300 rounded-lg"></div>
+    </section>
+
+    <!-- VISI MISI -->
+    <section class="bg-white dark:bg-black/20 p-8 rounded-xl">
+      <h2 class="text-2xl font-bold mb-4 text-primary">Visi & Misi</h2>
+      <ul class="list-disc pl-5 space-y-2">
+        <li>Memberikan pengalaman makan terbaik</li>
+        <li>Mengutamakan bahan berkualitas</li>
+        <li>Melayani pelanggan dengan sepenuh hati</li>
+      </ul>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="text-center">
+      <h2 class="text-2xl font-bold mb-2">Hubungi Kami</h2>
+      <p>Email: support@makanyuk.com</p>
+      <p>Telepon: 0812-3456-7890</p>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t py-4 text-center text-sm">
+    © 2024 MakanYuk!. All rights reserved.
+  </footer>
+
+  <script src="ui_about_us.js"></script>
+</body>
+</html>
