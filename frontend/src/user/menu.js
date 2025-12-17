@@ -1,45 +1,39 @@
-// === Tabs ===
-    const tabs = document.querySelectorAll(".tab-button");
-    const contents = document.querySelectorAll(".tab-content");
+// ========== TAB HANDLER ==========
+const tabBtns = document.querySelectorAll(".tab-btn");
+const tabPanels = document.querySelectorAll(".tab-panel");
 
-    function activateTab(tabName) {
-      tabs.forEach(btn => {
-        const isActive = btn.dataset.tab === tabName;
-        btn.classList.toggle("text-primary", isActive);
-        btn.classList.toggle("font-bold", isActive);
-        btn.classList.toggle("border-primary", isActive);
-        btn.classList.toggle("text-[#897561]", !isActive);
-        btn.classList.toggle("dark:text-gray-400", !isActive);
-        btn.classList.toggle("border-transparent", !isActive);
-      });
-
-      contents.forEach(content => {
-        content.classList.toggle("active", content.dataset.content === tabName);
-      });
-    }
-
-
-    activateTab("active");
-
-    tabs.forEach(btn => {
-      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+function showTab(tab) {
+    tabBtns.forEach(btn => {
+        btn.dataset.active = btn.dataset.tab === tab;
     });
 
-    // === Search Function ===
-    const searchInput = document.getElementById("searchInput");
-    searchInput.addEventListener("keyup", () => {
-      const filter = searchInput.value.toLowerCase();
-      const activeTab = document.querySelector(".tab-content.active");
-      const menuItems = activeTab.querySelectorAll(".menu-item");
+    tabPanels.forEach(panel => {
+        const visible = panel.dataset.content === tab;
+        panel.classList.toggle("hidden", !visible);
+        if (visible) panel.classList.add("animate-fade-in");
+    });
+}
 
-      menuItems.forEach(item => {
+// Default tab:
+showTab("Appetizers");
+
+tabBtns.forEach(btn =>
+    btn.addEventListener("click", () => showTab(btn.dataset.tab))
+);
+
+
+// ========== SEARCH ==========
+const searchInput = document.getElementById("searchInput");
+
+searchInput?.addEventListener("keyup", () => {
+    const keyword = searchInput.value.toLowerCase();
+    const activePanel = document.querySelector(".tab-panel:not(.hidden)");
+    const items = activePanel.querySelectorAll(".menu-item");
+
+    items.forEach(item => {
         const title = item.querySelector(".menu-title").textContent.toLowerCase();
         const desc = item.querySelector(".menu-desc").textContent.toLowerCase();
-        if (title.includes(filter) || desc.includes(filter)) {
-          item.style.display = "";
-        } else {
-          item.style.display = "none";
-        }
-      });
-    });
 
+        item.classList.toggle("hidden", !(title.includes(keyword) || desc.includes(keyword)));
+    });
+});

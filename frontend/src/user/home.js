@@ -1,44 +1,48 @@
-const popupAd = document.getElementById("popup-ad");
-const closePopupButton = document.getElementById("close-popup");
+document.addEventListener("DOMContentLoaded", () => {
 
-// Show popup on first visit
-if (popupAd && closePopupButton) {
-  if (!sessionStorage.getItem("visited")) {
-    popupAd.classList.remove("opacity-0", "pointer-events-none");
-    popupAd.querySelector("div")?.classList.remove("scale-95");
-    sessionStorage.setItem("visited", "true");
-  } else {
-    popupAd.classList.add("opacity-0", "pointer-events-none");
-  }
+    // POPUP
+    const popupAd = document.getElementById("popup-ad");
+    const closePopup = document.getElementById("close-popup");
 
-  // Close popup
-  closePopupButton.addEventListener("click", () => {
-    popupAd.classList.add("opacity-0");
-    popupAd.querySelector("div")?.classList.add("scale-95");
-
-    setTimeout(() => {
-      popupAd.classList.add("pointer-events-none");
-    }, 300);
-  });
-
-  // Close when clicking outside
-  popupAd.addEventListener("click", (e) => {
-    if (e.target === popupAd) {
-      closePopupButton.click();
+    if (!sessionStorage.getItem("visited")) {
+        popupAd.classList.remove("opacity-0", "pointer-events-none");
+        popupAd.querySelector("div").classList.remove("scale-95");
+        sessionStorage.setItem("visited", "true");
     }
-  });
-}
 
-// =========================
-// NAVIGASI BUTTON
-// =========================
+    closePopup.addEventListener("click", () => {
+        popupAd.classList.add("opacity-0", "pointer-events-none");
+        popupAd.querySelector("div").classList.add("scale-95");
+    });
 
-// Tombol Login Admin
-document.getElementById("loginBtn")?.addEventListener("click", () => {
-  window.location.href = "/public/admin/login.html"; 
-});
+    popupAd.addEventListener("click", (e) => {
+        if (e.target === popupAd) {
+            closePopup.click();
+        }
+    });
 
-// Tombol Explore Menu
-document.getElementById("ExploreMenuBtn")?.addEventListener("click", () => {
-  window.location.href = "/public/user/menu_page.html"; 
+    // ExploreMenuBtn 
+    const exploreBtn = document.getElementById("ExploreMenuBtn");
+    if (exploreBtn) {
+        exploreBtn.addEventListener("click", () => {
+            window.location.href = "menu_page.html";
+        });
+    }
+
+    // --- HERO SLIDER ---
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.style.opacity = i === index ? "1" : "0";
+        });
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    setInterval(nextSlide, 4000);
 });
