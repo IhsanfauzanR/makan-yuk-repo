@@ -1,85 +1,77 @@
-import {
-  fetchAdminProfile,
-  updateAdminProfile,
-  deleteAdmin,
-  getAdminId,
-} from "../api/admin.js";
+// ==============================
+// DEFAULT DATA ADMIN
+// ==============================
+const defaultProfile = {
+  id: "ADM-001",
+  name: "Alex Doe",
+  email: "alex.doe@gmail.com",
+  password: "123456",
+  photo: "https://i.pravatar.cc/300",
+};
 
-import { requireAdminAuth } from "/src/utils/helpers.js";
-requireAdminAuth();
+// Ambil data dari localStorage atau pakai default
+let profile = JSON.parse(localStorage.getItem("adminProfile")) || defaultProfile;
 
-// Proteksi halaman
-if (!localStorage.getItem("adminToken")) {
-  window.location.href = "/public/admin/login.html";
-}
 
-// ========================
-// LOAD DATA ADMIN
-// ========================
-let adminData = null;
+// ==============================
+// ELEMENT DOM
+// ==============================
+const fullNameInput = document.getElementById("fullName");
+const emailInput = document.getElementById("email");
+const newPasswordInput = document.getElementById("newPassword");
+const confirmPasswordInput = document.getElementById("confirmPassword");
+const profilePhoto = document.getElementById("profilePhoto");
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
 
-async function loadProfile() {
-  try {
-    adminData = await fetchAdminProfile();
 
-    document.getElementById("profileName").textContent = adminData.nama;
-    document.getElementById("profileEmail").textContent = adminData.email;
-    document.getElementById("fullName").value = adminData.nama;
-    document.getElementById("email").value = adminData.email;
-    document.getElementById("adminId").textContent = adminData.id;
-  } catch (err) {
-    alert("Gagal memuat data admin!");
-    console.error(err);
-  }
-}
+// ==============================
+// TAMPILKAN DATA PROFILE DI UI
+// ==============================
+fullNameInput.value = profile.name;
+emailInput.value = profile.email;
+profileName.textContent = profile.name;
+profileEmail.textContent = profile.email;
+profilePhoto.style.backgroundImage = `url('${profile.photo}')`;
 
-loadProfile();
 
-// ========================
-// UPDATE PROFIL
-// ========================
-document.getElementById("formProfile").addEventListener("submit", async (e) => {
+// ==============================
+// SIMPAN PERUBAHAN PROFILE
+// ==============================
+document.getElementById("formProfile").addEventListener("submit", function (e) {
   e.preventDefault();
 
-  const nama = document.getElementById("fullName").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const newPass = document.getElementById("newPassword").value.trim();
-  const confirmPass = document.getElementById("confirmPassword").value.trim();
+  const name = fullNameInput.value.trim();
+  const email = emailInput.value.trim();
+  const newPass = newPasswordInput.value.trim();
+  const confirmPass = confirmPasswordInput.value.trim();
 
-  if (!nama || !email) return alert("Nama dan email wajib diisi");
+  if (!name || !email) return alert("Nama dan Email tidak boleh kosong!");
 
-  if (newPass && newPass !== confirmPass) {
-    return alert("Password baru tidak sama!");
+  if (newPass || confirmPass) {
+    if (newPass !== confirmPass) {
+      return alert("Password baru tidak sama!");
+    }
+    profile.password = newPass;
   }
 
-  try {
-    const payload = { nama, email };
-    if (newPass) payload.password = newPass;
+  profile.name = name;
+  profile.email = email;
 
-    await updateAdminProfile(payload);
+  localStorage.setItem("adminProfile", JSON.stringify(profile));
 
-    alert("Profil berhasil diperbarui!");
-    location.reload();
-  } catch (err) {
-    alert(err.message);
-  }
+  alert("Profil berhasil diperbarui!");
+  location.reload();
 });
 
-// ========================
-// DELETE ADMIN
-// ========================
-document.getElementById("btnDelete").addEventListener("click", async () => {
-  if (!confirm("Yakin ingin menghapus akun?")) return;
 
-  try {
-    await deleteAdmin();
-    alert("Akun berhasil dihapus");
-
-    localStorage.removeItem("adminToken");
-    localStorage.removeItem("adminId");
-
-    window.location.href = "/public/admin/login.html";
-  } catch (err) {
-    alert("Gagal menghapus akun");
+// ==============================
+// HAPUS AKUN
+// ==============================
+document.getElementById("btnDelete").addEventListener("click", () => {
+  if (confirm("Yakin ingin menghapus akun? Aksi ini tidak bisa dibatalkan.")) {
+    localStorage.removeItem("adminProfile");
+    alert("Akun berhasil dihapus!");
+    window.location.href = "login.html";
   }
 });

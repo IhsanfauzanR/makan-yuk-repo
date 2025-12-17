@@ -1,37 +1,43 @@
-document.getElementById("loginBtn").addEventListener("click", async function () {
-    const email = document.querySelector("input[type='email']").value;
-    const password = document.querySelector("input[type='password']").value;
+// Ambil profile admin dari localStorage
+let savedProfile = JSON.parse(localStorage.getItem("adminProfile")) || null;
 
-    if (!email || !password) {
-        alert("Email dan password wajib diisi.");
-        return;
-    }
+// Elemen DOM
+const emailInput = document.querySelector('input[type="email"]');
+const passwordInput = document.querySelector('input[type="password"]');
+const errorMessage = document.querySelector("p");
+const loginBtn = document.getElementById("loginBtn");
 
-    try {
-        const res = await fetch("http://localhost:5000/admin/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ email, password }),
-        });
+// Default Admin Jika Belum Ada di LocalStorage
+const defaultProfile = {
+  email: "admin@gmail.com",
+  password: "123456",
+  name: "Alex Doe",
+  photo: "https://i.pravatar.cc/300"
+};
 
-        const data = await res.json();
+// Jika belum tersimpan di storage → set default
+if (!savedProfile) {
+  savedProfile = defaultProfile;
+  localStorage.setItem("adminProfile", JSON.stringify(savedProfile));
+}
 
-        if (!res.ok) {
-            alert(data.error || "Login gagal!");
-            return;
-        }
+// LOGIN EVENT
+loginBtn.addEventListener("click", function (e) {
+  e.preventDefault();
 
-        // Simpan token & adminId
-        localStorage.setItem("adminToken", data.data.token);
-        localStorage.setItem("adminId", data.data.admin.id);
+  const email = emailInput.value.trim();
+  const password = passwordInput.value.trim();
 
-        // Redirect ke dashboard admin
-        window.location.href = "/public/admin/admin_dashboard.html";
+  // Validasi Login
+  if (email === savedProfile.email && password === savedProfile.password) {
 
-    } catch (err) {
-        console.error(err);
-        alert("Terjadi kesalahan server.");
-    }
+    // Simpan session login
+    localStorage.setItem("isLoggedIn", "true");
+
+    alert("Login berhasil!");
+    window.location.href = "admin_dashboard.html";
+  } else {
+    errorMessage.classList.remove("hidden");
+    errorMessage.textContent = "Email atau password salah!";
+  }
 });
