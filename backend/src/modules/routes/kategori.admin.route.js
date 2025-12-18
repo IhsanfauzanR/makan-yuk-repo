@@ -3,32 +3,18 @@
 import express from "express";
 import authAdmin from "../../middleware/authAdmin.middleware.js";
 import multer from "multer";
-import {
-    addKategori,
-    editKategori,
-    deleteKategori,
-    getKategori,
-    getKategoriDetail,
-} from "../controllers/kategori.controller.js";
+import KategoriController from "../controllers/kategori.controller.js";
 
 const router = express.Router();
 const upload = multer();
+const kategoriController = new KategoriController();
 
 router.use(authAdmin);
 
-// GET all kategori (ADMIN)
-router.get("/", getKategori);
-
-// GET detail kategori (ADMIN)
-router.get("/:id", getKategoriDetail);
-
-// CREATE kategori
-router.post("/", upload.none(), addKategori);
-
-// UPDATE kategori
-router.put("/:id", upload.none(), editKategori);
-
-// DELETE kategori
-router.delete("/:id", deleteKategori);
+router.get("/", kategoriController.getAll);
+router.get("/:id", kategoriController.getDetail);
+router.post("/", upload.none(), kategoriController.create);
+router.put("/:id", upload.none(), kategoriController.update);
+router.delete("/:id", kategoriController.delete);
 
 export default router;

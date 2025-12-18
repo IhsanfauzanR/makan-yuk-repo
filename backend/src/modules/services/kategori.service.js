@@ -1,102 +1,75 @@
 // src/modules/services/kategori.service.js
 
-import {
-    findAllKategori,
-    findKategoriById,
-    createKategori,
-    updateKategori,
-    deleteKategori,
-} from "../repositories/kategori.repository.js";
+import KategoriRepository from "../repositories/kategori.repository.js";
 
-const getAllKategoriService = async () => {
-    const kategori = await findAllKategori();
-    return {
-        status: true,
-        code: 200,
-        data: kategori,
-    };
-};
-
-const getKategoriDetailService = async (id) => {
-    const kategori = await findKategoriById(id);
-
-    if (!kategori) {
-        return {
-            status: false,
-            code: 404,
-            message: "Kategori tidak ditemukan",
-        };
+export default class KategoriService {
+    constructor() {
+        this.kategoriRepository = new KategoriRepository();
     }
 
-    return {
-        status: true,
-        code: 200,
-        data: kategori,
-    };
-};
-
-const createKategoriService = async ({ nama_kategori }) => {
-    if (!nama_kategori) {
-        return {
-            status: false,
-            code: 400,
-            message: "Nama kategori wajib diisi",
-        };
+    async getAll() {
+        const data = await this.kategoriRepository.findAll();
+        return { status: true, code: 200, data };
     }
 
-    const newKategori = await createKategori({ nama_kategori });
+    async getDetail(id) {
+        const kategori = await this.kategoriRepository.findById(id);
 
-    return {
-        status: true,
-        code: 201,
-        data: newKategori,
-    };
-};
+        if (!kategori) {
+            return {
+                status: false,
+                code: 404,
+                message: "Kategori tidak ditemukan",
+            };
+        }
 
-const updateKategoriService = async (id, { nama_kategori }) => {
-    const kategori = await findKategoriById(id);
-
-    if (!kategori) {
-        return {
-            status: false,
-            code: 404,
-            message: "Kategori tidak ditemukan",
-        };
+        return { status: true, code: 200, data: kategori };
     }
 
-    const updated = await updateKategori(id, { nama_kategori });
+    async create(payload) {
+        if (!payload.nama_kategori) {
+            return {
+                status: false,
+                code: 400,
+                message: "Nama kategori wajib diisi",
+            };
+        }
 
-    return {
-        status: true,
-        code: 200,
-        data: updated,
-    };
-};
-
-const deleteKategoriService = async (id) => {
-    const kategori = await findKategoriById(id);
-
-    if (!kategori) {
-        return {
-            status: false,
-            code: 404,
-            message: "Kategori tidak ditemukan",
-        };
+        const data = await this.kategoriRepository.create(payload);
+        return { status: true, code: 201, data };
     }
 
-    await deleteKategori(id);
+    async update(id, payload) {
+        const exist = await this.kategoriRepository.findById(id);
 
-    return {
-        status: true,
-        code: 200,
-        message: "Kategori berhasil dihapus",
-    };
-};
+        if (!exist) {
+            return {
+                status: false,
+                code: 404,
+                message: "Kategori tidak ditemukan",
+            };
+        }
 
-export {
-    getAllKategoriService,
-    getKategoriDetailService,
-    createKategoriService,
-    updateKategoriService,
-    deleteKategoriService,
-};
+        const data = await this.kategoriRepository.update(id, payload);
+        return { status: true, code: 200, data };
+    }
+
+    async delete(id) {
+        const exist = await this.kategoriRepository.findById(id);
+
+        if (!exist) {
+            return {
+                status: false,
+                code: 404,
+                message: "Kategori tidak ditemukan",
+            };
+        }
+
+        await this.kategoriRepository.delete(id);
+        return {
+            status: true,
+            code: 200,
+            message: "Kategori berhasil dihapus",
+        };
+    }
+}

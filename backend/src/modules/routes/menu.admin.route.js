@@ -3,31 +3,17 @@
 import express from "express";
 import authAdmin from "../../middleware/authAdmin.middleware.js";
 import uploadMenu from "../../middleware/uploadMenu.middleware.js";
-
-import {
-  getMenu,
-  getMenuDetail,
-  addMenu,
-  editMenu,
-  deleteMenu,
-} from "../controllers/menu.controller.js";
+import MenuController from "../controllers/menu.controller.js";
 
 const router = express.Router();
+const menuController = new MenuController();
 
-// protect all admin menu routes
 router.use(authAdmin);
 
-// GET
-router.get("/", getMenu);
-router.get("/:id", getMenuDetail);
-
-// CREATE menu (form-data)
-router.post("/", uploadMenu.single("foto"), addMenu);
-
-// UPDATE menu (form-data, foto optional)
-router.put("/:id", uploadMenu.single("foto"), editMenu);
-
-// DELETE menu
-router.delete("/:id", deleteMenu);
+router.get("/", menuController.getAll);
+router.get("/:id", menuController.getDetail);
+router.post("/", uploadMenu.single("foto"), menuController.create);
+router.put("/:id", uploadMenu.single("foto"), menuController.update);
+router.delete("/:id", menuController.delete);
 
 export default router;

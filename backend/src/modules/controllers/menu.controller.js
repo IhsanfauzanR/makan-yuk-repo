@@ -1,99 +1,96 @@
 // src/modules/controllers/menu.controller.js
 
-import {
-  getAllMenu,
-  getMenuById,
-  createMenuService,
-  updateMenuService,
-  deleteMenuService,
-} from "../services/menu.service.js";
+import MenuService from "../services/menu.service.js";
 
-const getMenu = async (req, res) => {
-  try {
-    const data = await getAllMenu();
-    res.json({ status: true, data });
-  } catch (error) {
-    res.status(500).json({ status: false, message: error.message });
+export default class MenuController {
+  constructor() {
+    this.menuService = new MenuService();
+
+    this.getAll = this.getAll.bind(this);
+    this.getDetail = this.getDetail.bind(this);
+    this.create = this.create.bind(this);
+    this.update = this.update.bind(this);
+    this.delete = this.delete.bind(this);
   }
-};
 
-const getMenuDetail = async (req, res) => {
-  try {
-    const data = await getMenuById(Number(req.params.id));
-    res.json({ status: true, data });
-  } catch (error) {
-    res.status(404).json({ status: false, message: error.message });
-  }
-};
-
-const addMenu = async (req, res) => {
-  try {
-    const adminId = req.adminId;
-
-    let payload = {
-      ...req.body,
-      admin_id: adminId,
-      foto: req.file?.filename || null,
-    };
-
-    // Konversi Boolean
-    if (payload.is_terfavorit !== undefined) {
-      payload.is_terfavorit =
-        payload.is_terfavorit === "true" ||
-        payload.is_terfavorit === true;
+  async getAll(req, res) {
+    try {
+      const result = await this.menuService.getAll();
+      res.status(result.code).json({ status: true, data: result.data });
+    } catch (e) {
+      res.status(500).json({ status: false, message: e.message });
     }
-
-    const data = await createMenuService(payload);
-
-    res.status(201).json({
-      status: true,
-      message: "Menu berhasil dibuat",
-      data,
-    });
-  } catch (error) {
-    res.status(400).json({ status: false, message: error.message });
   }
-};
 
-const editMenu = async (req, res) => {
-  try {
-    const payload = {
-      ...req.body,
-      admin_id: req.adminId,
-      foto: req.file?.filename || null,
-    };
-
-    // Konversi Boolean
-    if (payload.is_terfavorit !== undefined) {
-      payload.is_terfavorit =
-        payload.is_terfavorit === "true" ||
-        payload.is_terfavorit === true;  // untuk jaga2
+  async getDetail(req, res) {
+    try {
+      const result = await this.menuService.getDetail(Number(req.params.id));
+      res.status(result.code).json(
+        result.status ? { status: true, data: result.data } : result
+      );
+    } catch (e) {
+      res.status(500).json({ status: false, message: e.message });
     }
-
-    const updated = await updateMenuService(Number(req.params.id), payload);
-
-    res.json({
-      status: true,
-      message: "Menu berhasil diperbarui",
-      data: updated,
-    });
-
-  } catch (err) {
-    res.status(400).json({ status: false, message: err.message });
   }
-};
 
-const deleteMenu = async (req, res) => {
-  try {
-    await deleteMenuService(Number(req.params.id));
+  async create(req, res) {
+    try {
+      let payload = {
+        ...req.body,
+        admin_id: req.adminId,
+        foto: req.file?.filename || null,
+      };
 
-    res.json({
-      status: true,
-      message: "Menu berhasil dihapus",
-    });
-  } catch (error) {
-    res.status(400).json({ status: false, message: error.message });
+      if (payload.is_terfavorit !== undefined) {
+        payload.is_terfavorit =
+          payload.is_terfavorit === "true" || payload.is_terfavorit === true;
+      }
+
+      const result = await this.menuService.create(payload);
+      res.status(result.code).json({
+        status: true,
+        message: "Menu berhasil dibuat",
+        data: result.data,
+      });
+    } catch (e) {
+      res.status(400).json({ status: false, message: e.message });
+    }
   }
-};
 
-export { getMenu, getMenuDetail, addMenu, editMenu, deleteMenu };
+  async update(req, res) {
+    try {
+      let payload = {
+        ...req.body,
+        admin_id: req.adminId,
+        foto: req.file?.filename || null,
+      };
+
+      if (payload.is_terfavorit !== undefined) {
+        payload.is_terfavorit =
+          payload.is_terfavorit === "true" || payload.is_terfavorit === true;
+      }
+
+      const result = await this.menuService.update(
+        Number(req.params.id),
+        payload
+      );
+
+      res.status(result.code).json({
+        status: true,
+        message: "Menu berhasil diperbarui",
+        data: result.data,
+      });
+    } catch (e) {
+      res.status(400).json({ status: false, message: e.message });
+    }
+  }
+
+  async delete(req, res) {
+    try {
+      const result = await this.menuService.delete(Number(req.params.id));
+      res.status(result.code).json(result);
+    } catch (e) {
+      res.status(400).json({ status: false, message: e.message });
+    }
+  }
+}

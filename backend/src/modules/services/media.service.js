@@ -1,72 +1,73 @@
-//  src/modules/services/media.service.js
-import {
-  findAllMedia,
-  findMediaById,
-  findMediaByMenuId,
-  createMedia,
-  updateMedia,
-  deleteMedia
-} from "../repositories/media.repository.js";
+// src/modules/services/media.service.js
 
-const getAllMediaService = async () => ({
-  status: true,
-  code: 200,
-  data: await findAllMedia(),
-});
+import MediaRepository from "../repositories/media.repository.js";
 
-const getMediaByIdService = async (id) => {
-  const media = await findMediaById(id);
-  if (!media) return { status: false, code: 404, message: "Media tidak ditemukan" };
+const mediaRepository = new MediaRepository();
 
-  return { status: true, code: 200, data: media };
-};
+export default class MediaService {
+  async getAll() {
+    const data = await mediaRepository.findAll();
+    return { status: true, code: 200, data };
+  }
 
-const getMediaByMenuService = async (menuId) => ({
-  status: true,
-  code: 200,
-  data: await findMediaByMenuId(menuId),
-});
+  async getDetail(id) {
+    const media = await mediaRepository.findById(id);
 
-const createMediaService = async ({ menu_id, url, tipe }) => {
-  if (!menu_id) return { status: false, code: 400, message: "menu_id wajib diisi" };
-  if (!url) return { status: false, code: 400, message: "url wajib diisi" };
+    if (!media) {
+      return { status: false, code: 404, message: "Media tidak ditemukan" };
+    }
 
-  return {
-    status: true,
-    code: 201,
-    data: await createMedia({ menu_id: Number(menu_id), url, tipe: tipe ?? "gambar" }),
-  };
-};
+    return { status: true, code: 200, data: media };
+  }
 
-const updateMediaService = async (id, payload) => {
-  const exist = await findMediaById(id);
-  if (!exist) return { status: false, code: 404, message: "Media tidak ditemukan" };
+  async getByMenu(menuId) {
+    const data = await mediaRepository.findByMenuId(menuId);
+    return { status: true, code: 200, data };
+  }
 
-  return {
-    status: true,
-    code: 200,
-    data: await updateMedia(id, {
+  async create(payload) {
+    if (!payload.menu_id) {
+      return { status: false, code: 400, message: "menu_id wajib diisi" };
+    }
+
+    if (!payload.url) {
+      return { status: false, code: 400, message: "url wajib diisi" };
+    }
+
+    const data = await mediaRepository.create({
+      menu_id: Number(payload.menu_id),
+      url: payload.url,
+      tipe: payload.tipe ?? "gambar",
+    });
+
+    return { status: true, code: 201, data };
+  }
+
+  async update(id, payload) {
+    const exist = await mediaRepository.findById(id);
+
+    if (!exist) {
+      return { status: false, code: 404, message: "Media tidak ditemukan" };
+    }
+
+    const data = await mediaRepository.update(id, {
       menu_id: payload.menu_id ?? exist.menu_id,
       url: payload.url ?? exist.url,
       tipe: payload.tipe ?? exist.tipe,
-    }),
-  };
-};
+    });
 
-const deleteMediaService = async (id) => {
-  const exist = await findMediaById(id);
-  if (!exist) return { status: false, code: 404, message: "Media tidak ditemukan" };
+    return { status: true, code: 200, data };
+  }
 
-  await deleteMedia(id);
+  async delete(id) {
+    const exist = await mediaRepository.findById(id);
 
-  return { status: true, code: 200, message: "Media berhasil dihapus" };
-};
+    if (!exist) {
+      return { status: false, code: 404, message: "Media tidak ditemukan" };
+    }
 
-export {
-  getAllMediaService,
-  getMediaByIdService,
-  getMediaByMenuService,
-  createMediaService,
-  updateMediaService,
-  deleteMediaService,
-};
+    await mediaRepository.delete(id);
+
+    return { status: true, code: 200, message: "Media berhasil dihapus" };
+  }
+}

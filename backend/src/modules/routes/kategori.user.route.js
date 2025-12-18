@@ -1,11 +1,12 @@
 // src/modules/routes/menu.user.route.js
 
 import express from "express";
-import { getKategori, getKategoriDetail } from "../controllers/kategori.controller.js";
+import KategoriController from "../controllers/kategori.controller.js";
 
 const router = express.Router();
+const kategoriController = new KategoriController();
 
-router.get("/", getKategori);
-router.get("/:id", getKategoriDetail);
+router.get("/", kategoriController.getAll);
+router.get("/:id", kategoriController.getDetail);
 
 export default router;

@@ -1,15 +1,13 @@
 // src/modules/routes/media.user.route.js
+
 import express from "express";
-import {
-  getMedia,
-  getMediaDetail,
-  getMediaByMenu
-} from "../controllers/media.controller.js";
+import MediaController from "../controllers/media.controller.js";
 
 const router = express.Router();
+const mediaController = new MediaController();
 
-router.get("/", getMedia);
-router.get("/:id", getMediaDetail);
-router.get("/menu/:menuId", getMediaByMenu);
+router.get("/", mediaController.getAll);
+router.get("/:id", mediaController.getDetail);
+router.get("/menu/:menuId", mediaController.getByMenu);
 
 export default router;
