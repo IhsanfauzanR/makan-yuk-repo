@@ -21,11 +21,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    document.getElementById("loginBtn")?.addEventListener("click", () => {
+        window.location.href = "/public/admin/login.html";
+    });
+    
     // ExploreMenuBtn 
     const exploreBtn = document.getElementById("ExploreMenuBtn");
     if (exploreBtn) {
         exploreBtn.addEventListener("click", () => {
-            window.location.href = "menu_page.html";
+            window.location.href = "/public/user/menu_page.html";
         });
     }
 
