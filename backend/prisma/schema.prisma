@@ -1,0 +1,132 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+
+// MODEL
+model admin {
+  id         Int       @id @default(autoincrement())
+  nama       String?
+  email      String?
+  password   String?
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+
+  banner             banner[]
+  informasi_restoran informasi_restoran[]
+  menu               menu[]
+  popup_iklan        popup_iklan[]
+  qrcode             qrcode[]
+  voucher            voucher[]
+}
+
+model banner {
+  id         Int       @id @default(autoincrement())
+  judul      String
+  gambar     String
+  tautan     String?
+  isAktif    Boolean?  @default(false)
+  admin_id   Int?
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+
+  admin admin? @relation(fields: [admin_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
+}
+
+model informasi_restoran {
+  id             Int       @id @default(autoincrement())
+  logo           String?
+  fav_icon       String?
+  jam_buka       String?
+  visi           String?
+  misi           String?
+  latar_belakang String?
+  admin_id       Int?
+  created_at     DateTime  @default(now())
+  updated_at     DateTime  @updatedAt
+
+  admin admin? @relation(fields: [admin_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
+}
+
+model kategori_menu {
+  id         Int      @id @default(autoincrement())
+  nama_kategori String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  menu menu[]
+}
+
+model media {
+  id         Int       @id @default(autoincrement())
+  menu_id    Int
+  url        String
+  tipe       MediaTipe @default(gambar)
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
+
+  menu menu @relation(fields: [menu_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model menu {
+  id            Int      @id @default(autoincrement())
+  nama_menu     String?
+  deskripsi     String?
+  harga         Decimal?
+  is_terfavorit Boolean? @default(false)
+  admin_id      Int?
+  kategori_id   Int?
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  admin       admin?         @relation(fields: [admin_id], references: [id], onUpdate: Cascade)
+  kategori    kategori_menu? @relation(fields: [kategori_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  media       media[]
+}
+
+model popup_iklan {
+  id         Int       @id @default(autoincrement())
+  judul      String
+  gambar     String
+  isAktif    Boolean?   @default(false)
+  admin_id   Int?
+  created_at DateTime   @default(now())
+  updated_at DateTime   @updatedAt
+
+  admin admin? @relation(fields: [admin_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
+}
+
+model qrcode {
+  id         Int       @id @default(autoincrement())
+  tautan     String
+  gambar_qr  String?
+  admin_id   Int?
+  created_at DateTime   @default(now())
+  updated_at DateTime   @updatedAt
+
+  admin admin? @relation(fields: [admin_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
+}
+
+model voucher {
+  id         Int      @id @default(autoincrement())
+  kode       String   @unique
+  deskripsi  String?
+  tanggal_mulai   DateTime
+  tanggal_selesai DateTime
+  admin_id        Int?
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  admin admin? @relation(fields: [admin_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
+}
+
+// ENUM
+enum MediaTipe {
+  gambar
+  video
+}

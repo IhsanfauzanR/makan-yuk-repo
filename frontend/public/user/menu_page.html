@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakanYuk! - Menu</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#ec7f13",
+            "background-light": "#f8f7f6",
+            "background-dark": "#221910",
+            "text-light": "#181411",
+            "text-dark": "#f8f7f6",
+            "subtext-light": "#897561",
+            "subtext-dark": "#a19183",
+            "border-light": "#e6e0db",
+            "border-dark": "#44392e",
+          },
+
+          fontFamily: {
+            display: ["Work Sans", "sans-serif"],
+          },
+
+
+          backgroundImage: {
+            "menu-1": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCg7H3Ay56ybsRv5Fo4JBZHguOQNE79obsdscj4weUmJIT6dv0e8sFJoNY_t5_I8w3gf6rn7wz4f7siF_1gX8Rrzar-AwPpj6KqPfXfqC1opS8LRu1-8RzLDlWPlQYsGM4wM05-KPrBRMlnX0jCe4khadwShUksY29FcPRPLLs5YjQAp9U2COttA2CWTbFtRUIGdtqexyMmcnIMWUsvpy3cDQ2DLIVOz8Qa8Wm_M09xaI6P1_qP_vo4wtNFK0tdR3e1ZIb-uaS_8uU')",
+            "menu-2": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCg7H3Ay56ybsRv5Fo4JBZHguOQNE79obsdscj4weUmJIT6dv0e8sFJoNY_t5_I8w3gf6rn7wz4f7siF_1gX8Rrzar-AwPpj6KqPfXfqC1opS8LRu1-8RzLDlWPlQYsGM4wM05-KPrBRMlnX0jCe4khadwShUksY29FcPRPLLs5YjQAp9U2COttA2CWTbFtRUIGdtqexyMmcnIMWUsvpy3cDQ2DLIVOz8Qa8Wm_M09xaI6P1_qP_vo4wtNFK0tdR3e1ZIb-uaS_8uU')",
+          },
+
+          keyframes: {
+            "fade-in": {
+              "0%": { opacity: "0", transform: "translateY(6px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" },
+            }
+          },
+          animation: {
+            "fade-in": "fade-in .3s ease-out",
+          }
+        },
+      },
+    };
+  </script>
+
+
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+
+
+  <div class="min-h-screen flex flex-col">
+    <!-- HEADER -->
+    <header
+      class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur border-b border-border-light dark:border-border-dark">
+      <div class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 lg:px-20 py-3">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3 text-text-light dark:text-text-dark">
+
+          <img src="/logo.png" alt="Logo MakanYuk" class="h-12 w-auto object-contain" />
+
+          <h2 class="text-lg font-bold">MakanYuk!</h2>
+        </div>
+
+
+        <!-- Navigation + Search -->
+        <div class="flex items-center gap-6 ml-auto">
+
+          <!-- Nav -->
+          <nav class="hidden md:flex items-center gap-9">
+            <a href="home_page.html" class="text-sm hover:text-primary">Home</a>
+            <a href="menu_page.html" class="text-primary text-sm font-bold">Menu</a>
+            <a href="public_voucher_page.html" class="text-sm hover:text-primary">Vouchers</a>
+            <a href="public_about_us_page.html" class="text-sm hover:text-primary">About Us</a>
+          </nav>
+
+          <!-- Search -->
+          <div
+            class="hidden sm:flex items-center border border-border-light dark:border-border-dark rounded-lg pl-4 pr-2 h-10 w-56">
+            <span class="material-symbols-outlined text-subtext-light dark:text-subtext-dark">search</span>
+            <input id="searchInput" type="text" placeholder="Search..."
+              class="bg-transparent flex-1 pl-2 outline-none text-sm">
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex justify-center px-4 md:px-10 lg:px-20 xl:px-40 py-10">
+      <div class="w-full max-w-[960px]">
+
+        <!-- Title -->
+        <section class="mb-6">
+          <h2 class="text-4xl font-black">Menu</h2>
+          <p class="text-base text-subtext-light dark:text-subtext-dark">Nikmati berbagai hidangan favorit pilihan kami!
+          </p>
+        </section>
+
+        <!-- Tabs -->
+        <nav id="tabs" class="flex border-b border-border-light dark:border-border-dark gap-8 mb-6 px-2">
+          <button
+            class="tab-btn pb-3 pt-3 border-b-2 border-transparent text-sm font-bold data-[active=true]:border-primary data-[active=true]:text-primary"
+            data-tab="Appetizers">
+            Appetizers
+          </button>
+          <button
+            class="tab-btn pb-3 pt-3 border-b-2 border-transparent text-sm font-bold data-[active=true]:border-primary data-[active=true]:text-primary"
+            data-tab="HidanganUtama">
+            Hidangan Utama
+          </button>
+          <button
+            class="tab-btn pb-3 pt-3 border-b-2 border-transparent text-sm font-bold data-[active=true]:border-primary data-[active=true]:text-primary"
+            data-tab="Desserts">
+            Desserts
+          </button>
+          <button
+            class="tab-btn pb-3 pt-3 border-b-2 border-transparent text-sm font-bold data-[active=true]:border-primary data-[active=true]:text-primary"
+            data-tab="Minuman">
+            Minuman
+          </button>
+        </nav>
+
+        <!-- TAB CONTENTS -->
+        <section>
+
+          <!-- Appetizers -->
+          <div class="tab-panel hidden animate-fade-in" data-content="Appetizers">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+              <!-- CARD 1 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                  Favorite</div>
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Donat</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">cumi hitam manis membuat lidah
+                    bergoyang.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 2 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">cumi krispi asin pedas</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">cumi hitam manis membuat lidah
+                    bergoyang.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 3 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Menu 3</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">deskripsi menu.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 4 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Menu 4</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">deskripsi menu.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!--Hidangan Utama -->
+          <div class="tab-panel hidden animate-fade-in" data-content="HidanganUtama">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+              <!-- CARD 1 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                  Favorite</div>
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Donat</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">cumi hitam manis membuat lidah
+                    bergoyang.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 2 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">cumi krispi asin pedas</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">cumi hitam manis membuat lidah
+                    bergoyang.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 3 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Menu 3</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">deskripsi menu.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 4 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Menu 4</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">deskripsi menu.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Desserts -->
+          <div class="tab-panel hidden animate-fade-in" data-content="Desserts">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+              <!-- CARD 1 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                  Favorite</div>
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Donat</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">cumi hitam manis membuat lidah
+                    bergoyang.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 2 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">cumi krispi asin pedas</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">cumi hitam manis membuat lidah
+                    bergoyang.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 3 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Menu 3</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">deskripsi menu.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 4 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Menu 4</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">deskripsi menu.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Minuman -->
+          </div>
+          <div class="tab-panel hidden animate-fade-in" data-content="Minuman">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+              <!-- CARD 1 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+                  Favorite</div>
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Donat</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">cumi hitam manis membuat lidah
+                    bergoyang.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 2 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">cumi krispi asin pedas</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">cumi hitam manis membuat lidah
+                    bergoyang.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 3 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Menu 3</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">deskripsi menu.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+              <!-- CARD 4 -->
+              <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
+                <div class="w-full bg-menu-1 bg-cover bg-center aspect-[4/3]"></div>
+                <div class="p-4">
+                  <p class="menu-title text-lg font-semibold">Kentang</p>
+                  <p class="menu-desc text-sm text-subtext-light dark:text-subtext-dark">deskripsi menu.</p>
+                  <p class="font-bold text-base mt-2">Rp50.000,-</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- External JS -->
+  <script type="module" src="ui_menu.js"></script>
+
+</body>
+
+</html>
