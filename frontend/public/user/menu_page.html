@@ -5,10 +5,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MakanYuk! - Menu</title>
+
+  <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
-  <script id="tailwind-config">
+
+  <!-- Tailwind Config -->
+  <script>
     tailwind.config = {
       darkMode: "class",
       theme: {
@@ -81,25 +87,21 @@
             <a href="public_about_us_page.html" class="text-sm hover:text-primary">About Us</a>
           </nav>
 
-            <!-- 🔸 Search -->
-            <label class="hidden sm:flex flex-col min-w-40 !h-10 max-w-64">
-              <div class="flex items-stretch rounded-lg border border-border-light dark:border-border-dark h-full">
-                <div
-                  class="text-subtext-light dark:text-subtext-dark flex items-center justify-center pl-4 border-r border-border-light dark:border-border-dark">
-                  <span class="material-symbols-outlined">search</span>
-                </div>
-                <input id="searchInput" type="text" placeholder="Search..." autocomplete="off"
-                  class="flex-1 px-2 text-sm bg-transparent outline-none dark:placeholder-gray-400" />
-              </div>
-            </label>
+          <!-- Search -->
+          <div
+            class="hidden sm:flex items-center border border-border-light dark:border-border-dark rounded-lg pl-4 pr-2 h-10 w-56">
+            <span class="material-symbols-outlined text-subtext-light dark:text-subtext-dark">search</span>
+            <input id="searchInput" type="text" placeholder="Search..."
+              class="bg-transparent flex-1 pl-2 outline-none text-sm">
           </div>
-        </div>
-      </header>
-      <!-- 🔹 HEADER END -->
 
-      <!-- 🔸 MAIN CONTENT START -->
-      <main class="px-4 md:px-10 lg:px-20 xl:px-40 py-10 flex justify-center">
-        <div class="flex flex-col w-full max-w-[960px]">
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex justify-center px-4 md:px-10 lg:px-20 xl:px-40 py-10">
+      <div class="w-full max-w-[960px]">
 
         <!-- Title -->
         <section class="mb-6">
@@ -349,9 +351,8 @@
   </div>
 
   <!-- External JS -->
-  <script type="module" src="ui_menu.js"></script>
+  <script type="module" src="menu.js"></script>
 
-  <script type="module" src="/src/user/ui_menu.js"></script>
 </body>
 
 </html>
