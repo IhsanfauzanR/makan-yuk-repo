@@ -1,3 +1,4 @@
+// /src/admin/kelolakategori.js
 import {
   fetchKategori,
   createKategori,
@@ -5,9 +6,7 @@ import {
   deleteKategori
 } from "../api/kategori.js";
 
-/* ======================
-   DROPDOWN PROFIL (JANGAN DIUBAH)
-====================== */
+// DROPDOWN PROFIL
 const avatar = document.getElementById("adminAvatar");
 const dropdown = document.getElementById("profileDropdown");
 
@@ -19,18 +18,14 @@ avatar.addEventListener("mouseleave", () => clearTimeout(dropdownTimer));
 dropdown.addEventListener("mouseenter", () => clearTimeout(dropdownTimer));
 dropdown.addEventListener("mouseleave", () => dropdown.classList.add("hidden"));
 
-/* ======================
-   ELEMENT
-====================== */
+// ELEMENT
 const input = document.getElementById("inputKategori");
 const btnTambah = document.getElementById("btnTambahKategori");
 const list = document.getElementById("listKategori");
 
 let editId = null;
 
-/* ======================
-   RENDER
-====================== */
+// RENDER
 async function renderKategori() {
   const data = await fetchKategori();
   list.innerHTML = "";
@@ -64,9 +59,7 @@ async function renderKategori() {
   bindActions();
 }
 
-/* ======================
-   CREATE / UPDATE
-====================== */
+// CREATE & UPDATE
 btnTambah.onclick = async () => {
   const nama = input.value.trim();
   if (!nama) return alert("Nama kategori tidak boleh kosong");
@@ -83,9 +76,7 @@ btnTambah.onclick = async () => {
   renderKategori();
 };
 
-/* ======================
-   ACTIONS
-====================== */
+// ACTIONS
 function bindActions() {
   document.querySelectorAll(".btn-edit").forEach(btn => {
     btn.onclick = () => {
@@ -104,7 +95,5 @@ function bindActions() {
   });
 }
 
-/* ======================
-   INIT
-====================== */
+// INIT
 renderKategori();

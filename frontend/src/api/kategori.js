@@ -1,12 +1,11 @@
+// src/api/kategori.js
 const BASE_URL = "http://localhost:5000/admin/kategori";
 
 function getToken() {
   return localStorage.getItem("adminToken");
 }
 
-/* ======================
-   FETCH
-====================== */
+// FETCH
 export async function fetchKategori() {
   const res = await fetch(BASE_URL, {
     headers: {
@@ -19,9 +18,7 @@ export async function fetchKategori() {
   return json.data;
 }
 
-/* ======================
-   CREATE
-====================== */
+// CREATE
 export async function createKategori(payload) {
   const res = await fetch(BASE_URL, {
     method: "POST",
@@ -37,9 +34,7 @@ export async function createKategori(payload) {
   return json.data;
 }
 
-/* ======================
-   UPDATE
-====================== */
+// UPDATE
 export async function updateKategori(id, payload) {
   const res = await fetch(`${BASE_URL}/${id}`, {
     method: "PUT",
@@ -55,9 +50,7 @@ export async function updateKategori(id, payload) {
   return json.data;
 }
 
-/* ======================
-   DELETE
-====================== */
+// DELETE
 export async function deleteKategori(id) {
   const res = await fetch(`${BASE_URL}/${id}`, {
     method: "DELETE",
