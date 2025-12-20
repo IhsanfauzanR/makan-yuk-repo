@@ -1,56 +1,52 @@
+// src/modules/repositories/admin.repository.js
 // Folder ini khusus buat ngatur query database
 
 import prisma from "../../db/index.js";
 
-const findAllAdmin = async () => {
-  const admin = await prisma.admin.findMany();
+class AdminRepository {
+  async findAll() {
+    return prisma.admin.findMany();
+  }
 
-  return admin;
-};
+  async findById(adminId) {
+    return prisma.admin.findUnique({
+      where: { id: adminId },
+    });
+  }
 
-const findAdminById = async (adminId) => {
-  const admin = await prisma.admin.findUnique({
-    where: {
-      id: adminId,
-    },
-  });
+  async findByEmail(email) {
+    return prisma.admin.findFirst({
+      where: { email },
+    });
+  }
 
-  return admin;
-};
+  async create(adminData) {
+    return prisma.admin.create({
+      data: {
+        nama: adminData.nama,
+        email: adminData.email,
+        password: adminData.password,
+      },
+    });
+  }
 
-const insertAdmin = async (adminData) => {
-  const admin = await prisma.admin.create({
-    data: {
-      nama: adminData.nama,
-      email: adminData.email,
-      password: adminData.password,
-    },
-  });
+  async updateById(adminId, adminData) {
+    return prisma.admin.update({
+      where: { id: adminId },
+      data: {
+        nama: adminData.nama,
+        email: adminData.email,
+        password: adminData.password,
+      },
+    });
+  }
 
-  return admin;
-};
+  async deleteById(adminId) {
+    return prisma.admin.delete({
+      where: { id: adminId },
+    });
+  }
+}
 
-const editAdminById = async (adminId, adminData) => {
-  const admin = await prisma.admin.update({
-    where: {
-      id: adminId,
-    },
-    data: {
-      nama: adminData.nama,
-      email: adminData.email,
-      password: adminData.password,
-    },
-  });
-
-  return admin;
-};
-
-const deleteAdmin = async (adminId) => {
-  await prisma.admin.delete({
-    where: {
-      id: adminId,
-    },
-  });
-};
-
-export { findAllAdmin, findAdminById, insertAdmin, deleteAdmin, editAdminById };
+// export INSTANCE
+export default new AdminRepository();

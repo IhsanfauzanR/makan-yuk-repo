@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Vouchers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#ec7f13",
+            "background-light": "#f8f7f6",
+            "background-dark": "#221910",
+            "text-light": "#181411",
+            "text-dark": "#ffffff",
+            "subtext-light": "#897561",
+            "subtext-dark": "#a1a1a1",
+            "border-light": "#e6e0db",
+            "border-dark": "#3a3028",
+          },
+          fontFamily: {
+            display: ["Work Sans", "Noto Sans", "sans-serif"],
+          },
+
+          backgroundImage: {
+            "voucher-1": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCr5w0pqjjt_2qSxNuWafw6lBIwISEntAZBym9FLVd-BE_WNrrLHOiItGYFySHjEtHs8d1GqcOI4wf1ajOgrBsxS374S8A2p2oZBsCRUdT4MC2v-B5u7lkmKYvdmmZRF1D1YPZYL09ttCoRWNZ443YsMAYbiUawhe90pFRdl-2XIZcp94wg1v14nxFbM3174_iTb8ntCkYuekRiPI_2mn2aL7VFvNWSBWSXtceIk8liRyJXrErGbrLM9X2Pp9lOwPSPWobfWVQEb2U')",
+            "voucher-2": "url('https://lh3.googleusercontent.com/aida-public/AB6AXuDc_xkyTM9nRG-EKEf7Gp_HAxt1u5cqdEBJq0IFNuj3VQLZSsCwT2P8fdD0Lx0qUuo97OAs6JfMN5VHG_iLZ_c-G10UULWrqp85KsaYHmgPKBnBPgi1eQMfcKpvTPNWQdQcLCMR39MaMOTZEbFsTiwCvv5VbxSRkJmdDOzP3OeVDTn4ceX3XIxnGnloiosRy0WVXIIl0N61SVlMGlfIK5PePnISLu8MnBSdWYS7wXQRheQDUnLjOs6EkDgVsWjxl5mFu-t751aPkWc')"
+          },
+
+          keyframes: {
+            fade: {
+              "0%": { opacity: "0", transform: "translateY(6px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" }
+            }
+          },
+          animation: {
+            fade: "fade .3s ease-out"
+          }
+        },
+      },
+    };
+  </script>
+</head>
+
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header
+      class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur border-b border-border-light dark:border-border-dark">
+      <div class="max-w-7xl mx-auto flex items-center justify-between px-6 md:px-10 lg:px-20 py-3">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3 text-text-light dark:text-text-dark">
+
+            <!-- 🔸 Search -->
+            <label class="hidden sm:flex flex-col min-w-40 h-10 max-w-64">
+              <div class="flex items-stretch rounded-lg border border-border-light dark:border-border-dark h-full">
+                <div
+                  class="text-subtext-light dark:text-subtext-dark flex items-center justify-center pl-4 border-r border-border-light dark:border-border-dark">
+                  <span class="material-symbols-outlined">search</span>
+                </div>
+                <input id="searchInput" type="text" placeholder="Search voucher..." autocomplete="off"
+                  class="flex-1 px-2 text-sm bg-transparent outline-none dark:placeholder-gray-400" />
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Navigation + Search -->
+        <div class="flex items-center gap-6 ml-auto">
+
+          <!-- Nav -->
+          <nav class="hidden md:flex items-center gap-9">
+            <a href="home_page.html" class="text-sm hover:text-primary">Home</a>
+            <a href="menu_page.html" class="text-sm hover:text-primary">Menu</a>
+            <a href="public_voucher_page.html" class="text-primary text-sm font-bold">Vouchers</a>
+            <a href="public_about_us_page.html" class="text-sm hover:text-primary">About Us</a>
+          </nav>
+
+          <!-- Search -->
+          <div
+            class="hidden sm:flex items-center border border-border-light dark:border-border-dark rounded-lg pl-4 pr-2 h-10 w-56">
+            <span class="material-symbols-outlined text-subtext-light dark:text-subtext-dark">search</span>
+            <input id="searchInput" type="text" placeholder="Search..."
+              class="bg-transparent flex-1 pl-2 outline-none text-sm">
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="px-4 md:px-10 lg:px-20 xl:px-40 py-10 flex justify-center">
+      <div class="w-full max-w-[960px]">
+
+        <!-- Title -->
+        <h2 class="text-4xl font-black mb-1">Vouchers</h2>
+        <p class="text-subtext-light dark:text-gray-400 mb-6">Gunakan voucher untuk mendapatkan diskon!</p>
+
+        <!-- Tabs -->
+        <nav id="tabs" class="flex border-b border-border-light dark:border-gray-700 gap-8 mb-6 px-4">
+
+          <!-- ACTIVE TAB -->
+          <button
+            class="tab-button flex items-center gap-2 pt-4 pb-[13px] border-b-[3px] border-primary text-primary font-bold transition-colors"
+            data-tab="active">
+            <span class="material-symbols-outlined text-lg">check_circle</span>
+            <span class="text-sm font-bold">Active</span>
+          </button>
+
+          <!-- UPCOMING -->
+          <button
+            class="tab-button flex items-center gap-2 pt-4 pb-[13px] border-b-[3px] border-transparent text-subtext-light dark:text-gray-400 hover:text-primary transition-colors"
+            data-tab="upcoming">
+            <span class="material-symbols-outlined text-lg">hourglass_top</span>
+            <span class="text-sm font-bold">Upcoming</span>
+          </button>
+
+          <!-- EXPIRED -->
+          <button
+            class="tab-button flex items-center gap-2 pt-4 pb-[13px] border-b-[3px] border-transparent text-subtext-light dark:text-gray-400 hover:text-primary transition-colors"
+            data-tab="expired">
+            <span class="material-symbols-outlined text-lg">cancel</span>
+            <span class="text-sm font-bold">Expired</span>
+          </button>
+
+        </nav>
+
+
+        <!-- TAB PANELS -->
+        <section class="mt-6">
+
+          <!-- ACTIVE -->
+          <div class="tab-content" data-content="active">
+            <div class="grid grid-cols-1 gap-6 p-4">
+
+              <div
+                class="voucher-item flex flex-col xl:flex-row bg-white dark:bg-background-dark/50 rounded-xl shadow overflow-hidden animate-fade">
+                <div class="w-full xl:w-1/3 bg-voucher-1 bg-cover bg-center aspect-video xl:aspect-square"></div>
+                <div class="p-4 flex flex-col justify-center">
+                  <p class="text-green-500 font-medium">Active</p>
+                  <h3 class="voucher-title text-lg font-bold">Pisang</h3>
+                  <p class="voucher-desc text-primary text-lg font-bold">20% Off</p>
+                  <p class="text-subtext-light dark:text-gray-400">Valid 27–29 Oct 2023</p>
+                </div>
+              </div>
+
+            </div>
+
+
+            <div class="grid grid-cols-1 gap-6 p-4">
+
+              <div
+                class="voucher-item flex flex-col xl:flex-row bg-white dark:bg-background-dark/50 rounded-xl shadow overflow-hidden animate-fade">
+                <div class="w-full xl:w-1/3 bg-voucher-1 bg-cover bg-center aspect-video xl:aspect-square"></div>
+                <div class="p-4 flex flex-col justify-center">
+                  <p class="text-green-500 font-medium">Active</p>
+                  <h3 class="voucher-title text-lg font-bold">Pisang</h3>
+                  <p class="voucher-desc text-primary text-lg font-bold">20% Off</p>
+                  <p class="text-subtext-light dark:text-gray-400">Valid 27–29 Oct 2023</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- UPCOMING -->
+          <div class="tab-content" data-content="upcoming">
+            <div class="grid grid-cols-1 gap-6 p-4">
+
+              <div
+                class="voucher-item flex flex-col xl:flex-row bg-white dark:bg-background-dark/50 rounded-xl shadow overflow-hidden animate-fade">
+                <div class="w-full xl:w-1/3 bg-voucher-2 bg-cover bg-center aspect-video xl:aspect-square"></div>
+                <div class="p-4 flex flex-col justify-center">
+                  <p class="text-orange-400 font-medium">Upcoming</p>
+                  <h3 class="voucher-title text-lg font-bold">Jus</h3>
+                  <p class="voucher-desc text-primary text-lg font-bold">Free Drink</p>
+                  <p class="text-subtext-light dark:text-gray-400">Valid 1–15 Nov 2023</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- EXPIRED -->
+          <div class="tab-content" data-content="expired">
+            <div class="grid grid-cols-1 gap-6 p-4 opacity-70">
+
+              <div
+                class="voucher-item flex flex-col xl:flex-row bg-white dark:bg-background-dark/50 rounded-xl shadow overflow-hidden animate-fade">
+                <div class="w-full xl:w-1/3 bg-voucher-2 bg-cover bg-center aspect-video xl:aspect-square"></div>
+                <div class="p-4 flex flex-col justify-center">
+                  <p class="text-gray-400 font-medium">Expired</p>
+                  <h3 class="voucher-title text-lg font-bold">Main Course</h3>
+                  <p class="voucher-desc text-primary text-lg font-bold">$10 Off</p>
+                  <p class="text-subtext-light dark:text-gray-400">Expired 20 Oct 2023</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+
+  <script type="module" src="/src/user/voucher.js"></script>
+</body>
+
+</html>
