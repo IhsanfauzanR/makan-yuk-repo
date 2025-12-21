@@ -1,24 +1,26 @@
-const BASE_URL = "http://localhost:5000/admin";
+// src/api/kategori.js
+const BASE_URL = "http://localhost:5000/admin/kategori";
 
+function getToken() {
+  return localStorage.getItem("adminToken");
+}
+
+// FETCH
 export async function fetchKategori() {
-  const res = await fetch(`${BASE_URL}/kategori`, {
+  const res = await fetch(BASE_URL, {
     headers: {
-      Authorization: `Bearer ${localStorage.getItem("adminToken")}`
+      Authorization: `Bearer ${getToken()}`
     }
   });
 
   const json = await res.json();
-  console.log("FETCH KATEGORI:", json); // ⬅️ WAJIB
-
   if (!res.ok) throw new Error(json.message);
   return json.data;
 }
 
-/* ======================
-   CREATE
-====================== */
+// CREATE
 export async function createKategori(payload) {
-  const res = await fetch(`${BASE_URL}/kategori`, {
+  const res = await fetch(BASE_URL, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -27,16 +29,14 @@ export async function createKategori(payload) {
     body: JSON.stringify(payload)
   });
 
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message);
-  return data.data;
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message);
+  return json.data;
 }
 
-/* ======================
-   UPDATE
-====================== */
+// UPDATE
 export async function updateKategori(id, payload) {
-  const res = await fetch(`${BASE_URL}/kategori/${id}`, {
+  const res = await fetch(`${BASE_URL}/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -45,23 +45,21 @@ export async function updateKategori(id, payload) {
     body: JSON.stringify(payload)
   });
 
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message);
-  return data.data;
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message);
+  return json.data;
 }
 
-/* ======================
-   DELETE
-====================== */
+// DELETE
 export async function deleteKategori(id) {
-  const res = await fetch(`${BASE_URL}/kategori/${id}`, {
+  const res = await fetch(`${BASE_URL}/${id}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${getToken()}`
     }
   });
 
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.message);
-  return data;
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message);
+  return json;
 }
