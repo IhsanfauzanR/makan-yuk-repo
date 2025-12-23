@@ -1,60 +1,65 @@
-const BASE_URL = "http://localhost:5000";
+// src/api/kategori.js
+const BASE_URL = "http://localhost:5000/admin/kategori";
 
-// GET semua kategori (ADMIN)
-export async function getAllKategori() {
-    const token = localStorage.getItem("adminToken");
-
-    const res = await fetch(`${BASE_URL}/admin/kategori`, {
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
-
-    return res.json();
+function getToken() {
+  return localStorage.getItem("adminToken");
 }
 
-// TAMBAH kategori
-export async function addKategori(nama_kategori) {
-    const token = localStorage.getItem("adminToken");
+// FETCH
+export async function fetchKategori() {
+  const res = await fetch(BASE_URL, {
+    headers: {
+      Authorization: `Bearer ${getToken()}`
+    }
+  });
 
-    const res = await fetch(`${BASE_URL}/admin/kategori`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ nama_kategori }),
-    });
-
-    return res.json();
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message);
+  return json.data;
 }
 
-// EDIT kategori
-export async function updateKategori(id, nama_kategori) {
-    const token = localStorage.getItem("adminToken");
+// CREATE
+export async function createKategori(payload) {
+  const res = await fetch(BASE_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${getToken()}`
+    },
+    body: JSON.stringify(payload)
+  });
 
-    const res = await fetch(`${BASE_URL}/admin/kategori/${id}`, {
-        method: "PUT",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ nama_kategori }),
-    });
-
-    return res.json();
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message);
+  return json.data;
 }
 
-// HAPUS kategori
+// UPDATE
+export async function updateKategori(id, payload) {
+  const res = await fetch(`${BASE_URL}/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${getToken()}`
+    },
+    body: JSON.stringify(payload)
+  });
+
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message);
+  return json.data;
+}
+
+// DELETE
 export async function deleteKategori(id) {
-    const token = localStorage.getItem("adminToken");
+  const res = await fetch(`${BASE_URL}/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${getToken()}`
+    }
+  });
 
-    const res = await fetch(`${BASE_URL}/admin/kategori/${id}`, {
-        method: "DELETE",
-        headers: {
-            Authorization: `Bearer ${token}`,
-        },
-    });
-
-    return res.json();
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message);
+  return json;
 }
