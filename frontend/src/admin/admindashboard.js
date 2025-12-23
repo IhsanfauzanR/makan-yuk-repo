@@ -196,7 +196,7 @@ saveEditMenu.onclick = async () => {
   fd.append("deskripsi", editDeskripsi.value);
   fd.append("harga", cleanRupiah(editHarga.value));
   fd.append("kategori_id", editKategori.value);
-  fd.append("is_terfavorit", menuFavorit.checked ? "true" : "false");
+  fd.append("is_terfavorit", editFavorit.checked ? "true" : "false");
 
 
   if (editGambarFile.files[0]) {
