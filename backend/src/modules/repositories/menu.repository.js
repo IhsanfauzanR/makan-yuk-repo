@@ -5,29 +5,35 @@ import fs from "fs";
 
 const MENU_PATH = "uploads/menu/";
 
-// GET ALL MENU
-const findAllMenu = async () => {
+const findAllMenu = async (options = {}) => {
   return await prisma.menu.findMany({
-    include: { kategori: true, media: true, admin: true },
+    include: {
+      kategori: true,
+      media: true,
+      admin: true,
+    },
+    ...options, // ⬅️ INI KUNCI
   });
 };
 
-// GET BY ID
 const findMenuById = async (id) => {
   return await prisma.menu.findUnique({
     where: { id: Number(id) },
-    include: { kategori: true, media: true, admin: true },
+    include: {
+      kategori: true,
+      media: true,
+      admin: true,
+    },
   });
 };
 
-// CREATE MENU
 const createMenu = async (data) => {
   return await prisma.menu.create({
     data: {
       nama_menu: data.nama_menu,
       deskripsi: data.deskripsi,
       harga: Number(data.harga),
-      is_terfavorit: data.is_terfavorit === "true",
+      is_terfavorit: Boolean(data.is_terfavorit), // ⬅️ FIX
       admin_id: data.admin_id,
       kategori_id: Number(data.kategori_id),
       media: data.foto
@@ -43,18 +49,16 @@ const createMenu = async (data) => {
   });
 };
 
-// UPDATE MENU
 const updateMenu = async (id, data) => {
   const menuId = Number(id);
 
-  // UPDATE TEXT
   await prisma.menu.update({
     where: { id: menuId },
     data: {
       nama_menu: data.nama_menu,
       deskripsi: data.deskripsi,
       harga: Number(data.harga),
-      is_terfavorit: data.is_terfavorit === "true",
+      is_terfavorit: Boolean(data.is_terfavorit), // ⬅️ FIX
       admin_id: data.admin_id,
       kategori_id: Number(data.kategori_id),
     },
@@ -71,7 +75,7 @@ const updateMenu = async (id, data) => {
       const oldPath = MENU_PATH + oldFile;
 
       if (fs.existsSync(oldPath)) {
-        fs.unlinkSync(oldPath); // HAPUS FILE LAMA
+        fs.unlinkSync(oldPath);
       }
 
       await prisma.media.update({
@@ -95,11 +99,9 @@ const updateMenu = async (id, data) => {
   return await findMenuById(menuId);
 };
 
-// DELETE MENU 
 const deleteMenu = async (id) => {
   const menuId = Number(id);
 
-  // hapus media + file
   const mediaList = await prisma.media.findMany({
     where: { menu_id: menuId },
   });
@@ -116,4 +118,10 @@ const deleteMenu = async (id) => {
   return await prisma.menu.delete({ where: { id: menuId } });
 };
 
-export { findAllMenu, findMenuById, createMenu, updateMenu, deleteMenu };
+export {
+  findAllMenu,
+  findMenuById,
+  createMenu,
+  updateMenu,
+  deleteMenu,
+};

@@ -1,4 +1,4 @@
-//  src/modules/services/menu.service.js
+// src/modules/services/menu.service.js
 import {
   findAllMenu,
   findMenuById,
@@ -7,8 +7,9 @@ import {
   deleteMenu,
 } from "../repositories/menu.repository.js";
 
-const getAllMenu = async () => {
-  return await findAllMenu();
+
+const getAllMenu = async (options = {}) => {
+  return await findAllMenu(options);
 };
 
 const getMenuById = async (id) => {
