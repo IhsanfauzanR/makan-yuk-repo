@@ -1,65 +1,47 @@
-// Folder ini khusus buat req & send
+import adminService from "../services/admin.service.js";
 
-import {
-    createAdminService,
-    deleteAdminByIdService,
-    getAdminByIdService,
-    getAllAdminService,
-} from "../services/admin.service.js";
-
-const getAllAdminController = async(req, res) => {
-    const admin = await getAllAdminService();
-
-    res.status(200).send(admin);
-};
-
-const getAdminByIdController = async(req, res) => {
-    try {
-        const adminId = parseInt(req.params.adminId);
-        const admin = await getAdminByIdService(adminId);
-
+class AdminController {
+    async getAll(req, res) {
+        const admin = await adminService.getAll();
         res.status(200).send(admin);
-    } catch (error) {
-        res.status(404).send({
-            message: error.message,
-        });
     }
-};
 
-const createAdminController = async(req, res) => {
-    try {
-        const adminData = req.body;
-        const admin = await createAdminService(adminData);
+    async getById(req, res) {
+        try {
+            const adminId = Number(req.params.adminId);
+            const admin = await adminService.getById(adminId);
 
-        res.status(202).send({
-            message: "create data succes brow!",
-            data: admin,
-        });
-    } catch (error) {
-        res.status(400).send({
-            message: error.message,
-        });
+            res.status(200).send(admin);
+        } catch (error) {
+            res.status(404).send({ message: error.message });
+        }
     }
-};
 
-const deleteAdminByIdController = async(req, res) => {
-    try {
-        const adminId = parseInt(req.params.adminId);
-        await deleteAdminByIdService(adminId);
+    async create(req, res) {
+        try {
+            const admin = await adminService.create(req.body);
 
-        res.status(200).send({
-            message: "data berhasil dihapus brow!",
-        });
-    } catch (error) {
-        res.status(404).send({
-            message: error.message,
-        });
+            res.status(201).send({
+                message: "create data succes brow!",
+                data: admin,
+            });
+        } catch (error) {
+            res.status(400).send({ message: error.message });
+        }
     }
-};
 
-export {
-    getAllAdminController,
-    getAdminByIdController,
-    createAdminController,
-    deleteAdminByIdController,
-};
+    async delete(req, res) {
+        try {
+            const adminId = Number(req.params.adminId);
+            await adminService.deleteById(adminId);
+
+            res.status(200).send({
+                message: "data berhasil dihapus brow!",
+            });
+        } catch (error) {
+            res.status(404).send({ message: error.message });
+        }
+    }
+}
+
+export default new AdminController();

@@ -1,49 +1,36 @@
-// Folder ini khusus buat ngatur bussines logic/validasi
+import adminRepository from "../repositories/admin.repository.js";
 
-import {
-  deleteAdmin,
-  findAdminById,
-  findAllAdmin,
-  insertAdmin,
-} from "../repositories/admin.repository.js";
+class AdminService {
+    async getAll() {
+        return await adminRepository.findAll();
+    }
 
-const getAllAdminService = async () => {
-  const admin = findAllAdmin();
+    async getById(adminId) {
+        const admin = await adminRepository.findById(adminId);
 
-  return admin;
-};
+        if (!admin) {
+            throw new Error("id nya nggak ada bro!");
+        }
 
-const getAdminByIdService = async (adminId) => {
-  const admin = await findAdminById(adminId);
+        return admin;
+    }
 
-  if (!admin) {
-    throw new Error("id nya nggak ada bro!");
-  }
-  return admin;
-};
+    async create(adminData) {
+        if (!adminData.nama || !adminData.email || !adminData.password) {
+            throw new Error("Data yang dimasukkan tidak lengkap!");
+        }
 
-const createAdminService = async (adminData) => {
-  if (!adminData.nama || !adminData.email || !adminData.password) {
-    throw new Error("Data yang dimasukkan tidak lengkap!");
-  }
+        if (String(adminData.password).length !== 4) {
+            throw new Error("password minimal 4 karakter brow!");
+        }
 
-  if (String(adminData.password).length != 4) {
-    throw new Error("password minimal 4 karakter brow!");
-  }
+        return await adminRepository.create(adminData);
+    }
 
-  const admin = await insertAdmin(adminData);
+    async deleteById(adminId) {
+        await this.getById(adminId);
+        await adminRepository.deleteById(adminId);
+    }
+}
 
-  return admin;
-};
-
-const deleteAdminByIdService = async (adminId) => {
-  await getAdminByIdService(adminId);
-  await deleteAdmin(adminId);
-};
-
-export {
-  getAllAdminService,
-  getAdminByIdService,
-  createAdminService,
-  deleteAdminByIdService,
-};
+export default new AdminService();
