@@ -95,7 +95,7 @@
             <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
               href="kelola_qr_code.html">Kelola QR Code &amp; Pop Up</a>
             <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal hover:text-primary"
-              href="about_us_page.html">Kelola About Us</a>
+              href="about_us_page.html">About Us</a>
           </nav>
         </header>
 
@@ -105,19 +105,18 @@
           <h1 class="text-3xl font-black mb-6">Kelola Banner</h1>
 
           <!-- TABS -->
-          <div class="flex border-b border-border-light dark:border-border-dark gap-8 mb-4">
+<div class="flex border-b border-border-light dark:border-border-dark gap-8 mb-4">
+  <!-- TAB AKTIF -->
+  <span data-tab="active" class="tab-btn min-w-[84px] h-8 flex items-center justify-center text-sm font-medium cursor-pointer">
+    Aktif
+  </span>
 
-            <!-- TAB AKTIF -->
-            <button data-tab="active"
-              class="tab-btn pb-3 pt-4 px-2 font-bold border-b-[3px] border-primary text-primary">
-              Aktif
-            </button>
+  <!-- TAB ARSIP -->
+  <span data-tab="archive" class="tab-btn min-w-[84px] h-8 flex items-center justify-center text-sm font-medium cursor-pointer">
+    Arsip
+  </span>
+</div>
 
-            <!-- TAB ARSIP -->
-            <button data-tab="archive" class="tab-btn pb-3 pt-4 px-2 text-[#896961] border-b-[3px] border-transparent">
-              Arsip
-            </button>
-          </div>
 
           <!-- TABLE -->
           <div class="border rounded-lg overflow-hidden">
@@ -317,48 +316,9 @@
 
       </div>
 
-      <div>
-        <label class="block text-sm font-medium">Deskripsi</label>
-        <textarea id="inputDesc" rows="3" class="form-textarea w-full rounded-lg border-[#e6dddb] dark:border-[#3a2b27]" placeholder="Tulis deskripsi..."></textarea>
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium">Link Promo</label>
-        <input id="inputLink" class="form-input w-full rounded-lg border-[#e6dddb] dark:border-[#3a2b27]" type="url" placeholder="https://contoh.com" />
-      </div>
-
-      <div class="grid grid-cols-2 gap-4">
-        <div>
-          <label class="block text-sm font-medium">Tanggal Mulai</label>
-          <input id="startDate" type="datetime-local" class="form-input w-full rounded-lg border-[#e6dddb] dark:border-[#3a2b27]" />
-        </div>
-        <div>
-          <label class="block text-sm font-medium">Tanggal Selesai</label>
-          <input id="endDate" type="datetime-local" class="form-input w-full rounded-lg border-[#e6dddb] dark:border-[#3a2b27]" />
-        </div>
-      </div>
-    </div>
-
-    <!-- Live Preview -->
-    <div class="mt-6">
-      <h3 class="text-sm font-medium mb-2">Preview Banner</h3>
-      <div class="rounded-lg overflow-hidden border border-[#e6dddb] dark:border-[#3a2b27]">
-        <div id="previewImage" class="bg-center bg-cover h-32" style="background-image:url('https://via.placeholder.com/600x200');"></div>
-        <div class="p-4">
-          <h4 id="previewTitle" class="font-bold text-lg">Judul Banner</h4>
-          <p id="previewDesc" class="text-sm text-[#896961]">Deskripsi banner akan tampil di sini.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tombol -->
-    <div class="flex gap-3 mt-6">
-      <button class="flex-1 bg-gray-300 rounded-lg h-10 font-bold">Batal</button>
-      <button class="flex-1 bg-primary/20 text-primary rounded-lg h-10 font-bold">Simpan</button>
-      <button class="flex-1 bg-primary text-white rounded-lg h-10 font-bold">Publikasi</button>
-    </div>
-  </section>
+      <!-- JS EXTERNAL -->
       <script type="module" src="/src/admin/kelolabanner.js"></script>
+
 </body>
 
 </html>

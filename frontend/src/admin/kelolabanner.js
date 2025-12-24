@@ -1,5 +1,4 @@
-//ELEMENTS
-
+// ELEMENTS
 const inputTitle = document.getElementById("inputTitle");
 const inputDesc = document.getElementById("inputDesc");
 const inputLink = document.getElementById("inputLink");
@@ -17,6 +16,21 @@ const btnSave = document.getElementById("btnSave");
 const btnPublish = document.getElementById("btnPublish");
 const btnCancel = document.getElementById("btnCancel");
 
+// MODAL ELEMENTS
+const editModal = document.getElementById("editModal");
+const editTitle = document.getElementById("editTitle");
+const editStart = document.getElementById("editStart");
+const editEnd = document.getElementById("editEnd");
+const editStatus = document.getElementById("editStatus");
+const editCancel = document.getElementById("editCancel");
+const editSave = document.getElementById("editSave");
+
+const viewModal = document.getElementById("viewModal");
+const viewTitle = document.getElementById("viewTitle");
+const viewSchedule = document.getElementById("viewSchedule");
+const viewStatus = document.getElementById("viewStatus");
+const viewClose = document.getElementById("viewClose");
+
 // =====================
 // AVATAR DROPDOWN LOGIC
 // =====================
@@ -24,21 +38,17 @@ const adminAvatar = document.getElementById("adminAvatar");
 const profileDropdown = document.getElementById("profileDropdown");
 
 adminAvatar.addEventListener("click", (e) => {
-  e.stopPropagation(); // agar tidak langsung tertutup oleh click document
+  e.stopPropagation();
   profileDropdown.classList.toggle("hidden");
 });
 
-// klik di luar dropdown -> dropdown tertutup
 document.addEventListener("click", (e) => {
   if (!profileDropdown.contains(e.target)) {
     profileDropdown.classList.add("hidden");
   }
 });
 
-
-
 // PREVIEW UPDATE
-
 inputTitle.addEventListener("input", () => {
   previewTitle.textContent = inputTitle.value || "Judul Banner";
 });
@@ -57,9 +67,7 @@ bannerFile.addEventListener("change", () => {
   previewImage.style.backgroundImage = `url('${url}')`;
 });
 
-
-//   TAB SWITCHING
-
+// TAB SWITCHING
 const tabs = document.querySelectorAll(".tab-btn");
 const contents = document.querySelectorAll(".tab-content");
 
@@ -79,15 +87,15 @@ function activateTab(name) {
   });
 }
 
-
 tabs.forEach(tab => {
   tab.addEventListener("click", () => activateTab(tab.dataset.tab));
 });
 
 activateTab("active");
 
-//   ADD BANNER
-
+// =====================
+// ADD BANNER
+// =====================
 function addBanner(type) {
   const title = inputTitle.value.trim();
   const desc = inputDesc.value.trim();
@@ -100,52 +108,52 @@ function addBanner(type) {
     return;
   }
 
-  const bgImage = previewImage.style.backgroundImage;
+  // ambil file dari input bannerFile
+  let imageUrl = "https://via.placeholder.com/600x200"; // default
+  if (bannerFile.files[0]) {
+    imageUrl = URL.createObjectURL(bannerFile.files[0]);
+  }
 
   const tr = document.createElement("tr");
   tr.className = "border-t border-border-light dark:border-border-dark";
 
+  const statusClass =
+    "min-w-[84px] inline-block rounded-full px-4 py-1 text-sm text-center font-semibold";
+
+  const statusHTML =
+    type === "active"
+      ? `<span class="${statusClass} bg-green-100 text-green-800">Aktif</span>`
+      : `<span class="${statusClass} bg-gray-200 text-gray-800">Arsip</span>`;
+
   tr.innerHTML = `
     <td class="px-4 py-2">
-      <div 
-        class="bg-center bg-cover rounded-lg w-10 h-10" 
-        style="background-image: ${bgImage};">
-      </div>
+      <div class="bg-center bg-cover rounded-lg w-10 h-10" style="background-image: url('${imageUrl}');"></div>
     </td>
-
     <td class="px-4 py-2 text-sm">${title}</td>
-
     <td class="px-4 py-2 text-sm">${start} - ${end}</td>
-
-    <td class="px-4 py-2">
-      <span class="min-w-[84px] rounded-full px-4 py-1 text-sm ${type === "active"
-      ? "bg-green-100 text-green-800"
-      : "bg-gray-200 text-gray-800"
-    }">
-        ${type === "active" ? "Aktif" : "Arsip"}
-      </span>
-    </td>
-
+    <td class="px-4 py-2">${statusHTML}</td>
     <td class="px-4 py-2 text-sm font-bold">
-      <a href="${link}" target="_blank" class="hover:text-primary">Lihat</a>
+      <a href="#" class="hover:text-primary">${type === "active" ? "Edit" : "View"}</a>
     </td>
   `;
 
   if (type === "active") activeTbody.appendChild(tr);
   else archiveTbody.appendChild(tr);
 
+  attachRowListeners(tr);
   resetForm();
 }
 
-//  BUTTON ACTIONS
+
+
 
 btnSave.addEventListener("click", () => addBanner("archive"));
 btnPublish.addEventListener("click", () => addBanner("active"));
 btnCancel.addEventListener("click", resetForm);
 
-
-//RESET FORM
-
+// =====================
+// RESET FORM
+// =====================
 function resetForm() {
   inputTitle.value = "";
   inputDesc.value = "";
@@ -158,44 +166,53 @@ function resetForm() {
   previewImage.style.backgroundImage = "url('https://via.placeholder.com/600x200')";
 }
 
+// =====================
+// ATTACH ROW LISTENERS (DINAMIS)
+// =====================
+function attachRowListeners(row) {
+  const actionLink = row.querySelector("td:last-child a");
 
-//EDIT BANNER
+  if (actionLink.textContent === "Edit") {
+    actionLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      currentEditingRow = row;
 
+      const oldTitle = row.children[1].textContent;
+      const oldSchedule = row.children[2].textContent;
+      const [oldStart, oldEnd] = oldSchedule.split(" - ");
+
+      editTitle.value = oldTitle;
+      editStart.value = oldStart;
+      editEnd.value = oldEnd;
+      editStatus.value = "active";
+
+      editModal.classList.remove("hidden");
+    });
+  } else {
+    actionLink.addEventListener("click", (e) => {
+      e.preventDefault();
+
+      viewTitle.textContent = row.children[1].textContent;
+      viewSchedule.textContent = row.children[2].textContent;
+      viewStatus.textContent = "Arsip";
+
+      viewModal.classList.remove("hidden");
+    });
+  }
+}
+
+// =====================
+// EDIT MODAL
+// =====================
 let currentEditingRow = null;
 
-document.querySelectorAll('tbody[data-content="active"] a[href="#"]').forEach(editBtn => {
-  editBtn.addEventListener("click", (e) => {
-    e.preventDefault();
+editCancel.addEventListener("click", () => editModal.classList.add("hidden"));
 
-    currentEditingRow = e.target.closest("tr");
-
-    // ambil data lama
-    const oldTitle = currentEditingRow.children[1].textContent;
-    const oldSchedule = currentEditingRow.children[2].textContent;
-    const [oldStart, oldEnd] = oldSchedule.split(" - ");
-
-    // isi modal
-    document.getElementById("editTitle").value = oldTitle;
-    document.getElementById("editStart").value = oldStart;
-    document.getElementById("editEnd").value = oldEnd;
-    document.getElementById("editStatus").value = "active";
-
-    // buka modal
-    document.getElementById("editModal").classList.remove("hidden");
-  });
-});
-
-
-document.getElementById("editCancel").addEventListener("click", () => {
-  document.getElementById("editModal").classList.add("hidden");
-});
-
-
-document.getElementById("editSave").addEventListener("click", () => {
-  const title = document.getElementById("editTitle").value.trim();
-  const start = document.getElementById("editStart").value;
-  const end = document.getElementById("editEnd").value;
-  const status = document.getElementById("editStatus").value;
+editSave.addEventListener("click", () => {
+  const title = editTitle.value.trim();
+  const start = editStart.value;
+  const end = editEnd.value;
+  const status = editStatus.value;
 
   if (!title || !start || !end) {
     alert("Lengkapi semua field!");
@@ -207,82 +224,30 @@ document.getElementById("editSave").addEventListener("click", () => {
       ? `<span class="min-w-[84px] rounded-full px-4 py-1 text-sm bg-green-100 text-green-800">Aktif</span>`
       : `<span class="min-w-[84px] rounded-full px-4 py-1 text-sm bg-gray-200 text-gray-800">Arsip</span>`;
 
-  // UPDATE ISI ROW
   currentEditingRow.children[1].textContent = title;
   currentEditingRow.children[2].textContent = `${start} - ${end}`;
   currentEditingRow.children[3].innerHTML = newStatusHTML;
 
-  // PINDAHKAN ROW JIKA STATUS BERUBAH
   const actionCell = currentEditingRow.children[4];
 
   if (status === "archive") {
-    actionCell.innerHTML = `<a href="#" class="hover:text-primary view-btn">View</a>`;
+    actionCell.innerHTML = `<a href="#" class="hover:text-primary">View</a>`;
     archiveTbody.appendChild(currentEditingRow);
-
-    actionCell.querySelector(".view-btn").addEventListener("click", (ev) => {
-      ev.preventDefault();
-
-      viewTitle.textContent = currentEditingRow.children[1].textContent;
-      viewSchedule.textContent = currentEditingRow.children[2].textContent;
-      viewStatus.textContent = "Arsip";
-
-      viewModal.classList.remove("hidden");
-    });
-
   } else {
-    actionCell.innerHTML = `<a href="#" class="hover:text-primary edit-btn">Edit</a>`;
+    actionCell.innerHTML = `<a href="#" class="hover:text-primary">Edit</a>`;
     activeTbody.appendChild(currentEditingRow);
-
-    actionCell.querySelector(".edit-btn").addEventListener("click", (ev) => {
-      ev.preventDefault();
-
-      currentEditingRow = ev.target.closest("tr");
-
-      const oldTitle = currentEditingRow.children[1].textContent;
-      const oldSchedule = currentEditingRow.children[2].textContent;
-      const [oldStart, oldEnd] = oldSchedule.split(" - ");
-
-      document.getElementById("editTitle").value = oldTitle;
-      document.getElementById("editStart").value = oldStart;
-      document.getElementById("editEnd").value = oldEnd;
-      document.getElementById("editStatus").value = "active";
-
-      document.getElementById("editModal").classList.remove("hidden");
-    });
   }
 
-  // TUTUP MODAL
-  document.getElementById("editModal").classList.add("hidden");
+  // attach listener baru
+  attachRowListeners(currentEditingRow);
+
+  editModal.classList.add("hidden");
 });
 
+// =====================
+// VIEW MODAL
+// =====================
+viewClose.addEventListener("click", () => viewModal.classList.add("hidden"));
 
-
-//   VIEW BANNER (TAB ARSIP)
-
-const viewModal = document.getElementById("viewModal");
-const viewTitle = document.getElementById("viewTitle");
-const viewSchedule = document.getElementById("viewSchedule");
-const viewStatus = document.getElementById("viewStatus");
-const viewClose = document.getElementById("viewClose");
-
-// ambil semua tombol "View" di tab Arsip
-document.querySelectorAll('tbody[data-content="archive"] a[href="#"]').forEach(viewBtn => {
-  viewBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-
-    const row = e.target.closest("tr");
-
-    // isi data ke modal
-    viewTitle.textContent = row.children[1].textContent;
-    viewSchedule.textContent = row.children[2].textContent;
-    viewStatus.textContent = "Arsip";
-
-    // buka modal
-    viewModal.classList.remove("hidden");
-  });
-});
-
-// Tutup modal
-viewClose.addEventListener("click", () => {
-  viewModal.classList.add("hidden");
-});
+// attach listener untuk row awal di tabel
+document.querySelectorAll("tbody tr").forEach(attachRowListeners);
