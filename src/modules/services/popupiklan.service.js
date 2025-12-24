@@ -1,58 +1,58 @@
-// src/modules/services/popupiklan.service.js
-import {
-    findAllPopup,
-    findPopupById,
-    createPopup,
-    updatePopup,
-    deletePopup,
-} from "../repositories/popupiklan.repository.js";
+import popupRepo from "../repositories/popupiklan.repository.js";
 
-export const getAllPopupService = async() => {
-    return await findAllPopup();
-};
-
-export const getPopupDetailService = async(id) => {
-    const data = await findPopupById(id);
-
-    if (!data) {
-        return { status: false, message: "Popup tidak ditemukan" };
+class PopupIklanService {
+    async getAll() {
+        return popupRepo.findAll();
     }
 
-    return { status: true, data };
-};
-
-export const createPopupService = async(data) => {
-    if (!data.judul || !data.gambar || !data.adminId) {
-        throw new Error("data yang dimasukkan tidak lengkap")
+    async getDetail(id) {
+        const data = await popupRepo.findById(id);
+        if (!data) {
+            return { status: false, message: "Popup tidak ditemukan" };
+        }
+        return { status: true, data };
     }
 
-    const popup = await createPopup(data)
+    async create(body) {
+        if (!body.judul || !body.gambar || !body.admin_id) {
+            throw new Error("Data popup tidak lengkap");
+        }
 
-    return popup
-};
+        const data = await popupRepo.create({
+            judul: body.judul,
+            gambar: body.gambar,
+            admin_id: Number(body.admin_id),
+        });
 
-export const updatePopupService = async(id, body) => {
-    const exist = await findPopupById(id);
-    if (!exist) {
-        return { status: false, message: "Popup tidak ditemukan" };
+        return { status: true, data };
     }
 
-    const data = await updatePopup(id, {
-        judul: body.judul,
-        admin_id: body.adminId,
-        gambar: body.gambar,
-        status: body.status ? Boolean(body.status) : exist.status,
-    });
+    async update(id, body) {
+        const exist = await popupRepo.findById(id);
+        if (!exist) {
+            return { status: false, message: "Popup tidak ditemukan" };
+        }
 
-    return { status: true, data };
-};
+        const data = await popupRepo.update(id, {
+            judul: body.judul ? body.judul : exist.judul,
+            gambar: body.gambar ? body.gambar : exist.gambar,
+            admin_id: body.admin_id ? Number(body.admin_id) : exist.admin_id,
+            status: body.status !== undefined ? body.status : exist.status,
+        });
 
-export const deletePopupService = async(id) => {
-    const exist = await findPopupById(id);
-    if (!exist) {
-        return { status: false, message: "Popup tidak ditemukan" };
+
+        return { status: true, data };
     }
 
-    await deletePopup(id);
-    return { status: true };
-};
+    async delete(id) {
+        const exist = await popupRepo.findById(id);
+        if (!exist) {
+            return { status: false, message: "Popup tidak ditemukan" };
+        }
+
+        await popupRepo.delete(id);
+        return { status: true };
+    }
+}
+
+export default new PopupIklanService();

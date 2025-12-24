@@ -1,44 +1,35 @@
-// src/modules/repositories/popupiklan.repository.js
 import prisma from "../../db/index.js";
 
-export const findAllPopup = async() => {
-    return await prisma.popup_iklan.findMany({
-        include: {
-            admin: true
-        }
-    });
-};
+class PopupIklanRepository {
+    findAll() {
+        return prisma.popup_iklan.findMany({
+            include: { admin: true },
+        });
+    }
 
-export const findPopupById = async(id) => {
-    return await prisma.popup_iklan.findUnique({
-        where: { id },
-        include: {
-            admin: true
-        }
-    });
-};
+    findById(id) {
+        return prisma.popup_iklan.findUnique({
+            where: { id },
+            include: { admin: true },
+        });
+    }
 
-export const createPopup = async(data) => {
-    const popup = await prisma.popup_iklan.create({
-        data: {
-            judul: data.judul,
-            gambar: data.gambar,
-            admin_id: data.adminId
-        }
-    });
+    create(data) {
+        return prisma.popup_iklan.create({ data });
+    }
 
-    return popup
-};
+    update(id, data) {
+        return prisma.popup_iklan.update({
+            where: { id },
+            data,
+        });
+    }
 
-export const updatePopup = async(id, data) => {
-    return await prisma.popup_iklan.update({
-        where: { id },
-        data,
-    });
-};
+    delete(id) {
+        return prisma.popup_iklan.delete({
+            where: { id },
+        });
+    }
+}
 
-export const deletePopup = async(id) => {
-    return await prisma.popup_iklan.delete({
-        where: { id },
-    });
-};
+export default new PopupIklanRepository();
