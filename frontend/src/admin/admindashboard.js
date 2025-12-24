@@ -148,7 +148,8 @@ saveTambahMenu.onclick = async () => {
   fd.append("deskripsi", menuDeskripsi.value);
   fd.append("harga", cleanRupiah(menuHarga.value));
   fd.append("kategori_id", menuKategori.value);
-  fd.append("is_terfavorit", menuFavorit.checked);
+  fd.append("is_terfavorit", menuFavorit.checked ? "true" : "false");
+
 
   if (menuGambarFile.files[0]) {
     fd.append("foto", menuGambarFile.files[0]);
@@ -195,7 +196,8 @@ saveEditMenu.onclick = async () => {
   fd.append("deskripsi", editDeskripsi.value);
   fd.append("harga", cleanRupiah(editHarga.value));
   fd.append("kategori_id", editKategori.value);
-  fd.append("is_terfavorit", editFavorit.checked);
+  fd.append("is_terfavorit", editFavorit.checked ? "true" : "false");
+
 
   if (editGambarFile.files[0]) {
     fd.append("foto", editGambarFile.files[0]);
