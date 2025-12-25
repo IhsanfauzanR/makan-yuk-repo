@@ -6,5 +6,6 @@ export function requireAdminAuth() {
         return;
     }
 
-    // Token ada → lanjutkan halaman
+    
 }
+

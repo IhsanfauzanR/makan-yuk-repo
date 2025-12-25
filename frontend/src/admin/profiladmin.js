@@ -8,10 +8,7 @@ import {
 import { requireAdminAuth } from "/src/utils/helpers.js";
 requireAdminAuth();
 
-// Proteksi halaman
-if (!localStorage.getItem("adminToken")) {
-  window.location.href = "/public/admin/login.html";
-}
+
 
 // ========================
 // LOAD DATA ADMIN

@@ -4,7 +4,7 @@ export default class KategoriController {
     constructor() {
         this.kategoriService = new KategoriService();
 
-        // bind supaya aman dipakai di router
+        // bind untuk di router
         this.getAll = this.getAll.bind(this);
         this.getDetail = this.getDetail.bind(this);
         this.create = this.create.bind(this);
