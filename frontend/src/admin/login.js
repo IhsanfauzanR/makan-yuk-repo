@@ -1,5 +1,9 @@
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+
+
 document.getElementById("loginBtn").addEventListener("click", async function (e) {
-    e.preventDefault(); // ⬅️ WAJIB
+    e.preventDefault(); 
 
     const email = document.querySelector("input[type='email']").value;
     const password = document.querySelector("input[type='password']").value;
@@ -10,7 +14,7 @@ document.getElementById("loginBtn").addEventListener("click", async function (e)
     }
 
     try {
-        const res = await fetch("http://localhost:5000/admin/login", {
+        const res = await fetch(`${API_BASE_URL}/admin/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

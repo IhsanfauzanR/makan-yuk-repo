@@ -39,19 +39,22 @@ model banner {
 }
 
 model informasi_restoran {
-  id             Int       @id @default(autoincrement())
+  id             Int      @id @default(autoincrement())
   logo           String?
   fav_icon       String?
   jam_buka       String?
-  visi           String?
-  misi           String?
-  latar_belakang String?
+
+  visi           String   @db.Text
+  misi           String   @db.Text
+  latar_belakang String   @db.LongText
+
   admin_id       Int?
-  created_at     DateTime  @default(now())
-  updated_at     DateTime  @updatedAt
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
 
   admin admin? @relation(fields: [admin_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
 }
+
 
 model kategori_menu {
   id         Int      @id @default(autoincrement())

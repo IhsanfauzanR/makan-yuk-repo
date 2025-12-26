@@ -33,22 +33,26 @@
 
   <!-- TOP BAR -->
   <header class="flex items-center justify-between bg-white dark:bg-slate-800 p-4 shadow-sm sticky top-0 z-20">
-    <div class="w-8"></div>
+    <div class="w-8"></div> <!-- Placeholder kiri -->
     <h2 class="font-bold text-lg text-center flex-1">Profil Admin</h2>
-    <div class="w-8"></div>
+    <div class="w-8"></div> <!-- Placeholder kanan -->
   </header>
+
 
   <!-- CONTENT -->
   <main class="p-5 space-y-6 pb-28">
 
-    <!-- CARD FOTO -->
+
+    <!-- CARD FOTO + DATA -->
     <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow">
       <div class="flex flex-col items-center text-center gap-3">
         <div class="h-24 w-24 rounded-full bg-cover bg-center ring-4 ring-white/50 dark:ring-slate-900/50"
-          id="profilePhoto"></div>
+          id="profilePhoto"
+          style="background-image:url('https://i.pravatar.cc/300');">
+        </div>
 
-        <h3 id="profileName" class="text-xl font-bold"></h3>
-        <p id="profileEmail" class="text-sm text-slate-500 dark:text-slate-400"></p>
+        <h3 id="profileName" class="text-xl font-bold">Admin</h3>
+        <p id="profileEmail" class="text-sm text-slate-500 dark:text-slate-400">email@example.com</p>
 
         <span class="text-xs px-3 py-1 bg-blue-100 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400 rounded-md">
           Admin
@@ -72,17 +76,26 @@
             class="w-full mt-1 rounded-lg border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700" />
         </div>
 
-        <div>
-          <label class="text-sm font-medium">Password Baru</label>
-          <input id="newPassword" type="password"
-            class="w-full mt-1 rounded-lg border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700" />
-        </div>
+         <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-medium text-slate-600 dark:text-slate-300" for="newPassword">Password
+                Baru</label>
+              <input
+                class="w-full rounded-md border-slate-300 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50 dark:placeholder:text-slate-500"
+                id="newPassword" placeholder="Masukkan password baru" type="password" />
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label class="text-sm font-medium text-slate-600 dark:text-slate-300" for="confirmPassword">Konfirmasi
+                Password</label>
+              <input
+                class="w-full rounded-md border-slate-300 bg-slate-50 text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary dark:border-slate-600 dark:bg-slate-700 dark:text-slate-50 dark:placeholder:text-slate-500"
+                id="confirmPassword" placeholder="Konfirmasi password baru" type="password" />
+            </div>
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button
+                class="w-full rounded-lg bg-slate-100 dark:bg-slate-700 px-5 py-2.5 text-sm font-semibold text-slate-900 dark:text-slate-200 shadow-sm hover:bg-slate-200 dark:hover:bg-slate-600"
+                type="button">Batal</button>
+            </div>
 
-        <div>
-          <label class="text-sm font-medium">Konfirmasi Password</label>
-          <input id="confirmPassword" type="password"
-            class="w-full mt-1 rounded-lg border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700" />
-        </div>
 
         <button type="submit"
           class="w-full bg-primary text-white py-2.5 rounded-lg font-semibold shadow hover:bg-primary/90">
@@ -95,7 +108,30 @@
         </button>
       </form>
     </div>
-    
+
+    <!-- INFO SINGKAT -->
+    <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow">
+      <h3 class="font-semibold mb-3">Info Singkat</h3>
+
+      <div class="flex justify-between text-sm">
+        <span class="text-slate-500">Admin ID</span>
+        <span id="adminId">ADM-001</span>
+      </div>
+
+      <div class="flex justify-between text-sm mt-2">
+        <span class="text-slate-500">Role</span>
+        <span>Admin</span>
+      </div>
+
+      <div class="flex justify-between text-sm mt-2">
+        <span class="text-slate-500">Terakhir aktif</span>
+        <span id="lastActive">Baru saja</span>
+      </div>
+    </div>
+
+
+  </main>
+
   <!-- FOOTER MENU -->
   <nav class="fixed bottom-0 w-full bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700">
     <div class="flex justify-around py-3">
@@ -110,7 +146,10 @@
       </a>
     </div>
   </nav>
+
 <script type="module" src="/src/admin/profiladmin.js"></script>
+
+
 </body>
 
 </html>
