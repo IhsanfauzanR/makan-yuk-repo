@@ -12,7 +12,7 @@ import kategoriAdminRoute from "./modules/routes/kategori.route.js";
 import kategoriUserRoute from "./modules/routes/public-kategori.route.js";
 import menuAdminRoute from "./modules/routes/menu.route.js";
 import menuUserRoute from "./modules/routes/public-menu.route.js";
-import mediaAdminRoute from "./modules/routes/media.admin.route.js";
+import mediaAdminRoute from "./modules/routes/media.route.js";
 import mediaUserRoute from "./modules/routes/media.user.route.js";
 
 dotenv.config();
