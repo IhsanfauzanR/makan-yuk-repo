@@ -1,23 +1,28 @@
-// Folder ini khusus buat ngatur bussines logic/validasi
+// src/modules/services/admin.service.js
+// Business Logic Layer 
 
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-import adminRepository from "../repositories/admin.repository.js";
+import AdminRepository from "../repositories/admin.repository.js";
 
-class AdminService {
-  async getAll() {
-    return adminRepository.findAll();
+export default class AdminService {
+  constructor() {
+    this.adminRepository = new AdminRepository();
   }
 
-  async getById(adminId) {
-    const admin = await adminRepository.findById(adminId);
+  async getAllBannerIklan() {
+    return this.adminRepository.findAllBannerIklan();
+  }
+
+  async getByIdBannerIklan(adminId) {
+    const admin = await this.adminRepository.findByIdBannerIklan(adminId);
     if (!admin) {
       throw new Error("id nya nggak ada bro!");
     }
     return admin;
   }
 
-  async create(adminData) {
+  async createBannerIklan(adminData) {
     if (!adminData.nama || !adminData.email || !adminData.password) {
       throw new Error("Data yang dimasukkan tidak lengkap!");
     }
@@ -26,7 +31,7 @@ class AdminService {
       throw new Error("password minimal 4 karakter brow!");
     }
 
-    const existing = await adminRepository.findByEmail(adminData.email);
+    const existing = await this.adminRepository.findByEmailBannerIklan(adminData.email);
     if (existing) {
       throw new Error("Email sudah digunakan!");
     }
@@ -36,23 +41,23 @@ class AdminService {
       10
     );
 
-    return adminRepository.create({
+    return this.adminRepository.createBannerIklan({
       ...adminData,
       password: hashedPassword,
     });
   }
 
-  async deleteById(adminId) {
-    await this.getById(adminId);
-    return adminRepository.deleteById(adminId);
+  async deleteByIdBannerIklan(adminId) {
+    await this.getByIdBannerIklan(adminId);
+    return this.adminRepository.deleteByIdBannerIklan(adminId);
   }
 
-  async login({ email, password }) {
+  async loginBannerIklan({ email, password }) {
     if (!email || !password) {
       throw new Error("Email dan password wajib diisi");
     }
 
-    const admin = await adminRepository.findByEmail(email);
+    const admin = await this.adminRepository.findByEmailBannerIklan(email);
     if (!admin) {
       throw new Error("Email atau password salah");
     }
@@ -91,6 +96,3 @@ class AdminService {
     };
   }
 }
-
-// export INSTANCE
-export default new AdminService();

@@ -1,57 +1,49 @@
-// Data Access Layer - OOP Version
+// src/modules/repositories/banner.repository.js
 
 import prisma from "../../db/index.js";
 
-class BannerRepository {
-  async findAll() {
+export default class BannerRepository {
+  async findAllBannerIklan() {
     return prisma.banner.findMany({
       orderBy: { created_at: "desc" },
     });
   }
 
-  async findById(bannerId) {
+  async findByIdBannerIklan(id) {
     return prisma.banner.findUnique({
-      where: { id: bannerId },
+      where: { id: Number(id) },
     });
   }
 
-  async findActive() {
+  async findActiveBannerIklan() {
     return prisma.banner.findMany({
       where: { isAktif: true },
       orderBy: { created_at: "desc" },
     });
   }
 
-  async create(bannerData) {
+  async createBannerIklan(data) {
     return prisma.banner.create({
       data: {
-        judul: bannerData.judul,
-        gambar: bannerData.gambar,
-        tautan: bannerData.tautan ?? null,
-        isAktif: bannerData.isAktif ?? false,
-        admin_id: bannerData.adminId ?? null,
+        judul: data.judul,
+        gambar: data.gambar,
+        tautan: data.tautan ?? null,
+        isAktif: data.isAktif ?? false,
+        admin_id: data.adminId ?? null,
       },
     });
   }
 
-  async updateById(bannerId, bannerData) {
+  async updateBannerIklan(id, data) {
     return prisma.banner.update({
-      where: { id: bannerId },
-      data: {
-        judul: bannerData.judul,
-        gambar: bannerData.gambar,
-        tautan: bannerData.tautan,
-        isAktif: bannerData.isAktif,
-        admin_id: bannerData.adminId ?? undefined,
-      },
+      where: { id: Number(id) },
+      data,
     });
   }
 
-  async deleteById(bannerId) {
+  async deleteBannerIklan(id) {
     return prisma.banner.delete({
-      where: { id: bannerId },
+      where: { id: Number(id) },
     });
   }
 }
-
-export default new BannerRepository();

@@ -1,26 +1,26 @@
 // src/modules/repositories/admin.repository.js
-// Folder ini khusus buat ngatur query database
+// Data Access Layer 
 
 import prisma from "../../db/index.js";
 
-class AdminRepository {
-  async findAll() {
+export default class AdminRepository {
+  async findAllBannerIklan() {
     return prisma.admin.findMany();
   }
 
-  async findById(adminId) {
+  async findByIdBannerIklan(adminId) {
     return prisma.admin.findUnique({
       where: { id: adminId },
     });
   }
 
-  async findByEmail(email) {
+  async findByEmailBannerIklan(email) {
     return prisma.admin.findFirst({
       where: { email },
     });
   }
 
-  async create(adminData) {
+  async createBannerIklan(adminData) {
     return prisma.admin.create({
       data: {
         nama: adminData.nama,
@@ -30,7 +30,7 @@ class AdminRepository {
     });
   }
 
-  async updateById(adminId, adminData) {
+  async updateByIdBannerIklan(adminId, adminData) {
     return prisma.admin.update({
       where: { id: adminId },
       data: {
@@ -41,12 +41,9 @@ class AdminRepository {
     });
   }
 
-  async deleteById(adminId) {
+  async deleteByIdBannerIklan(adminId) {
     return prisma.admin.delete({
       where: { id: adminId },
     });
   }
 }
-
-// export INSTANCE
-export default new AdminRepository();

@@ -10,9 +10,8 @@ requireAdminAuth();
 
 
 
-// ========================
+
 // LOAD DATA ADMIN
-// ========================
 let adminData = null;
 
 async function loadProfile() {
@@ -32,9 +31,7 @@ async function loadProfile() {
 
 loadProfile();
 
-// ========================
 // UPDATE PROFIL
-// ========================
 document.getElementById("formProfile").addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -62,9 +59,7 @@ document.getElementById("formProfile").addEventListener("submit", async (e) => {
   }
 });
 
-// ========================
 // DELETE ADMIN
-// ========================
 document.getElementById("btnDelete").addEventListener("click", async () => {
   if (!confirm("Yakin ingin menghapus akun?")) return;
 

@@ -1,26 +1,31 @@
-// Business Logic Layer - OOP Version
+// src/modules/services/informasi.service.js
+// Business Logic Layer - OOP (Class-based)
 
-import informasiRepository from "../repositories/informasi.repository.js";
+import InformasiRepository from "../repositories/informasi.repository.js";
 
-class InformasiService {
+export default class InformasiService {
+  constructor() {
+    this.informasiRepository = new InformasiRepository();
+  }
+
   normalizeImagePath(filePath) {
     if (!filePath) return null;
     const normalized = filePath.replace(/\\/g, "/");
     return normalized.startsWith("/") ? normalized : `/${normalized}`;
   }
 
-  async get() {
-    let info = await informasiRepository.findFirst();
+  async getBannerIklan() {
+    let info = await this.informasiRepository.findFirstBannerIklan();
 
-    // Single-row pattern: buat default jika belum ada
+    // single-row pattern
     if (!info) {
-      info = await informasiRepository.createDefault();
+      info = await this.informasiRepository.createDefaultBannerIklan();
     }
 
     return info;
   }
 
-  async update(payload) {
+  async updateBannerIklan(payload) {
     const {
       jam_buka,
       visi,
@@ -35,9 +40,9 @@ class InformasiService {
     if (!visi) throw new Error("Visi wajib diisi");
     if (!adminId) throw new Error("Admin tidak valid");
 
-    let info = await informasiRepository.findFirst();
+    let info = await this.informasiRepository.findFirstBannerIklan();
     if (!info) {
-      info = await informasiRepository.createDefault();
+      info = await this.informasiRepository.createDefaultBannerIklan();
     }
 
     const dataToUpdate = {
@@ -54,8 +59,6 @@ class InformasiService {
       admin_id: adminId,
     };
 
-    return informasiRepository.updateById(info.id, dataToUpdate);
+    return this.informasiRepository.updateByIdBannerIklan(info.id, dataToUpdate);
   }
 }
-
-export default new InformasiService();

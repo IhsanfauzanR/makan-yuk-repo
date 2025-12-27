@@ -1,12 +1,14 @@
-// Business Logic Layer - OOP Version
+// src/modules/services/banner.service.js
 
-import bannerRepository from "../repositories/banner.repository.js";
+import BannerRepository from "../repositories/banner.repository.js";
 
-class BannerService {
+export default class BannerService {
+  constructor() {
+    this.bannerRepository = new BannerRepository();
+  }
+
   parseBoolean(value, defaultValue = false) {
-    if (value === undefined || value === null || value === "") {
-      return defaultValue;
-    }
+    if (value === undefined || value === null || value === "") return defaultValue;
     if (typeof value === "boolean") return value;
 
     const lower = String(value).toLowerCase();
@@ -22,70 +24,81 @@ class BannerService {
     return normalized.startsWith("/") ? normalized : `/${normalized}`;
   }
 
-  async getAll() {
-    return bannerRepository.findAll();
+  async getAllBannerIklan() {
+    const data = await this.bannerRepository.findAllBannerIklan();
+    return { status: true, code: 200, data };
   }
 
-  async getById(bannerId) {
-    const banner = await bannerRepository.findById(bannerId);
+  async getDetailBannerIklan(id) {
+    const banner = await this.bannerRepository.findByIdBannerIklan(id);
+
     if (!banner) {
-      throw new Error("Banner tidak ditemukan");
+      return { status: false, code: 404, message: "Banner tidak ditemukan" };
     }
-    return banner;
+
+    return { status: true, code: 200, data: banner };
   }
 
-  async getActive() {
-    return bannerRepository.findActive();
+  async getActiveBannerIklan() {
+    const data = await this.bannerRepository.findActiveBannerIklan();
+    return { status: true, code: 200, data };
   }
 
-  async create(payload) {
+  async createBannerIklan(payload) {
     const { judul, tautan, isAktif, file, adminId } = payload;
 
-    if (!adminId) throw new Error("Admin tidak valid");
-    if (!judul) throw new Error("Judul banner wajib diisi");
-    if (!file) throw new Error("Gambar banner wajib diupload");
+    if (!adminId) {
+      return { status: false, code: 400, message: "Admin tidak valid" };
+    }
+    if (!judul) {
+      return { status: false, code: 400, message: "Judul banner wajib diisi" };
+    }
+    if (!file) {
+      return { status: false, code: 400, message: "Gambar banner wajib diupload" };
+    }
 
-    const bannerData = {
+    const data = await this.bannerRepository.createBannerIklan({
       judul,
       tautan: tautan || null,
       isAktif: this.parseBoolean(isAktif, false),
       gambar: this.normalizeImagePath(file.path),
       adminId,
-    };
+    });
 
-    return bannerRepository.create(bannerData);
+    return { status: true, code: 201, data };
   }
 
-  async update(bannerId, payload) {
-    const existing = await bannerRepository.findById(bannerId);
-    if (!existing) {
-      throw new Error("Banner tidak ditemukan");
+  async updateBannerIklan(id, payload) {
+    const exist = await this.bannerRepository.findByIdBannerIklan(id);
+
+    if (!exist) {
+      return { status: false, code: 404, message: "Banner tidak ditemukan" };
     }
 
-    const bannerData = {
-      judul: payload.judul ?? existing.judul,
-      tautan: payload.tautan ?? existing.tautan,
+    const data = await this.bannerRepository.updateBannerIklan(id, {
+      judul: payload.judul ?? exist.judul,
+      tautan: payload.tautan ?? exist.tautan,
       isAktif:
         payload.isAktif !== undefined
-          ? this.parseBoolean(payload.isAktif, existing.isAktif)
-          : existing.isAktif,
+          ? this.parseBoolean(payload.isAktif, exist.isAktif)
+          : exist.isAktif,
       gambar: payload.file
         ? this.normalizeImagePath(payload.file.path)
         : undefined,
-      adminId: payload.adminId ?? existing.admin_id,
-    };
+      admin_id: payload.adminId ?? exist.admin_id,
+    });
 
-    return bannerRepository.updateById(bannerId, bannerData);
+    return { status: true, code: 200, data };
   }
 
-  async delete(bannerId) {
-    const existing = await bannerRepository.findById(bannerId);
-    if (!existing) {
-      throw new Error("Banner tidak ditemukan");
+  async deleteBannerIklan(id) {
+    const exist = await this.bannerRepository.findByIdBannerIklan(id);
+
+    if (!exist) {
+      return { status: false, code: 404, message: "Banner tidak ditemukan" };
     }
 
-    return bannerRepository.deleteById(bannerId);
+    await this.bannerRepository.deleteBannerIklan(id);
+    return { status: true, code: 200, message: "Banner berhasil dihapus" };
   }
 }
-
-export default new BannerService();

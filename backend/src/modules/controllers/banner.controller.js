@@ -1,148 +1,61 @@
-import bannerService from "../services/banner.service.js";
+// src/modules/controllers/banner.controller.js
 
-// ============== ADMIN CONTROLLER ==================
+import BannerService from "../services/banner.service.js";
 
-const getAllBannerController = async (req, res) => {
-  try {
-    const banners = await bannerService.getAll();
-    res.status(200).json({
-      success: true,
-      code: 200,
-      message: "Berhasil mendapatkan daftar banner",
-      data: banners,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      code: 500,
-      error: error.message,
-    });
+export default class BannerController {
+  constructor() {
+    this.bannerService = new BannerService();
+
+    this.getAllBannerIklan = this.getAllBannerIklan.bind(this);
+    this.getDetailBannerIklan = this.getDetailBannerIklan.bind(this);
+    this.getActiveBannerIklan = this.getActiveBannerIklan.bind(this);
+    this.createBannerIklan = this.createBannerIklan.bind(this);
+    this.updateBannerIklan = this.updateBannerIklan.bind(this);
+    this.deleteBannerIklan = this.deleteBannerIklan.bind(this);
   }
-};
 
-const getBannerByIdController = async (req, res) => {
-  try {
-    const bannerId = parseInt(req.params.bannerId);
-    const banner = await bannerService.getById(bannerId);
-
-    res.status(200).json({
-      success: true,
-      code: 200,
-      message: "Berhasil mendapatkan data banner",
-      data: banner,
-    });
-  } catch (error) {
-    res.status(404).json({
-      success: false,
-      code: 404,
-      error: error.message,
-    });
+  async getAllBannerIklan(req, res) {
+    const result = await this.bannerService.getAllBannerIklan();
+    res.status(result.code).json(result);
   }
-};
 
-const createBannerController = async (req, res) => {
-  try {
-    const { judul, tautan, isAktif } = req.body;
-    const file = req.file;
+  async getDetailBannerIklan(req, res) {
+    const result = await this.bannerService.getDetailBannerIklan(
+      Number(req.params.bannerId)
+    );
+    res.status(result.code).json(result);
+  }
 
-    const banner = await bannerService.create({
-      judul,
-      tautan,
-      isAktif,
-      file,
+  async getActiveBannerIklan(req, res) {
+    const result = await this.bannerService.getActiveBannerIklan();
+    res.status(result.code).json(result);
+  }
+
+  async createBannerIklan(req, res) {
+    const result = await this.bannerService.createBannerIklan({
+      ...req.body,
+      file: req.file,
       adminId: req.adminId,
     });
-
-    res.status(201).json({
-      success: true,
-      code: 201,
-      message: "Banner berhasil dibuat",
-      data: banner,
-    });
-  } catch (error) {
-    res.status(400).json({
-      success: false,
-      code: 400,
-      error: error.message,
-    });
+    res.status(result.code).json(result);
   }
-};
 
-const updateBannerController = async (req, res) => {
-  try {
-    const bannerId = parseInt(req.params.bannerId);
-    const { judul, tautan, isAktif } = req.body;
-    const file = req.file;
-
-    const banner = await bannerService.update(bannerId, {
-      judul,
-      tautan,
-      isAktif,
-      file,
-      adminId: req.adminId,
-    });
-
-    res.status(200).json({
-      success: true,
-      code: 200,
-      message: "Banner berhasil diperbarui",
-      data: banner,
-    });
-  } catch (error) {
-    const status = error.message === "Banner tidak ditemukan" ? 404 : 400;
-    res.status(status).json({
-      success: false,
-      code: status,
-      error: error.message,
-    });
+  async updateBannerIklan(req, res) {
+    const result = await this.bannerService.updateBannerIklan(
+      Number(req.params.bannerId),
+      {
+        ...req.body,
+        file: req.file,
+        adminId: req.adminId,
+      }
+    );
+    res.status(result.code).json(result);
   }
-};
 
-const deleteBannerController = async (req, res) => {
-  try {
-    const bannerId = parseInt(req.params.bannerId);
-    await bannerService.delete(bannerId);
-
-    res.status(200).json({
-      success: true,
-      code: 200,
-      message: "Banner berhasil dihapus",
-    });
-  } catch (error) {
-    res.status(404).json({
-      success: false,
-      code: 404,
-      error: error.message,
-    });
+  async deleteBannerIklan(req, res) {
+    const result = await this.bannerService.deleteBannerIklan(
+      Number(req.params.bannerId)
+    );
+    res.status(result.code).json(result);
   }
-};
-
-// ============== PUBLIC CONTROLLER ==================
-
-const getActiveBannerController = async (req, res) => {
-  try {
-    const banners = await bannerService.getActive();
-
-    res.status(200).json({
-      success: true,
-      code: 200,
-      message: "Berhasil mendapatkan banner aktif",
-      data: banners,
-    });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      code: 500,
-      error: error.message,
-    });
-  }
-};
-
-export {
-  getAllBannerController,
-  getBannerByIdController,
-  createBannerController,
-  updateBannerController,
-  deleteBannerController,
-  getActiveBannerController,
-};
+}
