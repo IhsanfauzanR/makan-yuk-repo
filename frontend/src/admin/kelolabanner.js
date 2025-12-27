@@ -1,13 +1,24 @@
+// /src/admin/kelolabanner.js
+
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 import { requireAdminAuth } from "/src/utils/helpers.js";
 requireAdminAuth();
 
 // =====================
+// IMPORT API
+// =====================
+import {
+  fetchBannersApi,
+  createBannerApi,
+  updateBannerStatusApi,
+  deleteBannerApi
+} from "../api/banner.js";
+
+// =====================
 // KONFIGURASI DASAR
 // =====================
 const BASE_URL = `${API_BASE_URL}`;
-const TOKEN = localStorage.getItem("adminToken");
 
 // =====================
 // ELEMENTS
@@ -108,7 +119,6 @@ function createBannerRow(banner) {
         Hapus
       </button>
     </td>
-
   `;
 
   return tr;
@@ -119,23 +129,12 @@ function createBannerRow(banner) {
 // =====================
 async function fetchBanners() {
   try {
-    const res = await fetch(`${BASE_URL}/admin/banner`, {
-      headers: {
-        Authorization: `Bearer ${TOKEN}`,
-      },
-    });
-
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.error || "Gagal mengambil banner");
-    } 
-
-    const result = await res.json();
+    const data = await fetchBannersApi();
 
     activeTbody.innerHTML = "";
     archiveTbody.innerHTML = "";
 
-    result.data.forEach((banner) => {
+    data.forEach((banner) => {
       const row = createBannerRow(banner);
       banner.isAktif
         ? activeTbody.appendChild(row)
@@ -148,7 +147,7 @@ async function fetchBanners() {
 }
 
 // =====================
-// AKTIFKAN BANNER (PATCH)
+// AKTIFKAN BANNER
 // =====================
 archiveTbody.addEventListener("click", async (e) => {
   if (!e.target.classList.contains("btn-activate")) return;
@@ -159,29 +158,14 @@ archiveTbody.addEventListener("click", async (e) => {
 
   if (!confirm("Aktifkan banner ini?")) return;
 
-  // kunci tombol
   button.disabled = true;
   button.textContent = "Memproses...";
 
   try {
-    const res = await fetch(`${BASE_URL}/admin/banner/${bannerId}`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${TOKEN}`,
-      },
-      body: JSON.stringify({ isAktif: true }),
-    });
-
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.error || "Gagal mengaktifkan banner");
-    }
-
-    const result = await res.json();
+    const result = await updateBannerStatusApi(bannerId, true);
 
     row.remove();
-    const updatedRow = createBannerRow({ ...result.data, isAktif: true });
+    const updatedRow = createBannerRow({ ...result, isAktif: true });
     activeTbody.appendChild(updatedRow);
   } catch (err) {
     console.error(err);
@@ -191,6 +175,9 @@ archiveTbody.addEventListener("click", async (e) => {
   }
 });
 
+// =====================
+// NONAKTIFKAN BANNER
+// =====================
 activeTbody.addEventListener("click", async (e) => {
   if (!e.target.classList.contains("btn-deactivate")) return;
 
@@ -204,24 +191,10 @@ activeTbody.addEventListener("click", async (e) => {
   button.textContent = "Memproses...";
 
   try {
-    const res = await fetch(`${BASE_URL}/admin/banner/${bannerId}`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${TOKEN}`,
-      },
-      body: JSON.stringify({ isAktif: false }),
-    });
-
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.error || "Gagal menonaktifkan banner");
-    }
-
-    const result = await res.json();
+    const result = await updateBannerStatusApi(bannerId, false);
 
     row.remove();
-    const updatedRow = createBannerRow({ ...result.data, isAktif: false });
+    const updatedRow = createBannerRow({ ...result, isAktif: false });
     archiveTbody.appendChild(updatedRow);
   } catch (err) {
     console.error(err);
@@ -231,6 +204,9 @@ activeTbody.addEventListener("click", async (e) => {
   }
 });
 
+// =====================
+// DELETE BANNER
+// =====================
 function handleDeleteBanner(e) {
   if (!e.target.classList.contains("btn-delete")) return;
 
@@ -243,20 +219,8 @@ function handleDeleteBanner(e) {
   button.disabled = true;
   button.textContent = "Menghapus...";
 
-  fetch(`${BASE_URL}/admin/banner/${bannerId}`, {
-    method: "DELETE",
-    headers: {
-      Authorization: `Bearer ${TOKEN}`,
-    },
-  })
-    .then(async (res) => {
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error || "Gagal menghapus banner");
-      }
-
-      row.remove();
-    })
+  deleteBannerApi(bannerId)
+    .then(() => row.remove())
     .catch((err) => {
       console.error(err);
       alert(err.message);
@@ -268,64 +232,45 @@ function handleDeleteBanner(e) {
 activeTbody.addEventListener("click", handleDeleteBanner);
 archiveTbody.addEventListener("click", handleDeleteBanner);
 
-
-
-
 // =====================
 // INIT
 // =====================
 document.addEventListener("DOMContentLoaded", () => {
-  const btnChooseFile = document.getElementById("btnChooseFile");
-  const bannerFile = document.getElementById("bannerFile");
-  const previewImage = document.getElementById("previewImage");
+  window.btnChooseFile = document.getElementById("btnChooseFile");
+  window.bannerFile = document.getElementById("bannerFile");
+  window.previewImage = document.getElementById("previewImage");
 
-  const inputTitle = document.getElementById("inputTitle");
-  const inputLink = document.getElementById("inputLink");
+  window.inputTitle = document.getElementById("inputTitle");
+  window.inputLink = document.getElementById("inputLink");
 
   const btnSave = document.getElementById("btnSave");
   const btnPublish = document.getElementById("btnPublish");
   const btnCancel = document.getElementById("btnCancel");
 
-
-  if (!btnChooseFile || !bannerFile) {
-    console.error("Button atau input file tidak ditemukan");
-    return;
-  }
-
-  // tombol "Pilih File"
-  btnChooseFile.addEventListener("click", () => {
-    bannerFile.click();
-  });
-
-  btnSave.addEventListener("click", () => postBanner(false));     // Arsip
-  btnPublish.addEventListener("click", () => postBanner(true));  // Aktif
+  btnChooseFile.addEventListener("click", () => bannerFile.click());
+  btnSave.addEventListener("click", () => postBanner(false));
+  btnPublish.addEventListener("click", () => postBanner(true));
   btnCancel.addEventListener("click", resetBannerForm);
 
-
-  // preview setelah file dipilih
   bannerFile.addEventListener("change", () => {
     const file = bannerFile.files[0];
     if (!file) return;
-
-    const url = URL.createObjectURL(file);
-    if (previewImage) {
-      previewImage.style.backgroundImage = `url('${url}')`;
-    }
+    previewImage.style.backgroundImage = `url('${URL.createObjectURL(file)}')`;
   });
 
-  // fetch banner tetap dipanggil di sini
   fetchBanners();
 });
 
+// =====================
+// FORM HANDLER
+// =====================
 function resetBannerForm() {
   inputTitle.value = "";
   inputLink.value = "";
   bannerFile.value = "";
-
   previewImage.style.backgroundImage =
     "url('https://via.placeholder.com/600x200')";
 }
-
 
 async function postBanner(isAktif) {
   const title = inputTitle.value.trim();
@@ -341,28 +286,12 @@ async function postBanner(isAktif) {
   formData.append("judul", title);
   formData.append("gambar", file);
   formData.append("isAktif", isAktif);
-
-  if (link) {
-    formData.append("tautan", link);
-  }
+  if (link) formData.append("tautan", link);
 
   try {
-    const res = await fetch(`${BASE_URL}/admin/banner`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${TOKEN}`,
-      },
-      body: formData,
-    });
+    const result = await createBannerApi(formData);
 
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.error || "Gagal menyimpan banner");
-    }
-
-    const result = await res.json();
-
-    const row = createBannerRow(result.data);
+    const row = createBannerRow(result);
     isAktif
       ? activeTbody.appendChild(row)
       : archiveTbody.appendChild(row);

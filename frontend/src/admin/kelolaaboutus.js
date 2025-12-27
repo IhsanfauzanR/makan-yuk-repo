@@ -1,93 +1,84 @@
+// src/admin/kelolaaboutus.js
 import { requireAdminAuth } from "/src/utils/helpers.js";
+import { fetchInformasi, updateInformasi } from "../api/aboutus.js";
+
 requireAdminAuth();
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
-const TOKEN = localStorage.getItem("adminToken");
-
+// ELEMENT FORM
 const form = document.getElementById("formInformasi");
 const logoInput = document.getElementById("logoFile");
 const favIconInput = document.getElementById("favIconFile");
-
-const previewJamBuka = document.getElementById("previewJamBuka");
-const previewVisi = document.getElementById("previewVisi");
-const previewMisi = document.getElementById("previewMisi");
-const previewLatar = document.getElementById("previewLatar");
-
 
 const jamBukaInput = document.getElementById("jamBuka");
 const visiInput = document.getElementById("visi");
 const misiInput = document.getElementById("misi");
 const latarInput = document.getElementById("latarBelakang");
 
+// PREVIEW TEXT
+const previewJamBuka = document.getElementById("previewJamBuka");
+const previewVisi = document.getElementById("previewVisi");
+const previewMisi = document.getElementById("previewMisi");
+const previewLatar = document.getElementById("previewLatar");
+
+// PREVIEW IMAGE
 const previewLogo = document.getElementById("previewLogo");
 const previewFavIcon = document.getElementById("previewFavIcon");
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-async function fetchInformasi({ fillForm = false } = {}) {
-  const res = await fetch(`${API_BASE_URL}/admin/informasi`, {
-    headers: {
-      Authorization: `Bearer ${TOKEN}`,
-    },
-  });
+// =====================
+// RENDER INFORMASI
+// =====================
+async function renderInformasi({ fillForm = false } = {}) {
+  try {
+    const data = await fetchInformasi();
 
-  const json = await res.json();
-  if (!res.ok) {
-    alert(json.error || "Gagal memuat informasi");
-    return;
-  }
+    // PREVIEW
+    previewJamBuka.innerHTML = (data.jam_buka || "-").replace(/\n/g, "<br>");
+    previewVisi.innerHTML = (data.visi || "-").replace(/\n/g, "<br>");
+    previewMisi.innerHTML = (data.misi || "-").replace(/\n/g, "<br>");
+    previewLatar.innerHTML = (data.latar_belakang || "-").replace(/\n/g, "<br>");
 
-  const data = json.data;
+    if (data.logo) {
+      previewLogo.src = `${API_BASE_URL}${data.logo}`;
+      previewLogo.classList.remove("hidden");
+    } else {
+      previewLogo.classList.add("hidden");
+    }
 
-  // =====================
-  // PREVIEW (SELALU) - PERBAIKAN DI SINI
-  // =====================
-  previewJamBuka.innerHTML = (data.jam_buka || "-").replace(/\n/g, '<br>');
-  previewVisi.innerHTML = (data.visi || "-").replace(/\n/g, '<br>');
-  previewMisi.innerHTML = (data.misi || "-").replace(/\n/g, '<br>');
-  previewLatar.innerHTML = (data.latar_belakang || "-").replace(/\n/g, '<br>');
+    if (data.fav_icon) {
+      previewFavIcon.src = `${API_BASE_URL}${data.fav_icon}`;
+      previewFavIcon.classList.remove("hidden");
+    } else {
+      previewFavIcon.classList.add("hidden");
+    }
 
-    console.log("Preview Visi element:", previewVisi);
-  console.log("Preview Visi innerHTML:", previewVisi.innerHTML);
-
-  if (data.logo) {
-    previewLogo.src = `${API_BASE_URL}${data.logo}`;
-    previewLogo.classList.remove("hidden");
-  } else {
-    previewLogo.classList.add("hidden");
-  }
-
-  if (data.fav_icon) {
-    previewFavIcon.src = `${API_BASE_URL}${data.fav_icon}`;
-    previewFavIcon.classList.remove("hidden");
-  } else {
-    previewFavIcon.classList.add("hidden");
-  }
-
-  // =====================
-  // FORM (OPSIONAL)
-  // =====================
-  if (fillForm) {
-    jamBukaInput.value = data.jam_buka ?? "";
-    visiInput.value = data.visi ?? "";
-    misiInput.value = data.misi ?? "";
-    latarInput.value = data.latar_belakang ?? "";
+    // ISI FORM (OPSIONAL)
+    if (fillForm) {
+      jamBukaInput.value = data.jam_buka ?? "";
+      visiInput.value = data.visi ?? "";
+      misiInput.value = data.misi ?? "";
+      latarInput.value = data.latar_belakang ?? "";
+    }
+  } catch (err) {
+    alert(err.message);
   }
 }
 
-
-function resetInformasiForm() {
+// =====================
+// RESET FORM
+// =====================
+function resetForm() {
   jamBukaInput.value = "";
   visiInput.value = "";
   misiInput.value = "";
   latarInput.value = "";
-
-  // file input HARUS pakai .value
   logoInput.value = "";
   favIconInput.value = "";
 }
 
 // =====================
-// SUBMIT UPDATE
+// SUBMIT
 // =====================
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -106,33 +97,20 @@ form.addEventListener("submit", async (e) => {
     formData.append("fav_icon", favIconInput.files[0]);
   }
 
-  const res = await fetch(`${API_BASE_URL}/admin/informasi`, {
-    method: "PATCH",
-    headers: {
-      Authorization: `Bearer ${TOKEN}`,
-    },
-    body: formData,
-  });
+  try {
+    await updateInformasi(formData);
+    alert("Informasi berhasil diperbarui");
 
-  const json = await res.json();
-
-  if (!res.ok) {
-    alert(json.error || "Gagal menyimpan");
-    return;
+    await renderInformasi();
+    resetForm();
+  } catch (err) {
+    alert(err.message);
   }
-
-  alert("Informasi berhasil diperbarui");
-  fetchInformasi();
-
-    // 1️⃣ update preview (ambil dari backend)
-  await fetchInformasi();
-
-  // 2️⃣ KOSONGKAN FORM (INI YANG KURANG SELAMA INI)
-  resetInformasiForm();
 });
 
-
-
+// =====================
+// INIT
+// =====================
 document.addEventListener("DOMContentLoaded", () => {
-  fetchInformasi(); // default: fillForm = false
+  renderInformasi();
 });
