@@ -1,19 +1,19 @@
-// src/modules/services/kategori.service.js
+// src/modules/services/kategoriMenu.service.js
 
-import KategoriRepository from "../repositories/kategori.repository.js";
+import KategoriMenuRepository from "../repositories/kategoriMenu.repository.js";
 
-export default class KategoriService {
+export default class KategoriMenuService {
     constructor() {
-        this.kategoriRepository = new KategoriRepository();
+        this.kategoriMenuRepository = new KategoriMenuRepository();
     }
 
-    async getAll() {
-        const data = await this.kategoriRepository.findAll();
+    async getAllKategoriMenu() {
+        const data = await this.kategoriMenuRepository.findAllKategoriMenu();
         return { status: true, code: 200, data };
     }
 
-    async getDetail(id) {
-        const kategori = await this.kategoriRepository.findById(id);
+    async getDetailKategoriMenu(id) {
+        const kategori = await this.kategoriMenuRepository.findByIdKategoriMenu(id);
 
         if (!kategori) {
             return {
@@ -26,7 +26,7 @@ export default class KategoriService {
         return { status: true, code: 200, data: kategori };
     }
 
-    async create(payload) {
+    async createKategorimenu(payload) {
         if (!payload.nama_kategori) {
             return {
                 status: false,
@@ -35,12 +35,12 @@ export default class KategoriService {
             };
         }
 
-        const data = await this.kategoriRepository.create(payload);
+        const data = await this.kategoriRepository.createKategoriMenu(payload);
         return { status: true, code: 201, data };
     }
 
-    async update(id, payload) {
-        const exist = await this.kategoriRepository.findById(id);
+    async updateKategoriMenu(id, payload) {
+        const exist = await this.kategoriMenuRepository.findByIdKategoriMenu(id);
 
         if (!exist) {
             return {
@@ -50,12 +50,12 @@ export default class KategoriService {
             };
         }
 
-        const data = await this.kategoriRepository.update(id, payload);
+        const data = await this.kategoriMenuRepository.updateKategoriMenu(id, payload);
         return { status: true, code: 200, data };
     }
 
-    async delete(id) {
-        const exist = await this.kategoriRepository.findById(id);
+    async deleteKategoriMenu(id) {
+        const exist = await this.kategoriMenuRepository.findByIdKategoriMenu(id);
 
         if (!exist) {
             return {
@@ -65,7 +65,7 @@ export default class KategoriService {
             };
         }
 
-        await this.kategoriRepository.delete(id);
+        await this.kategoriMenuRepository.delete(id);
         return {
             status: true,
             code: 200,

@@ -1,31 +1,31 @@
-// src/modules/services/kategori.service.js
+// src/modules/services/kategoriMenu.service.js
 
 import prisma from "../../db/index.js";
 
-export default class KategoriRepository {
-    async findAll() {
+export default class KategoriMenuRepository {
+    async findAllKategoriMenu() {
         return prisma.kategori_menu.findMany({
             include: { menu: true },
         });
     }
 
-    async findById(id) {
+    async findByIdMKategoriMenu(id) {
         return prisma.kategori_menu.findUnique({
             where: { id: Number(id) },
             include: { menu: true },
         });
     }
 
-    async create(data) {
-        return prisma.kategori_menu.create({
+    async createKategoriMenu(data) {
+        return prisma.kategori_menu.createKategoriMenu({
             data: {
                 nama_kategori: data.nama_kategori,
             },
         });
     }
 
-    async update(id, data) {
-        return prisma.kategori_menu.update({
+    async updateKategoriMenu(id, data) {
+        return prisma.kategori_menu.updateKategoriMenu({
             where: { id: Number(id) },
             data: {
                 nama_kategori: data.nama_kategori,
@@ -33,8 +33,8 @@ export default class KategoriRepository {
         });
     }
 
-    async delete(id) {
-        return prisma.kategori_menu.delete({
+    async deleteKategoriMenu(id) {
+        return prisma.kategori_menu.deleteKategoriMenu({
             where: { id: Number(id) },
         });
     }

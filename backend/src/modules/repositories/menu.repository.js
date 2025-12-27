@@ -1,31 +1,38 @@
-// src/modules/repositories/menu.repository.js
-
 import prisma from "../../db/index.js";
 import fs from "fs";
 
 const MENU_PATH = "uploads/menu/";
 
 export default class MenuRepository {
-  async findAll() {
+  async findAllMenu(options = {}) {
     return prisma.menu.findMany({
-      include: { kategori: true, media: true, admin: true },
+      include: {
+        kategori: true,
+        media: true,
+        admin: true,
+      },
+      ...options,
     });
   }
 
-  async findById(id) {
+  async findByIdMenu(id) {
     return prisma.menu.findUnique({
       where: { id: Number(id) },
-      include: { kategori: true, media: true, admin: true },
+      include: {
+        kategori: true,
+        media: true,
+        admin: true,
+      },
     });
   }
 
-  async create(data) {
+  async createMenu(data) {
     return prisma.menu.create({
       data: {
         nama_menu: data.nama_menu,
         deskripsi: data.deskripsi,
         harga: Number(data.harga),
-        is_terfavorit: data.is_terfavorit === true || data.is_terfavorit === "true",
+        is_terfavorit: Boolean(data.is_terfavorit),
         admin_id: data.admin_id,
         kategori_id: Number(data.kategori_id),
         media: data.foto
@@ -41,7 +48,7 @@ export default class MenuRepository {
     });
   }
 
-  async update(id, data) {
+  async updateMenu(id, data) {
     const menuId = Number(id);
 
     await prisma.menu.update({
@@ -50,7 +57,7 @@ export default class MenuRepository {
         nama_menu: data.nama_menu,
         deskripsi: data.deskripsi,
         harga: Number(data.harga),
-        is_terfavorit: data.is_terfavorit === true || data.is_terfavorit === "true",
+        is_terfavorit: Boolean(data.is_terfavorit),
         admin_id: data.admin_id,
         kategori_id: Number(data.kategori_id),
       },
@@ -83,10 +90,10 @@ export default class MenuRepository {
       }
     }
 
-    return this.findById(menuId);
+    return this.findByIdMenu(menuId);
   }
 
-  async delete(id) {
+  async deleteMenu(id) {
     const menuId = Number(id);
 
     const mediaList = await prisma.media.findMany({
@@ -94,7 +101,8 @@ export default class MenuRepository {
     });
 
     mediaList.forEach((m) => {
-      const filePath = MENU_PATH + m.url.replace("/uploads/menu/", "");
+      const filePath =
+        MENU_PATH + m.url.replace("/uploads/menu/", "");
       if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
     });
 
