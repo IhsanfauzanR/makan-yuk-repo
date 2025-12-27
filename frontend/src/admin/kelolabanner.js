@@ -373,7 +373,3 @@ async function postBanner(isAktif) {
     alert(err.message);
   }
 }
-
-
-
-

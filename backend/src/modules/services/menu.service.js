@@ -1,4 +1,3 @@
-//  src/modules/services/menu.service.js
 import MenuRepository from "../repositories/menu.repository.js";
 
 export default class MenuService {
@@ -6,14 +5,13 @@ export default class MenuService {
     this.menuRepository = new MenuRepository();
   }
 
-  async getAll() {
-    const data = await this.menuRepository.findAll();
+  async getAllMenu(options = {}) {
+    const data = await this.menuRepository.findAllMenu(options);
     return { status: true, code: 200, data };
   }
 
-  async getDetail(id) {
-    const menu = await this.menuRepository.findById(id);
-
+  async getDetailMenu(id) {
+    const menu = await this.menuRepository.findByIdMenu(id);
     if (!menu) {
       return {
         status: false,
@@ -21,18 +19,16 @@ export default class MenuService {
         message: "Menu tidak ditemukan",
       };
     }
-
     return { status: true, code: 200, data: menu };
   }
 
-  async create(payload) {
-    const data = await this.menuRepository.create(payload);
+  async createMenu(payload) {
+    const data = await this.menuRepository.createMenu(payload);
     return { status: true, code: 201, data };
   }
 
-  async update(id, payload) {
-    const exist = await this.menuRepository.findById(id);
-
+  async updateMenu(id, payload) {
+    const exist = await this.menuRepository.findByIdMenu(id);
     if (!exist) {
       return {
         status: false,
@@ -41,13 +37,12 @@ export default class MenuService {
       };
     }
 
-    const data = await this.menuRepository.update(id, payload);
+    const data = await this.menuRepository.updateMenu(id, payload);
     return { status: true, code: 200, data };
   }
 
-  async delete(id) {
-    const exist = await this.menuRepository.findById(id);
-
+  async deleteMenu(id) {
+    const exist = await this.menuRepository.findByIdMenu(id);
     if (!exist) {
       return {
         status: false,
@@ -56,7 +51,7 @@ export default class MenuService {
       };
     }
 
-    await this.menuRepository.delete(id);
+    await this.menuRepository.deleteMenu(id);
     return {
       status: true,
       code: 200,

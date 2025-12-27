@@ -8,11 +8,11 @@ import publicBannerRouter from "./modules/routes/public-banner.route.js";
 import informasiRouter from "./modules/routes/informasi.route.js";
 import publicInformasiRouter from "./modules/routes/public-informasi.route.js";
 
-import kategoriAdminRoute from "./modules/routes/kategori.admin.route.js";
-import kategoriUserRoute from "./modules/routes/kategori.user.route.js";
-import menuAdminRoute from "./modules/routes/menu.admin.route.js";
-import menuUserRoute from "./modules/routes/menu.user.route.js";
-import mediaAdminRoute from "./modules/routes/media.admin.route.js";
+import kategoriAdminRoute from "./modules/routes/kategori.route.js";
+import kategoriUserRoute from "./modules/routes/public-kategori.route.js";
+import menuAdminRoute from "./modules/routes/menu.route.js";
+import menuUserRoute from "./modules/routes/public-menu.route.js";
+import mediaAdminRoute from "./modules/routes/media.route.js";
 import mediaUserRoute from "./modules/routes/media.user.route.js";
 
 dotenv.config();

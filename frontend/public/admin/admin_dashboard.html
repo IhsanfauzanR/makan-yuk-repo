@@ -93,7 +93,8 @@
                     <header
                         class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 py-4 bg-white dark:bg-background-dark sticky top-[64px] z-10">
                         <nav class="hidden md:flex flex-1 justify-center gap-8">
-                            <a class="text-primary text-sm font-bold" href="admin_dashboard.html">Kelola Menu</a>
+                            <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
+                                href="kelola_menu.html">Kelola Menu</a>
                             <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
                                 href="kelola_kategori.html">Kelola kategori</a>
                             <a class="text-text-light dark:text-text-dark text-sm font-medium leading-normal"
@@ -107,86 +108,6 @@
                         </nav>
                     </header>
                     <!-- /SUB-HEADER NAV -->
-
-                    <!-- BUTTON TAMBAH -->
-                    <div class="flex justify-end mt-6 px-4">
-                        <button id="btnTambahMenu"
-                            class="px-4 py-2 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition">
-                            + Tambah Menu
-                        </button>
-                    </div>
-
-                     <!-- GRID MENU -->
-                    <div class="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-6 p-4" id="menuGrid">
-                        <!-- Contoh kartu statis (JS eksternal bisa menghapus/replace) -->
-                        <div
-                            class="relative flex flex-col gap-3 pb-3 bg-white/50 dark:bg-black/20 rounded-xl overflow-hidden group menu-card">
-                        </div>
-                    </div>
-            </main>
-        </div>
-    </div>
-
-
-    <!-- Modal Tambah -->
-    <div id="modalTambahMenu" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-[999]">
-        <div
-            class="bg-white dark:bg-background-dark p-6 rounded-xl w-full max-w-md shadow-lg transform transition-transform">
-            <h2 class="text-xl font-bold mb-4">Tambah Menu</h2>
-
-            <div class="flex flex-col gap-3">
-                <input id="menuNama" type="text" placeholder="Nama Menu"
-                    class="border border-border-light dark:border-border-dark p-2 rounded bg-transparent focus:outline-none" />
-                <input id="menuDeskripsi" type="text" placeholder="Deskripsi"
-                    class="border border-border-light dark:border-border-dark p-2 rounded bg-transparent focus:outline-none" />
-                <input id="menuHarga" type="text" placeholder="Harga"
-                    class="border border-border-light dark:border-border-dark p-2 rounded bg-transparent focus:outline-none" />
-                <select id="menuKategori"class="border border-border-light p-2 rounded bg-transparent">
-                    <option value="">Pilih Kategori</option>
-                </select>
-                <label class="flex items-center gap-2 text-sm">
-                    <input id="menuFavorit" type="checkbox"/> Menu Favorit </label>
-                <input id="menuGambarFile" type="file" accept="image/*"
-                    class="border border-border-light dark:border-border-dark p-2 rounded bg-transparent" />
-            </div>
-
-            <div class="flex justify-end gap-3 mt-6">
-                <button id="closeTambahMenu"
-                    class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-200 transition">Batal</button>
-                <button id="saveTambahMenu" class="px-4 py-2 bg-primary text-white rounded">Simpan</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Edit -->
-    <div id="modalEditMenu" class="fixed inset-0 bg-black/50 flex items-center justify-center hidden z-[999]">
-        <div class="bg-white dark:bg-background-dark p-6 rounded-xl w-full max-w-md shadow-lg">
-            <h2 class="text-xl font-bold mb-4">Edit Menu</h2>
-
-            <div class="flex flex-col gap-3">
-                <input id="editNama" type="text"
-                    class="border border-border-light dark:border-border-dark p-2 rounded bg-transparent" />
-                <input id="editDeskripsi" type="text"
-                    class="border border-border-light dark:border-border-dark p-2 rounded bg-transparent" />
-                <input id="editHarga" type="text"
-                    class="border border-border-light dark:border-border-dark p-2 rounded bg-transparent" />
-                <select id="editKategori" class="border border-border-light p-2 rounded bg-transparent">
-                    <option value="">Pilih Kategori</option>
-                </select>
-                <label class="flex items-center gap-2 text-sm">
-                    <input id="editFavorit" type="checkbox" /> Menu Favorit </label>
-
-                <input id="editGambarFile" type="file" accept="image/*"
-                class="border border-border-light dark:border-border-dark p-2 rounded bg-transparent" />
-            </div>
-
-            <div class="flex justify-end gap-3 mt-6">
-                <button id="closeEditMenu"
-                    class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-200 transition">Batal</button>
-                <button id="saveEditMenu" class="px-4 py-2 bg-primary text-white rounded">Simpan</button>
-            </div>
-        </div>
-    </div>
 
     <script type="module" src="/src/admin/admindashboard.js"></script>
 </body>
