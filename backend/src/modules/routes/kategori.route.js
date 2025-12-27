@@ -4,7 +4,6 @@ import express from "express";
 import authAdmin from "../../middleware/authAdmin.middleware.js";
 import multer from "multer";
 import KategoriMenuController from "../controllers/kategoriMenu.controller.js";
-import KategoriMenuController from "../controllers/kategoriMenu.controller.js";
 
 const router = express.Router();
 const upload = multer();

@@ -1,13 +1,9 @@
-import {
-  getAllMenu,
-  getMenuById,
-  createMenuService,
-  updateMenuService,
-  deleteMenuService,
-} from "../services/menu.service.js";
+import MenuService from "../services/menu.service.js";
 
 export default class MenuController {
   constructor() {
+    this.menuService = new MenuService();
+
     this.getAllMenu = this.getAllMenu.bind(this);
     this.getMenuDetail = this.getMenuDetail.bind(this);
     this.addMenu = this.addMenu.bind(this);
@@ -17,126 +13,75 @@ export default class MenuController {
   }
 
   async getAllMenu(req, res) {
-    try {
-      const data = await getAllMenu();
-      res.json({ status: true, data });
-    } catch (error) {
-      res.status(500).json({
-        status: false,
-        message: error.message,
-      });
-    }
+    const result = await this.menuService.getAllMenu();
+    res.status(result.code).json({ status: true, data: result.data });
   }
 
   async getMenuDetail(req, res) {
-    try {
-      const data = await getMenuById(Number(req.params.id));
-      res.json({ status: true, data });
-    } catch (error) {
-      res.status(404).json({
-        status: false,
-        message: error.message,
-      });
-    }
+    const result = await this.menuService.getDetailMenu(
+      Number(req.params.id)
+    );
+    res.status(result.code).json(result);
   }
 
   async addMenu(req, res) {
-    try {
-      const payload = {
-        ...req.body,
-        admin_id: req.adminId,
-        foto: req.file?.filename || null,
-      };
+    const payload = {
+      ...req.body,
+      admin_id: req.adminId,
+      foto: req.file?.filename || null,
+      is_terfavorit:
+        req.body.is_terfavorit === true ||
+        req.body.is_terfavorit === "true" ||
+        req.body.is_terfavorit === "1" ||
+        req.body.is_terfavorit === 1,
+    };
 
-      if (payload.is_terfavorit !== undefined) {
-        payload.is_terfavorit =
-          payload.is_terfavorit === true ||
-          payload.is_terfavorit === "true" ||
-          payload.is_terfavorit === "1" ||
-          payload.is_terfavorit === 1;
-      }
+    const result = await this.menuService.createMenu(payload);
 
-      const data = await createMenuService(payload);
-
-      res.status(201).json({
-        status: true,
-        message: "Menu berhasil dibuat",
-        data,
-      });
-    } catch (error) {
-      res.status(400).json({
-        status: false,
-        message: error.message,
-      });
-    }
+    res.status(result.code).json({
+      status: true,
+      message: "Menu berhasil dibuat",
+      data: result.data,
+    });
   }
 
   async editMenu(req, res) {
-    try {
-      const payload = {
-        ...req.body,
-        admin_id: req.adminId,
-        foto: req.file?.filename || null,
-      };
+    const payload = {
+      ...req.body,
+      admin_id: req.adminId,
+      foto: req.file?.filename || null,
+      is_terfavorit:
+        req.body.is_terfavorit === true ||
+        req.body.is_terfavorit === "true" ||
+        req.body.is_terfavorit === "1" ||
+        req.body.is_terfavorit === 1,
+    };
 
-      if (payload.is_terfavorit !== undefined) {
-        payload.is_terfavorit =
-          payload.is_terfavorit === true ||
-          payload.is_terfavorit === "true" ||
-          payload.is_terfavorit === "1" ||
-          payload.is_terfavorit === 1;
-      }
+    const result = await this.menuService.updateMenu(
+      Number(req.params.id),
+      payload
+    );
 
-      const updated = await updateMenuService(
-        Number(req.params.id),
-        payload
-      );
-
-      res.json({
-        status: true,
-        message: "Menu berhasil diperbarui",
-        data: updated,
-      });
-    } catch (error) {
-      res.status(400).json({
-        status: false,
-        message: error.message,
-      });
-    }
+    res.status(result.code).json({
+      status: true,
+      message: "Menu berhasil diperbarui",
+      data: result.data,
+    });
   }
 
   async deleteMenu(req, res) {
-    try {
-      await deleteMenuService(Number(req.params.id));
-
-      res.json({
-        status: true,
-        message: "Menu berhasil dihapus",
-      });
-    } catch (error) {
-      res.status(400).json({
-        status: false,
-        message: error.message,
-      });
-    }
+    const result = await this.menuService.deleteMenu(
+      Number(req.params.id)
+    );
+    res.status(result.code).json(result);
   }
 
   async getBestSellerMenu(req, res) {
-    try {
-      const data = await getAllMenu({
-        where: { is_terfavorit: true },
-        include: { media: true },
-      });
+    const result = await this.menuService.getAllMenu({
+      where: { is_terfavorit: true },
+      include: { media: true },
+    });
 
-      res.json({
-        status: true,
-        data,
-      });
-    } catch (error) {
-      res.status(500).json({
-        status: false,
-        message: error.message,
-      });
-    }
+    res.status(200).json({ status: true, data: result.data });
   }
 }

@@ -5,14 +5,13 @@ export default class MenuService {
     this.menuRepository = new MenuRepository();
   }
 
-  async getAllMenu() {
-    const data = await this.menuRepository.findAllMenu();
+  async getAllMenu(options = {}) {
+    const data = await this.menuRepository.findAllMenu(options);
     return { status: true, code: 200, data };
   }
 
   async getDetailMenu(id) {
     const menu = await this.menuRepository.findByIdMenu(id);
-
     if (!menu) {
       return {
         status: false,
@@ -20,7 +19,6 @@ export default class MenuService {
         message: "Menu tidak ditemukan",
       };
     }
-
     return { status: true, code: 200, data: menu };
   }
 
@@ -31,7 +29,6 @@ export default class MenuService {
 
   async updateMenu(id, payload) {
     const exist = await this.menuRepository.findByIdMenu(id);
-
     if (!exist) {
       return {
         status: false,
@@ -46,7 +43,6 @@ export default class MenuService {
 
   async deleteMenu(id) {
     const exist = await this.menuRepository.findByIdMenu(id);
-
     if (!exist) {
       return {
         status: false,
