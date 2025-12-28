@@ -1,5 +1,5 @@
 // src/admin/login.js
-import { loginAdmin } from "../api/login.js";
+import { loginAdmin } from "../api/admin/loginAdmin.js";
 
 document
   .getElementById("loginBtn")

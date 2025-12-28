@@ -1,5 +1,5 @@
 // src/api/menu.js
-const BASE_URL = "http://localhost:5000/admin";
+const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/admin`;
 
 function getToken() {
   return localStorage.getItem("adminToken");

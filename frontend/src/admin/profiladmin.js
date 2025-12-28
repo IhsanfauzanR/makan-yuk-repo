@@ -3,7 +3,7 @@ import {
   updateAdminProfile,
   deleteAdmin,
   getAdminId,
-} from "../api/admin.js";
+} from "../api/admin/profileAdmin.js";
 
 import { requireAdminAuth } from "/src/utils/helpers.js";
 requireAdminAuth();
@@ -48,7 +48,7 @@ document.getElementById("formProfile").addEventListener("submit", async (e) => {
 
   try {
     const payload = { nama, email };
-    if (newPass) payload.password = newPass;
+    if (newPass) payload.newPassword = newPass;
 
     await updateAdminProfile(payload);
 

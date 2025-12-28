@@ -6,9 +6,8 @@ function getToken() {
   return localStorage.getItem("adminToken");
 }
 
-// =====================
+
 // FETCH ALL BANNERS
-// =====================
 export async function fetchBannersApi() {
   const res = await fetch(BASE_URL, {
     headers: {
@@ -21,9 +20,8 @@ export async function fetchBannersApi() {
   return json.data;
 }
 
-// =====================
+
 // CREATE BANNER
-// =====================
 export async function createBannerApi(formData) {
   const res = await fetch(BASE_URL, {
     method: "POST",
@@ -38,9 +36,8 @@ export async function createBannerApi(formData) {
   return json.data;
 }
 
-// =====================
-// UPDATE BANNER (PATCH)
-// =====================
+
+// UPDATE BANNER 
 export async function updateBannerStatusApi(id, isAktif) {
   const res = await fetch(`${BASE_URL}/${id}`, {
     method: "PATCH",
@@ -56,9 +53,8 @@ export async function updateBannerStatusApi(id, isAktif) {
   return json.data;
 }
 
-// =====================
+
 // DELETE BANNER
-// =====================
 export async function deleteBannerApi(id) {
   const res = await fetch(`${BASE_URL}/${id}`, {
     method: "DELETE",

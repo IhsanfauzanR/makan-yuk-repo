@@ -5,47 +5,41 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 import { requireAdminAuth } from "/src/utils/helpers.js";
 requireAdminAuth();
 
-// =====================
+
 // IMPORT API
-// =====================
 import {
   fetchBannersApi,
   createBannerApi,
   updateBannerStatusApi,
   deleteBannerApi
-} from "../api/banner.js";
+} from "../api/admin/bannerAdmin.js";
 
-// =====================
+
 // KONFIGURASI DASAR
-// =====================
 const BASE_URL = `${API_BASE_URL}`;
 
-// =====================
+// DROPDOWN PROFIL
+const avatar = document.getElementById("adminAvatar");
+const dropdown = document.getElementById("profileDropdown");
+
+let dropdownTimer;
+avatar.addEventListener("mouseenter", () => {
+  dropdownTimer = setTimeout(() => dropdown.classList.remove("hidden"), 200);
+});
+avatar.addEventListener("mouseleave", () => clearTimeout(dropdownTimer));
+dropdown.addEventListener("mouseenter", () => clearTimeout(dropdownTimer));
+dropdown.addEventListener("mouseleave", () => dropdown.classList.add("hidden"));
+
+
 // ELEMENTS
-// =====================
 const activeTbody = document.querySelector('tbody[data-content="active"]');
 const archiveTbody = document.querySelector('tbody[data-content="archive"]');
 
-// =====================
-// AVATAR DROPDOWN
-// =====================
-const adminAvatar = document.getElementById("adminAvatar");
-const profileDropdown = document.getElementById("profileDropdown");
 
-adminAvatar.addEventListener("click", (e) => {
-  e.stopPropagation();
-  profileDropdown.classList.toggle("hidden");
-});
 
-document.addEventListener("click", (e) => {
-  if (!profileDropdown.contains(e.target)) {
-    profileDropdown.classList.add("hidden");
-  }
-});
 
-// =====================
+
 // TAB SWITCHING
-// =====================
 const tabs = document.querySelectorAll(".tab-btn");
 const contents = document.querySelectorAll(".tab-content");
 
@@ -72,9 +66,8 @@ tabs.forEach((tab) => {
 
 activateTab("active");
 
-// =====================
+
 // CREATE ROW BANNER
-// =====================
 function createBannerRow(banner) {
   const tr = document.createElement("tr");
   tr.className = "border-t border-border-light dark:border-border-dark";
@@ -124,9 +117,8 @@ function createBannerRow(banner) {
   return tr;
 }
 
-// =====================
+
 // FETCH ALL BANNERS
-// =====================
 async function fetchBanners() {
   try {
     const data = await fetchBannersApi();
@@ -146,9 +138,8 @@ async function fetchBanners() {
   }
 }
 
-// =====================
+
 // AKTIFKAN BANNER
-// =====================
 archiveTbody.addEventListener("click", async (e) => {
   if (!e.target.classList.contains("btn-activate")) return;
 
@@ -175,9 +166,8 @@ archiveTbody.addEventListener("click", async (e) => {
   }
 });
 
-// =====================
+
 // NONAKTIFKAN BANNER
-// =====================
 activeTbody.addEventListener("click", async (e) => {
   if (!e.target.classList.contains("btn-deactivate")) return;
 
@@ -204,9 +194,8 @@ activeTbody.addEventListener("click", async (e) => {
   }
 });
 
-// =====================
+
 // DELETE BANNER
-// =====================
 function handleDeleteBanner(e) {
   if (!e.target.classList.contains("btn-delete")) return;
 
@@ -232,9 +221,8 @@ function handleDeleteBanner(e) {
 activeTbody.addEventListener("click", handleDeleteBanner);
 archiveTbody.addEventListener("click", handleDeleteBanner);
 
-// =====================
+
 // INIT
-// =====================
 document.addEventListener("DOMContentLoaded", () => {
   window.btnChooseFile = document.getElementById("btnChooseFile");
   window.bannerFile = document.getElementById("bannerFile");
@@ -261,9 +249,8 @@ document.addEventListener("DOMContentLoaded", () => {
   fetchBanners();
 });
 
-// =====================
+
 // FORM HANDLER
-// =====================
 function resetBannerForm() {
   inputTitle.value = "";
   inputLink.value = "";

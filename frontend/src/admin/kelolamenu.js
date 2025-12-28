@@ -3,10 +3,12 @@ import {
   fetchMenu,
   createMenu,
   updateMenu,
-  deleteMenu
-} from "../api/menu.js";
+  deleteMenu,
+} from "../api/admin/menuAdmin.js";
 
-import { fetchKategori } from "../api/kategori.js";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+import { fetchKategori } from "../api/admin/kategoriAdmin.js";
 
 // DROPDOWN PROFIL
 const avatar = document.getElementById("adminAvatar");
@@ -55,7 +57,7 @@ function formatRupiah(value) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
-    minimumFractionDigits: 0
+    minimumFractionDigits: 0,
   }).format(value);
 }
 
@@ -64,14 +66,14 @@ function cleanRupiah(value) {
 }
 
 // ================= INPUT HARGA =================
-[menuHarga, editHarga].forEach(input => {
+[menuHarga, editHarga].forEach((input) => {
   if (!input) return;
 
-  input.addEventListener("input", e => {
+  input.addEventListener("input", (e) => {
     e.target.value = cleanRupiah(e.target.value);
   });
 
-  input.addEventListener("blur", e => {
+  input.addEventListener("blur", (e) => {
     if (e.target.value) {
       e.target.value = formatRupiah(e.target.value);
     }
@@ -82,9 +84,9 @@ function cleanRupiah(value) {
 async function loadKategori() {
   const data = await fetchKategori();
 
-  [menuKategori, editKategori].forEach(select => {
+  [menuKategori, editKategori].forEach((select) => {
     select.innerHTML = `<option value="">Pilih Kategori</option>`;
-    data.forEach(k => {
+    data.forEach((k) => {
       const opt = document.createElement("option");
       opt.value = k.id;
       opt.textContent = k.nama_kategori;
@@ -103,9 +105,9 @@ async function renderMenu() {
     return;
   }
 
-  data.forEach(menu => {
+  data.forEach((menu) => {
     const imageUrl = menu.media?.length
-      ? `http://localhost:5000${menu.media[0].url}`
+      ? `${BASE_URL}${menu.media[0].url}`
       : "";
 
     const card = document.createElement("div");
@@ -121,7 +123,11 @@ async function renderMenu() {
       </div>
 
       <div class="h-48 overflow-hidden">
-        ${imageUrl ? `<img src="${imageUrl}" class="w-full h-full object-cover" />` : ""}
+        ${
+          imageUrl
+            ? `<img src="${imageUrl}" class="w-full h-full object-cover" />`
+            : ""
+        }
       </div>
 
       <div class="p-4">
@@ -161,10 +167,10 @@ saveTambahMenu.onclick = async () => {
 
 // ================= EDIT & DELETE =================
 function bindActions() {
-  document.querySelectorAll(".btn-edit").forEach(btn => {
+  document.querySelectorAll(".btn-edit").forEach((btn) => {
     btn.onclick = async () => {
       editId = btn.dataset.id;
-      const menu = (await fetchMenu()).find(m => m.id == editId);
+      const menu = (await fetchMenu()).find((m) => m.id == editId);
 
       editNama.value = menu.nama_menu;
       editDeskripsi.value = menu.deskripsi;
@@ -176,7 +182,7 @@ function bindActions() {
     };
   });
 
-  document.querySelectorAll(".btn-delete").forEach(btn => {
+  document.querySelectorAll(".btn-delete").forEach((btn) => {
     btn.onclick = async () => {
       if (!confirm("Hapus menu ini?")) return;
       await deleteMenu(btn.dataset.id);

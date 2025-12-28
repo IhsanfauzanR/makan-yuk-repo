@@ -3,7 +3,6 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 
 /**
- * Ambil banner aktif untuk user (homepage)
  * @returns {Array} list banner aktif
  */
 export async function fetchActiveBanners() {

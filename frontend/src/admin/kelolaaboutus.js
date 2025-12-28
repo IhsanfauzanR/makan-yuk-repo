@@ -1,8 +1,20 @@
 // src/admin/kelolaaboutus.js
 import { requireAdminAuth } from "/src/utils/helpers.js";
-import { fetchInformasi, updateInformasi } from "../api/aboutus.js";
+import { fetchInformasi, updateInformasi } from "../api/admin/aboutUsAdmin.js";
 
 requireAdminAuth();
+
+// DROPDOWN PROFIL
+const avatar = document.getElementById("adminAvatar");
+const dropdown = document.getElementById("profileDropdown");
+
+let dropdownTimer;
+avatar.addEventListener("mouseenter", () => {
+  dropdownTimer = setTimeout(() => dropdown.classList.remove("hidden"), 200);
+});
+avatar.addEventListener("mouseleave", () => clearTimeout(dropdownTimer));
+dropdown.addEventListener("mouseenter", () => clearTimeout(dropdownTimer));
+dropdown.addEventListener("mouseleave", () => dropdown.classList.add("hidden"));
 
 // ELEMENT FORM
 const form = document.getElementById("formInformasi");
@@ -24,11 +36,9 @@ const previewLatar = document.getElementById("previewLatar");
 const previewLogo = document.getElementById("previewLogo");
 const previewFavIcon = document.getElementById("previewFavIcon");
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-// =====================
 // RENDER INFORMASI
-// =====================
 async function renderInformasi({ fillForm = false } = {}) {
   try {
     const data = await fetchInformasi();
@@ -37,17 +47,20 @@ async function renderInformasi({ fillForm = false } = {}) {
     previewJamBuka.innerHTML = (data.jam_buka || "-").replace(/\n/g, "<br>");
     previewVisi.innerHTML = (data.visi || "-").replace(/\n/g, "<br>");
     previewMisi.innerHTML = (data.misi || "-").replace(/\n/g, "<br>");
-    previewLatar.innerHTML = (data.latar_belakang || "-").replace(/\n/g, "<br>");
+    previewLatar.innerHTML = (data.latar_belakang || "-").replace(
+      /\n/g,
+      "<br>"
+    );
 
     if (data.logo) {
-      previewLogo.src = `${API_BASE_URL}${data.logo}`;
+      previewLogo.src = `${BASE_URL}${data.logo}`;
       previewLogo.classList.remove("hidden");
     } else {
       previewLogo.classList.add("hidden");
     }
 
     if (data.fav_icon) {
-      previewFavIcon.src = `${API_BASE_URL}${data.fav_icon}`;
+      previewFavIcon.src = `${BASE_URL}${data.fav_icon}`;
       previewFavIcon.classList.remove("hidden");
     } else {
       previewFavIcon.classList.add("hidden");
@@ -65,9 +78,7 @@ async function renderInformasi({ fillForm = false } = {}) {
   }
 }
 
-// =====================
 // RESET FORM
-// =====================
 function resetForm() {
   jamBukaInput.value = "";
   visiInput.value = "";
@@ -77,9 +88,7 @@ function resetForm() {
   favIconInput.value = "";
 }
 
-// =====================
 // SUBMIT
-// =====================
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -108,9 +117,7 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
-// =====================
 // INIT
-// =====================
 document.addEventListener("DOMContentLoaded", () => {
   renderInformasi();
 });

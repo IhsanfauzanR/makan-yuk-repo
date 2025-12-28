@@ -1,8 +1,10 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+// aboutUs.js
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
-// =====================
+import { fetchAboutUs } from "../api/user/aboutUsUser.js";
+
+
 // HERO SLIDER
-// =====================
 let currentSlide = 0;
 const slides = document.querySelectorAll(".slide");
 
@@ -21,35 +23,27 @@ if (slides.length > 0) {
   }, 4000);
 }
 
-// =====================
-// LOAD ABOUT US DATA
-// =====================
+
+// LOAD ABOUT US DATA 
 async function loadAboutUs() {
   try {
-    const res = await fetch(`${API_BASE_URL}/informasi`);
-    const json = await res.json();
+    const data = await fetchAboutUs();
 
-    if (!res.ok) {
-      throw new Error(json.error || "Gagal memuat informasi");
-    }
-
-    const data = json.data;
-
-    // === LOGO (gambar kiri / latar belakang section)
+    // LOGO
     const logoImg = document.getElementById("aboutLogoImg");
     if (logoImg && data.logo) {
-      logoImg.src = `${API_BASE_URL}${data.logo}`;
+      logoImg.src = `${BASE_URL}${data.logo}`;
       logoImg.alt = "Logo MakanYuk";
     }
 
-    // === FAVICON (gambar di section visi & misi)
+    // FAV ICON
     const favIconImg = document.getElementById("aboutFavIconImg");
     if (favIconImg && data.fav_icon) {
-      favIconImg.src = `${API_BASE_URL}${data.fav_icon}`;
+      favIconImg.src = `${BASE_URL}${data.fav_icon}`;
       favIconImg.alt = "Ikon MakanYuk";
     }
 
-    // === JAM OPERASIONAL
+    // JAM OPERASIONAL
     const jamEl = document.getElementById("aboutJam");
     if (jamEl) {
       jamEl.textContent = data.jam_buka
@@ -57,19 +51,19 @@ async function loadAboutUs() {
         : "Jam operasional belum tersedia";
     }
 
-    // === VISI
+    // VISI
     const visiEl = document.getElementById("aboutVisi");
     if (visiEl) {
       visiEl.textContent = data.visi || "-";
     }
 
-    // === LATAR BELAKANG
+    // LATAR BELAKANG
     const latarEl = document.getElementById("aboutLatar");
     if (latarEl) {
       latarEl.textContent = data.latar_belakang || "-";
     }
 
-    // === MISI (support multiline dari DB)
+    // MISI
     const misiEl = document.getElementById("aboutMisi");
     if (misiEl) {
       misiEl.textContent = data.misi || "-";
@@ -79,9 +73,8 @@ async function loadAboutUs() {
     console.error("Gagal memuat About Us:", err);
   }
 }
+
 console.log("USER ABOUT US JS LOADED");
 
-// =====================
 // INIT
-// =====================
 document.addEventListener("DOMContentLoaded", loadAboutUs);

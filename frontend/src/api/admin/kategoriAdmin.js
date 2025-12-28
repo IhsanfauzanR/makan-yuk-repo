@@ -1,5 +1,5 @@
 // src/api/kategori.js
-const BASE_URL = "http://localhost:5000/admin/kategori";
+const BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/admin/kategori`;
 
 function getToken() {
   return localStorage.getItem("adminToken");
