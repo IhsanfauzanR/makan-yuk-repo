@@ -7,16 +7,17 @@ export default class AdminController {
   constructor() {
     this.adminService = new AdminService();
 
-    this.getAllBannerIklan = this.getAllBannerIklan.bind(this);
-    this.getByIdBannerIklan = this.getByIdBannerIklan.bind(this);
-    this.createBannerIklan = this.createBannerIklan.bind(this);
-    this.deleteBannerIklan = this.deleteBannerIklan.bind(this);
-    this.loginBannerIklan = this.loginBannerIklan.bind(this);
+    this.getAllAdmin = this.getAllAdmin.bind(this);
+    this.getByIdAdmin = this.getByIdAdmin.bind(this);
+    this.createAdmin = this.createAdmin.bind(this);
+    this.updateAdmin = this.updateAdmin.bind(this);
+    this.deleteAdmin = this.deleteAdmin.bind(this);
+    this.loginAdmin= this.loginAdmin.bind(this);
   }
 
-  async getAllBannerIklan(req, res) {
+  async getAllAdmin(req, res) {
     try {
-      const admin = await this.adminService.getAllBannerIklan();
+      const admin = await this.adminService.getAllAdmin();
       res.status(200).json({
         success: true,
         code: 200,
@@ -32,10 +33,10 @@ export default class AdminController {
     }
   }
 
-  async getByIdBannerIklan(req, res) {
+  async getByIdAdmin(req, res) {
     try {
       const adminId = parseInt(req.params.adminId);
-      const admin = await this.adminService.getByIdBannerIklan(adminId);
+      const admin = await this.adminService.getByIdAdmin(adminId);
 
       res.status(200).json({
         success: true,
@@ -52,9 +53,9 @@ export default class AdminController {
     }
   }
 
-  async createBannerIklan(req, res) {
+  async createAdmin(req, res) {
     try {
-      const admin = await this.adminService.createBannerIklan(req.body);
+      const admin = await this.adminService.createAdmin(req.body);
 
       res.status(201).json({
         success: true,
@@ -71,10 +72,31 @@ export default class AdminController {
     }
   }
 
-  async deleteBannerIklan(req, res) {
+  async updateAdmin(req, res) {
+  try {
+    const adminId = parseInt(req.params.adminId);
+    const admin = await this.adminService.updateAdmin(adminId, req.body);
+
+    res.status(200).json({
+      success: true,
+      code: 200,
+      message: "Profil admin berhasil diperbarui",
+      data: admin,
+    });
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      code: 400,
+      error: error.message,
+    });
+  }
+}
+
+
+  async deleteAdmin(req, res) {
     try {
       const adminId = parseInt(req.params.adminId);
-      await this.adminService.deleteByIdBannerIklan(adminId);
+      await this.adminService.deleteByIdAdmin(adminId);
 
       res.status(200).json({
         success: true,
@@ -90,9 +112,9 @@ export default class AdminController {
     }
   }
 
-  async loginBannerIklan(req, res) {
+  async loginAdmin(req, res) {
     try {
-      const result = await this.adminService.loginBannerIklan(req.body);
+      const result = await this.adminService.loginAdmin(req.body);
 
       res.status(200).json({
         success: true,

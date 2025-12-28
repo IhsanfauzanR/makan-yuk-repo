@@ -10,19 +10,19 @@ export default class AdminService {
     this.adminRepository = new AdminRepository();
   }
 
-  async getAllBannerIklan() {
-    return this.adminRepository.findAllBannerIklan();
+  async getAllAdmin() {
+    return this.adminRepository.findAllAdmin();
   }
 
-  async getByIdBannerIklan(adminId) {
-    const admin = await this.adminRepository.findByIdBannerIklan(adminId);
+  async getByIdAdmin(adminId) {
+    const admin = await this.adminRepository.findByIdAdmin(adminId);
     if (!admin) {
       throw new Error("id nya nggak ada bro!");
     }
     return admin;
   }
 
-  async createBannerIklan(adminData) {
+  async createAdmin(adminData) {
     if (!adminData.nama || !adminData.email || !adminData.password) {
       throw new Error("Data yang dimasukkan tidak lengkap!");
     }
@@ -31,7 +31,7 @@ export default class AdminService {
       throw new Error("password minimal 4 karakter brow!");
     }
 
-    const existing = await this.adminRepository.findByEmailBannerIklan(adminData.email);
+    const existing = await this.adminRepository.findByEmailAdmin(adminData.email);
     if (existing) {
       throw new Error("Email sudah digunakan!");
     }
@@ -41,23 +41,44 @@ export default class AdminService {
       10
     );
 
-    return this.adminRepository.createBannerIklan({
+    return this.adminRepository.createAdmin({
       ...adminData,
       password: hashedPassword,
     });
   }
 
-  async deleteByIdBannerIklan(adminId) {
-    await this.getByIdBannerIklan(adminId);
-    return this.adminRepository.deleteByIdBannerIklan(adminId);
+  async updateAdmin(adminId, payload) {
+  const data = {};
+
+  if (payload.nama) data.nama = payload.nama;
+  if (payload.email) data.email = payload.email;
+
+  if (payload.newPassword) {
+    if (payload.newPassword.length < 4) {
+      throw new Error("Password minimal 4 karakter");
+    }
+
+    data.password = await bcrypt.hash(
+      String(payload.newPassword),
+      10
+    );
   }
 
-  async loginBannerIklan({ email, password }) {
+  return this.adminRepository.updateByIdAdmin(adminId, data);
+}
+
+
+  async deleteByIdAdmin(adminId) {
+    await this.getByIdAdmin(adminId);
+    return this.adminRepository.deleteByIdAdmin(adminId);
+  }
+
+  async loginAdmin({ email, password }) {
     if (!email || !password) {
       throw new Error("Email dan password wajib diisi");
     }
 
-    const admin = await this.adminRepository.findByEmailBannerIklan(email);
+    const admin = await this.adminRepository.findByEmailAdmin(email);
     if (!admin) {
       throw new Error("Email atau password salah");
     }

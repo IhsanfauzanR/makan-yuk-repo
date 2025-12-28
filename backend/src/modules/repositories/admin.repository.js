@@ -4,23 +4,23 @@
 import prisma from "../../db/index.js";
 
 export default class AdminRepository {
-  async findAllBannerIklan() {
+  async findAllAdmin() {
     return prisma.admin.findMany();
   }
 
-  async findByIdBannerIklan(adminId) {
+  async findByIdAdmin(adminId) {
     return prisma.admin.findUnique({
       where: { id: adminId },
     });
   }
 
-  async findByEmailBannerIklan(email) {
+  async findByEmailAdmin(email) {
     return prisma.admin.findFirst({
       where: { email },
     });
   }
 
-  async createBannerIklan(adminData) {
+  async createAdmin(adminData) {
     return prisma.admin.create({
       data: {
         nama: adminData.nama,
@@ -30,18 +30,15 @@ export default class AdminRepository {
     });
   }
 
-  async updateByIdBannerIklan(adminId, adminData) {
+  async updateByIdAdmin(adminId, adminData) {
     return prisma.admin.update({
       where: { id: adminId },
-      data: {
-        nama: adminData.nama,
-        email: adminData.email,
-        password: adminData.password,
-      },
+     data: adminData, // ⬅️ JANGAN DIPAKSA FIELD
     });
   }
 
-  async deleteByIdBannerIklan(adminId) {
+
+  async deleteByIdAdmin(adminId) {
     return prisma.admin.delete({
       where: { id: adminId },
     });
