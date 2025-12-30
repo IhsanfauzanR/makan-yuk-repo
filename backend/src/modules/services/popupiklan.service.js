@@ -53,6 +53,15 @@ class PopupIklanService {
         await popupRepo.delete(id);
         return { status: true };
     }
+
+    async toggleAktif(id, isAktif) {
+        // validasi sederhana
+        if (typeof isAktif !== "boolean") {
+            throw new Error("isAktif harus boolean");
+        }
+
+        return popupRepo.toggleAktif(id, isAktif);
+    }
 }
 
 export default new PopupIklanService();

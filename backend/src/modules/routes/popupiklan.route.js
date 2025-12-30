@@ -8,5 +8,7 @@ router.get("/:id", popupController.getDetail);
 router.post("/", popupController.create);
 router.put("/:id", popupController.update);
 router.delete("/:id", popupController.delete);
+router.patch("/:id/toggle", popupController.toggleAktif);
+
 
 export default router;

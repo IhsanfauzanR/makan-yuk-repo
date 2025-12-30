@@ -30,6 +30,22 @@ class PopupIklanRepository {
             where: { id },
         });
     }
+
+    async toggleAktif(id, isAktif) {
+        const popup = await prisma.popup_iklan.findUnique({
+            where: { id: Number(id) }
+        });
+
+        if (!popup) {
+            throw new Error("Popup tidak ditemukan");
+        }
+
+        return prisma.popup_iklan.update({
+            where: { id: Number(id) },
+            data: { isAktif }
+        });
+    }
+
 }
 
 export default new PopupIklanRepository();

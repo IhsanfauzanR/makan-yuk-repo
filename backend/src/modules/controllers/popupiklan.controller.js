@@ -35,6 +35,26 @@ class PopupIklanController {
         if (!result.status) return res.status(404).json(result);
         res.json({ status: true, message: "Popup berhasil dihapus" });
     }
+
+    async toggleAktif(req, res) {
+        const { id } = req.params;
+        const { isAktif } = req.body;
+
+        try {
+            const popup = await popupService.toggleAktif(id, isAktif);
+
+            res.json({
+                status: true,
+                data: popup
+            });
+        } catch (err) {
+            res.status(500).json({
+                status: false,
+                message: err.message || "Gagal update status popup"
+            });
+        }
+    }
+
 }
 
 export default new PopupIklanController();
