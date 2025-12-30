@@ -33,7 +33,7 @@ export default class AdminRepository {
   async updateByIdAdmin(adminId, adminData) {
     return prisma.admin.update({
       where: { id: adminId },
-     data: adminData, // ⬅️ JANGAN DIPAKSA FIELD
+     data: adminData, 
     });
   }
 
