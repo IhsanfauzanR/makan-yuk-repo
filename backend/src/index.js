@@ -14,6 +14,7 @@ import menuAdminRoute from "./modules/routes/menu.route.js";
 import menuUserRoute from "./modules/routes/public-menu.route.js";
 import mediaAdminRoute from "./modules/routes/media.route.js";
 import mediaUserRoute from "./modules/routes/media.user.route.js";
+import voucherRouter from "./modules/routes/voucher.route.js"
 
 dotenv.config();
 
@@ -36,6 +37,8 @@ app.use("/admin/media", mediaAdminRoute);
 app.use("/admin/banner", bannerRouter);
 //ADMIN INFORMASI
 app.use("/admin/informasi", informasiRouter);
+//ADMIN VOUCHER
+app.use("/voucher", voucherRouter);
 
 // Auth Admin
 app.use("/admin", adminRouter);
