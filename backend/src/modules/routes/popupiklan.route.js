@@ -2,7 +2,7 @@
 
 import express from "express";
 import PopupIklanController from "../controllers/popupiklan.controller.js";
-import uploadPopupIklan from "../../middleware/uploadPopupIklan.middleware.js";
+import uploadPopupIklan from "../../../middleware/uploadPopupIklan.middleware.js";
 import authAdmin from "../../middleware/authAdmin.middleware.js";
 
 const router = express.Router();
