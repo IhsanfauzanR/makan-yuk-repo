@@ -15,6 +15,8 @@ import menuUserRoute from "./modules/routes/public-menu.route.js";
 import mediaAdminRoute from "./modules/routes/media.route.js";
 import mediaUserRoute from "./modules/routes/media.user.route.js";
 import voucherRouter from "./modules/routes/voucher.route.js"
+import popupIklanRouter from "./modules/routes/popupiklan.route.js";
+import publicPopupIklanRouter from "./modules/routes/public-popupiklan.route.js";
 
 dotenv.config();
 
@@ -39,6 +41,8 @@ app.use("/admin/banner", bannerRouter);
 app.use("/admin/informasi", informasiRouter);
 //ADMIN VOUCHER
 app.use("/voucher", voucherRouter);
+//ADMIN POPUPIKLAN
+app.use("/admin/popupiklan", popupIklanRouter);
 
 // Auth Admin
 app.use("/admin", adminRouter);
@@ -52,6 +56,8 @@ app.use("/banner", publicBannerRouter);
 
 //ROUTE INFORMASI
 app.use("/informasi", publicInformasiRouter);
+// PUBLIC POPUP IKLAN
+app.use("/popupiklan", publicPopupIklanRouter);
 
 app.listen(port, () => {
   console.log(`Server berjalan di http://localhost:${port}`);

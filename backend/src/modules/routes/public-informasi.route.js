@@ -7,6 +7,6 @@ const router = express.Router();
 const informasiController = new InformasiController();
 
 // GET /informasi
-router.get("/", informasiController.getBannerIklan);
+router.get("/", informasiController.getInformasiRestoran);
 
 export default router;

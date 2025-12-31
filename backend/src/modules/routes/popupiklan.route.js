@@ -1,12 +1,40 @@
+// src/modules/routes/popupiklan.route.js
+
 import express from "express";
-import popupController from "../controllers/popupiklan.controller.js";
+import PopupIklanController from "../controllers/popupiklan.controller.js";
+import uploadPopupIklan from "../../middleware/uploadPopupIklan.middleware.js";
+import authAdmin from "../../middleware/authAdmin.middleware.js";
 
 const router = express.Router();
+const popupIklanController = new PopupIklanController();
 
-router.get("/", (req, res) => popupController.getAll(req, res));
-router.get("/:id", (req, res) => popupController.getDetail(req, res));
-router.post("/", (req, res) => popupController.create(req, res));
-router.put("/:id", (req, res) => popupController.update(req, res));
-router.delete("/:id", (req, res) => popupController.delete(req, res));
+// semua route popup iklan admin wajib login
+router.use(authAdmin);
+
+// GET /admin/popupiklan
+router.get("/", popupIklanController.getAllPopupIklan);
+
+// GET /admin/popupiklan/:popupId
+router.get("/:popupId", popupIklanController.getDetailPopupIklan);
+
+// POST /admin/popupiklan
+router.post(
+  "/",
+  uploadPopupIklan.single("gambar"),
+  popupIklanController.createPopupIklan
+);
+
+// PATCH /admin/popupiklan/:popupId
+router.patch(
+  "/:popupId",
+  uploadPopupIklan.single("gambar"),
+  popupIklanController.updatePopupIklan
+);
+
+// DELETE /admin/popupiklan/:popupId
+router.delete(
+  "/:popupId",
+  popupIklanController.deletePopupIklan
+);
 
 export default router;

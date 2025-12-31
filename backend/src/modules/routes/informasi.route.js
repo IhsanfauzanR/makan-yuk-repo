@@ -12,9 +12,9 @@ const informasiController = new InformasiController();
 router.use(authAdmin);
 
 // GET /admin/informasi
-router.get("/", informasiController.getBannerIklan);
+router.get("/", informasiController.getInformasiRestoran);
 
 // PATCH /admin/informasi
-router.patch("/", uploadInformasi, informasiController.updateBannerIklan);
+router.patch("/", uploadInformasi, informasiController.updateInformasiRestoran);
 
 export default router;

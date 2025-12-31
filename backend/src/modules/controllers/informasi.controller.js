@@ -7,14 +7,14 @@ export default class InformasiController {
   constructor() {
     this.informasiService = new InformasiService();
 
-    this.getBannerIklan = this.getBannerIklan.bind(this);
-    this.updateBannerIklan = this.updateBannerIklan.bind(this);
+    this.getInformasiRestoran = this.getInformasiRestoran.bind(this);
+    this.updateInformasiRestoran = this.updateInformasiRestoran.bind(this);
   }
 
   // GET INFORMASI (ADMIN & PUBLIC)
-  async getBannerIklan(req, res) {
+  async getInformasiRestoran(req, res) {
     try {
-      const data = await this.informasiService.getBannerIklan();
+      const data = await this.informasiService.getInformasiRestoran();
 
       res.status(200).json({
         success: true,
@@ -32,14 +32,14 @@ export default class InformasiController {
   }
 
   // UPDATE INFORMASI (ADMIN)
-  async updateBannerIklan(req, res) {
+  async updateInformasiRestoran(req, res) {
     try {
       const { jam_buka, visi, misi, latar_belakang } = req.body;
 
       const logoFile = req.files?.logo?.[0] || null;
       const favIconFile = req.files?.fav_icon?.[0] || null;
 
-      const updated = await this.informasiService.updateBannerIklan({
+      const updated = await this.informasiService.updateInformasiRestoran({
         jam_buka,
         visi,
         misi,

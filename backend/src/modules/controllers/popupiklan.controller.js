@@ -1,40 +1,82 @@
-import popupService from "../services/popupiklan.service.js";
+// src/modules/controllers/popupiklan.controller.js
 
-class PopupIklanController {
-    async getAll(req, res) {
-        const data = await popupService.getAll();
-        res.json({ status: true, data });
-    }
+import PopupIklanService from "../services/popupiklan.service.js";
 
-    async getDetail(req, res) {
-        const result = await popupService.getDetail(Number(req.params.id));
-        if (!result.status) return res.status(404).json(result);
-        res.json(result);
-    }
+export default class PopupIklanController {
+  constructor() {
+    this.popupIklanService = new PopupIklanService();
 
-    async create(req, res) {
-        try {
-            const result = await popupService.create(req.body);
-            res.status(201).json(result);
-        } catch (err) {
-            res.status(400).json({ status: false, message: err.message });
+    this.getAllPopupIklan = this.getAllPopupIklan.bind(this);
+    this.getDetailPopupIklan = this.getDetailPopupIklan.bind(this);
+    this.getActivePopupIklan = this.getActivePopupIklan.bind(this);
+    this.createPopupIklan = this.createPopupIklan.bind(this);
+    this.updatePopupIklan = this.updatePopupIklan.bind(this);
+    this.deletePopupIklan = this.deletePopupIklan.bind(this);
+  }
+
+  // =========================
+  // GET ALL (ADMIN)
+  // =========================
+  async getAllPopupIklan(req, res) {
+    const result = await this.popupIklanService.getAllPopupIklan();
+    res.status(result.code).json(result);
+  }
+
+  // =========================
+  // GET DETAIL (ADMIN)
+  // =========================
+  async getDetailPopupIklan(req, res) {
+    const result = await this.popupIklanService.getDetailPopupIklan(
+      Number(req.params.popupId)
+    );
+    res.status(result.code).json(result);
+  }
+
+  // =========================
+  // GET ACTIVE (PUBLIC)
+  // =========================
+  async getActivePopupIklan(req, res) {
+    const result = await this.popupIklanService.getActivePopupIklan();
+    res.status(result.code).json(result);
+  }
+
+  // =========================
+  // CREATE
+  // =========================
+  async createPopupIklan(req, res) {
+    const result = await this.popupIklanService.createPopupIklan({
+      ...req.body,
+      file: req.file,
+      adminId: req.adminId,
+    });
+
+    res.status(result.code).json(result);
+  }
+
+  // =========================
+  // UPDATE 
+  // =========================
+    async updatePopupIklan(req, res) {
+    const result = await this.popupIklanService.updatePopupIklan(
+        Number(req.params.popupId),
+        {
+        ...req.body,
+        file: req.file,
+        adminId: req.adminId,
         }
+    );
+
+    res.status(result.code).json(result);
     }
 
-    async update(req, res) {
-        const result = await popupService.update(
-            Number(req.params.id),
-            req.body
-        );
-        if (!result.status) return res.status(404).json(result);
-        res.json(result);
-    }
+  // =========================
+  // DELETE
+  // =========================
+  async deletePopupIklan(req, res) {
+    const result = await this.popupIklanService.deletePopupIklan(
+      Number(req.params.popupId)
+    );
 
-    async delete(req, res) {
-        const result = await popupService.delete(Number(req.params.id));
-        if (!result.status) return res.status(404).json(result);
-        res.json({ status: true, message: "Popup berhasil dihapus" });
-    }
+    res.status(result.code).json(result);
+  }
 }
-
-export default new PopupIklanController();
