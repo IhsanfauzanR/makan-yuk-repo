@@ -210,4 +210,8 @@ saveEditMenu.onclick = async () => {
 
 // INIT
 loadKategori();
+<<<<<<< HEAD
 renderMenu();
+=======
+renderMenu();
+>>>>>>> integrate-fe-be-jihan

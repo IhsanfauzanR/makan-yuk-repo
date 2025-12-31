@@ -8,7 +8,12 @@ import {
 import { requireAdminAuth } from "/src/utils/helpers.js";
 requireAdminAuth();
 
+// Proteksi halaman
+if (!localStorage.getItem("adminToken")) {
+  window.location.href = "/public/admin/login.html";
+}
 
+<<<<<<< HEAD
 
 // ========================
 // LOAD DATA ADMIN
@@ -32,6 +37,30 @@ async function loadProfile() {
 
 loadProfile();
 
+=======
+// ========================
+// LOAD DATA ADMIN
+// ========================
+let adminData = null;
+
+async function loadProfile() {
+  try {
+    adminData = await fetchAdminProfile();
+
+    document.getElementById("profileName").textContent = adminData.nama;
+    document.getElementById("profileEmail").textContent = adminData.email;
+    document.getElementById("fullName").value = adminData.nama;
+    document.getElementById("email").value = adminData.email;
+    document.getElementById("adminId").textContent = adminData.id;
+  } catch (err) {
+    alert("Gagal memuat data admin!");
+    console.error(err);
+  }
+}
+
+loadProfile();
+
+>>>>>>> integrate-fe-be-jihan
 // ========================
 // UPDATE PROFIL
 // ========================

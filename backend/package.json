@@ -20,6 +20,11 @@
     "prisma": "^6.19.1"
   },
   "devDependencies": {
+<<<<<<< HEAD
     "nodemon": "^3.1.11"
+=======
+    "nodemon": "^3.1.11",
+    "prisma": "^6.19.0"
+>>>>>>> integrate-fe-be-jihan
   }
 }
