@@ -1,7 +1,26 @@
+import {
+  fetchVouchersApi,
+  createVoucherApi,
+  deleteVoucherApi
+} from "../api/admin/voucherAdmin.js";
+
+
 // ===============================
 // CONFIG
 // ===============================
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
+// DROPDOWN PROFIL
+const avatar = document.getElementById("adminAvatar");
+const dropdown = document.getElementById("profileDropdown");
+
+let dropdownTimer;
+avatar.addEventListener("mouseenter", () => {
+  dropdownTimer = setTimeout(() => dropdown.classList.remove("hidden"), 200);
+});
+avatar.addEventListener("mouseleave", () => clearTimeout(dropdownTimer));
+dropdown.addEventListener("mouseenter", () => clearTimeout(dropdownTimer));
+dropdown.addEventListener("mouseleave", () => dropdown.classList.add("hidden"));
 
 // ===============================
 // TAB SWITCH
@@ -32,18 +51,16 @@ tabButtons.forEach(btn => {
 // ===============================
 async function loadVouchers() {
   try {
-    const res = await fetch(`${BASE_URL}/voucher`);
-    const json = await res.json();
-
-    if (!json.status) return;
+    const data = await fetchVouchersApi();
 
     tabContents.forEach(t => (t.innerHTML = ""));
-
-    json.data.forEach(v => renderVoucher(v));
+    data.forEach(v => renderVoucher(v));
   } catch (err) {
     console.error("Gagal load voucher:", err);
+    alert(err.message);
   }
 }
+
 
 // ===============================
 // FORMAT DATE
@@ -130,21 +147,14 @@ document.addEventListener("click", async e => {
     if (!confirm("Yakin ingin menghapus voucher ini?")) return;
 
     try {
-      const res = await fetch(`${BASE_URL}/voucher/${id}`, {
-        method: "DELETE",
-      });
-
-      const json = await res.json();
-
-      if (json.status) {
-        loadVouchers();
-      } else {
-        alert("Gagal menghapus voucher");
-      }
+      await deleteVoucherApi(id);
+      loadVouchers();
     } catch (err) {
       console.error("Delete error:", err);
+      alert(err.message);
     }
-  }
+
+      }
 });
 
 // ===============================
@@ -163,7 +173,7 @@ cancelAdd.addEventListener("click", () =>
 );
 
 // ===============================
-// CREATE VOUCHER (POST)
+// CREATE VOUCHER (POST) 
 // ===============================
 saveAdd.addEventListener("click", async () => {
   const deskripsi = document.getElementById("newName").value;
@@ -185,28 +195,22 @@ saveAdd.addEventListener("click", async () => {
   if (image) fd.append("image", image);
 
   try {
-    const res = await fetch(`${BASE_URL}/voucher`, {
-      method: "POST",
-      body: fd,
-    });
+    await createVoucherApi(fd);
 
-    const json = await res.json();
+    modalAdd.classList.add("hidden");
+    loadVouchers();
 
-    if (json.status) {
-      modalAdd.classList.add("hidden");
-      loadVouchers();
+    document.getElementById("newName").value = "";
+    document.getElementById("newPromo").value = "";
+    document.getElementById("newStart").value = "";
+    document.getElementById("newEnd").value = "";
+    document.getElementById("newImage").value = "";
 
-      document.getElementById("newName").value = "";
-      document.getElementById("newPromo").value = "";
-      document.getElementById("newStart").value = "";
-      document.getElementById("newEnd").value = "";
-      document.getElementById("newImage").value = "";
-    } else {
-      alert("Gagal menyimpan voucher");
-    }
   } catch (err) {
     console.error("Error create voucher:", err);
+    alert(err.message);
   }
+
 });
 
 // ===============================

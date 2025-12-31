@@ -14,18 +14,18 @@ export default class InformasiService {
     return normalized.startsWith("/") ? normalized : `/${normalized}`;
   }
 
-  async getBannerIklan() {
-    let info = await this.informasiRepository.findFirstBannerIklan();
+  async getInformasiRestoran() {
+    let info = await this.informasiRepository.findFirstInformasiRestoran();
 
     // single-row pattern
     if (!info) {
-      info = await this.informasiRepository.createDefaultBannerIklan();
+      info = await this.informasiRepository.createDefaultInformasiRestoran();
     }
 
     return info;
   }
 
-  async updateBannerIklan(payload) {
+  async updateInformasiRestoran(payload) {
     const {
       jam_buka,
       visi,
@@ -40,9 +40,9 @@ export default class InformasiService {
     if (!visi) throw new Error("Visi wajib diisi");
     if (!adminId) throw new Error("Admin tidak valid");
 
-    let info = await this.informasiRepository.findFirstBannerIklan();
+    let info = await this.informasiRepository.findFirstInformasiRestoran();
     if (!info) {
-      info = await this.informasiRepository.createDefaultBannerIklan();
+      info = await this.informasiRepository.createDefaultInformasiRestoran();
     }
 
     const dataToUpdate = {
@@ -59,6 +59,6 @@ export default class InformasiService {
       admin_id: adminId,
     };
 
-    return this.informasiRepository.updateByIdBannerIklan(info.id, dataToUpdate);
+    return this.informasiRepository.updateByIdInformasiRestoran(info.id, dataToUpdate);
   }
 }

@@ -4,11 +4,11 @@
 import prisma from "../../db/index.js";
 
 export default class InformasiRepository {
-  async findFirstBannerIklan() {
+  async findFirstInformasiRestoran() {
     return prisma.informasi_restoran.findFirst();
   }
 
-  async createDefaultBannerIklan() {
+  async createDefaultInformasiRestoran() {
     return prisma.informasi_restoran.create({
       data: {
         logo: null,
@@ -16,13 +16,13 @@ export default class InformasiRepository {
         jam_buka: "",
         visi: "",
         misi: "",
-        latar_belakang: null,
+        latar_belakang: "",
         admin_id: null,
       },
     });
   }
 
-  async updateByIdBannerIklan(id, data) {
+  async updateByIdInformasiRestoran(id, data) {
     return prisma.informasi_restoran.update({
       where: { id },
       data,

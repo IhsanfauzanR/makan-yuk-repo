@@ -1,3 +1,11 @@
+import {
+  fetchPopupIklanApi,
+  createPopupIklanApi,
+  updatePopupIklanApi,
+  deletePopupIklanApi
+} from "../api/admin/popupIklanAdmin.js";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+
 // PROFILE DROPDOWN
 const adminAvatar = document.getElementById("adminAvatar");
 const profileDropdown = document.getElementById("profileDropdown");
@@ -69,84 +77,113 @@ document.addEventListener("click", (e) => {
   });
 })();
 
-
-// POPUP DATA SYSTEM
+// ===============================
+// POPUP IKLAN SYSTEM
+// ===============================
 const popupList = document.getElementById("popupList");
 
-
-// ➤ LOAD DATA dari localStorage atau pakai default
-let popupData =
-  JSON.parse(localStorage.getItem("popupList")) || [
-    {
-      title: "Summer Special",
-      desc: "Grilled Chicken Promo",
-      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBcFY492Z3-NZrVPMx4ykiT5XYcO6cRo71cObZ53d4N4j3sSkxI2H7qRmb6ms2kFVaAR7aJO0hba5VscBJpdn07Hf9yHHmOJAvS5MFgZA7QndT0L3mHnPQhiwb9Cc73qZZshYlRUAUL3Z5EShv3S4aMYjDZdP49u0HHCNUcClzDJB3h42jfxqluSkRMXXpG22licHRYYVzWS8l5PJl2kltKFfZbiPzDSkgNZwzsVb5ZHT8bAHTwEuhURUUcELrXV0KQVPAffsen6hI",
-      active: true
-    },
-    {
-      title: "Healthy Bowls",
-      desc: "New Salad Menu",
-      img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtoDdd1BnOyNhmEAnXGDvz7UavoP2D7GbFFvTuPIc-RSauxFX95hAtqSvswYYH7oIVccz_yC8SLlxJyzJHO_66o_QlfMOYTgCShsu4R35NTLDWAn4Sp7AdOOuEPc_jldSsvPhtyTK-66cTc5JUhcYVo2Hy_S5s59aBlhUx6oWyh4DQJbtH8e-zbdHp1lErw-oifmx2sw_ckCmtcJ-OxBKYGfiy6QUCN6k_ku17sDpcfVCj-JWcThx8or7k_OFOpkXkX6w6KtBgJSs",
-      active: false
-    }
-  ];
-
-
-// ➤ SIMPAN DATA
-function savePopupData() {
-  localStorage.setItem("popupList", JSON.stringify(popupData));
+// LOAD POPUP IKLAN
+async function loadPopupIklan() {
+  try {
+    const data = await fetchPopupIklanApi();
+    renderPopupIklan(data);
+  } catch (err) {
+    console.error(err);
+    alert("Gagal memuat popup iklan");
+  }
 }
 
-
-// RENDER POPUP LIST
-function renderPopups() {
+let editingPopupId = null;
+// RENDER POPUP
+function renderPopupIklan(popups) {
   popupList.innerHTML = "";
 
-  popupData.forEach((popup, index) => {
+  popups.forEach((popup) => {
     const item = document.createElement("div");
-    item.className = "flex items-center p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg";
+    item.className =
+      "flex items-center p-3 bg-gray-50 dark:bg-gray-800/50 rounded-lg";
+    item.dataset.id = popup.id;
+
+    const imageUrl = `${API_BASE_URL}${popup.gambar}`;
 
     item.innerHTML = `
-      <img class="w-16 h-16 object-cover rounded-md mr-4" src="${popup.img}" />
+      <img class="w-16 h-16 object-cover rounded-md mr-4" src="${imageUrl}" />
+
       <div class="flex-grow">
-        <p class="font-semibold">${popup.title}</p>
-        <p class="text-sm text-gray-500">${popup.desc}</p>
+        <p class="font-semibold">${popup.judul}</p>
+        <p class="text-sm text-gray-500">${popup.deskripsi ?? "-"}</p>
       </div>
 
       <label class="relative inline-flex items-center cursor-pointer mr-4">
-        <input 
-          type="checkbox" 
+        <input
+          type="checkbox"
           class="toggle-active sr-only peer"
-          data-index="${index}"
-          ${popup.active ? "checked" : ""}>
-        
+          ${popup.isAktif ? "checked" : ""}
+        />
         <div class="w-11 h-6 bg-gray-300 rounded-full transition
                     peer-checked:bg-primary
-                    after:content-[''] 
-                    after:absolute after:top-[2px] after:left-[2px] 
-                    after:bg-white after:border-gray-300 after:border 
+                    after:content-['']
+                    after:absolute after:top-[2px] after:left-[2px]
+                    after:bg-white after:border-gray-300 after:border
                     after:rounded-full after:h-5 after:w-5 after:transition-all
                     peer-checked:after:translate-x-full">
         </div>
       </label>
 
-      <button class="btn-edit p-2 text-gray-600 hover:bg-gray-200 rounded-full" data-index="${index}">
+      <button class="btn-edit p-2 text-gray-600 hover:bg-gray-200 rounded-full mr-2">
         <span class="material-symbols-outlined">edit</span>
       </button>
-
-      <button class="btn-delete p-2 text-red-500 hover:bg-red-100 rounded-full" data-index="${index}">
+      <button class="btn-delete p-2 text-red-500 hover:bg-red-100 rounded-full">
         <span class="material-symbols-outlined">delete</span>
       </button>
     `;
+
+    // TOGGLE AKTIF
+    const toggle = item.querySelector(".toggle-active");
+    toggle.addEventListener("change", async () => {
+      try {
+        await updatePopupIklanApi(popup.id, { isAktif: toggle.checked });
+        await loadPopupIklan(); // refresh
+      } catch (err) {
+        console.error(err);
+        alert(err.message);
+        toggle.checked = !toggle.checked;
+      }
+    });
+
+    // EDIT POPUP
+    item.querySelector(".btn-edit").addEventListener("click", () => {
+      editingPopupId = popup.id;
+
+      addTitle.value = popup.judul;
+      addDesc.value = popup.deskripsi ?? "";
+
+      // gambar tidak boleh diedit
+      addImageFile.value = "";
+
+      addModal.classList.remove("hidden");
+    });
+
+    // DELETE POPUP
+    item.querySelector(".btn-delete").addEventListener("click", async () => {
+      if (!confirm("Hapus popup ini?")) return;
+
+      try {
+        await deletePopupIklanApi(popup.id);
+        item.remove();
+      } catch (err) {
+        console.error(err);
+        alert(err.message);
+      }
+    });
 
     popupList.appendChild(item);
   });
 }
 
-renderPopups();
-
-
-// TAMBAH POPUP
+// ===============================
+// TAMBAH POPUP IKLAN
+// ===============================
 const addModal = document.getElementById("addPopupModal");
 const addTitle = document.getElementById("addTitle");
 const addDesc = document.getElementById("addDesc");
@@ -157,91 +194,69 @@ document.getElementById("tambahPopUpIklan").onclick = () => {
 };
 
 document.getElementById("addCancel").onclick = () => {
+  editingPopupId = null;
   addModal.classList.add("hidden");
 };
 
 document.getElementById("addSave").onclick = async () => {
-  if (!addTitle.value || !addDesc.value || addImageFile.files.length === 0)
-    return alert("Semua field wajib diisi!");
-
-  const file = addImageFile.files[0];
-  const base64 = await convertFileToBase64(file);
-
-  popupData.push({
-    title: addTitle.value,
-    desc: addDesc.value,
-    img: base64,
-    active: false
-  });
-
-  savePopupData();
-  renderPopups();
-  addModal.classList.add("hidden");
-
-  addTitle.value = "";
-  addDesc.value = "";
-  addImageFile.value = "";
-};
-
-
-// HAPUS & TOGGLE
-popupList.addEventListener("change", (e) => {
-  if (e.target.classList.contains("toggle-active")) {
-    const index = e.target.dataset.index;
-    popupData[index].active = e.target.checked;
-    savePopupData();
+  if (!addTitle.value) {
+    alert("Judul wajib diisi");
+    return;
   }
-});
 
-popupList.addEventListener("click", (e) => {
-  if (e.target.closest(".btn-delete")) {
-    const i = e.target.closest(".btn-delete").dataset.index;
-    if (confirm("Hapus popup ini?")) {
-      popupData.splice(i, 1);
-      savePopupData();
-      renderPopups();
+  try {
+    // ===============================
+    // MODE EDIT
+    // ===============================
+    if (editingPopupId) {
+      const formData = new FormData();
+      formData.append("judul", addTitle.value);
+      formData.append("deskripsi", addDesc.value);
+
+      // JIKA ADMIN UPLOAD GAMBAR BARU
+      if (addImageFile.files.length) {
+        formData.append("gambar", addImageFile.files[0]);
+      }
+
+      await updatePopupIklanApi(editingPopupId, formData);
+
+    // ===============================
+    // MODE TAMBAH
+    // ===============================
+    } else {
+      if (!addImageFile.files.length) {
+        alert("Gambar wajib diisi");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("judul", addTitle.value);
+      formData.append("deskripsi", addDesc.value);
+      formData.append("gambar", addImageFile.files[0]);
+      formData.append("isAktif", false);
+
+      await createPopupIklanApi(formData);
     }
+
+    // ===============================
+    // RESET STATE
+    // ===============================
+    editingPopupId = null;
+    addModal.classList.add("hidden");
+    addTitle.value = "";
+    addDesc.value = "";
+    addImageFile.value = "";
+
+    loadPopupIklan();
+
+  } catch (err) {
+    console.error(err);
+    alert(err.message);
   }
-});
-
-
-// EDIT POPUP
-const editModal = document.getElementById("editPopupModal");
-const modalTitle = document.getElementById("modalTitle");
-const modalDesc = document.getElementById("modalDesc");
-
-let editingIndex = null;
-
-popupList.addEventListener("click", (e) => {
-  if (e.target.closest(".btn-edit")) {
-    editingIndex = e.target.closest(".btn-edit").dataset.index;
-
-    modalTitle.value = popupData[editingIndex].title;
-    modalDesc.value = popupData[editingIndex].desc;
-
-    editModal.classList.remove("hidden");
-  }
-});
-
-document.getElementById("modalCancel").onclick = () =>
-  editModal.classList.add("hidden");
-
-document.getElementById("modalSave").onclick = () => {
-  popupData[editingIndex].title = modalTitle.value;
-  popupData[editingIndex].desc = modalDesc.value;
-
-  savePopupData();
-  renderPopups();
-  editModal.classList.add("hidden");
 };
 
 
-// FILE TO BASE64
-function convertFileToBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
+
+document.addEventListener("DOMContentLoaded", () => {
+  loadPopupIklan();
+});
