@@ -1,6 +1,11 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 // src/admin/login.js
 import { loginAdmin } from "../api/login.js";
+=======
+// src/admin/login.js
+import { loginAdmin } from "../api/admin/loginAdmin.js";
+>>>>>>> adjustment
 
 document
   .getElementById("loginBtn")
@@ -29,6 +34,7 @@ document
       alert(err.message);
     }
   });
+<<<<<<< HEAD
 =======
 document.getElementById("loginBtn").addEventListener("click", async function (e) {
     e.preventDefault(); // ⬅️ WAJIB
@@ -70,3 +76,5 @@ document.getElementById("loginBtn").addEventListener("click", async function (e)
     }
 });
 >>>>>>> integrate-fe-be-jihan
+=======
+>>>>>>> adjustment

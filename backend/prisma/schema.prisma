@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "mysql"
-  url      = "mysql://root@localhost:3306/makan_ey"
+  url      = env("DATABASE_URL")
 }
 
 
@@ -95,11 +95,12 @@ model menu {
 model popup_iklan {
   id         Int       @id @default(autoincrement())
   judul      String
+  deskripsi  String?   @db.Text
   gambar     String
-  isAktif    Boolean?   @default(false)
+  isAktif    Boolean?  @default(false)
   admin_id   Int?
-  created_at DateTime   @default(now())
-  updated_at DateTime   @updatedAt
+  created_at DateTime  @default(now())
+  updated_at DateTime  @updatedAt
 
   admin admin? @relation(fields: [admin_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
 }
@@ -116,17 +117,20 @@ model qrcode {
 }
 
 model voucher {
-  id         Int      @id @default(autoincrement())
-  kode       String   @unique
-  deskripsi  String?
+  id              Int      @id @default(autoincrement())
+  kode            String   @unique
+  deskripsi       String?
+  diskon          Int
   tanggal_mulai   DateTime
   tanggal_selesai DateTime
   admin_id        Int?
+  image           String?     
   created_at      DateTime @default(now())
   updated_at      DateTime @updatedAt
 
   admin admin? @relation(fields: [admin_id], references: [id], onDelete: SetNull, onUpdate: Cascade)
 }
+
 
 // ENUM
 enum MediaTipe {

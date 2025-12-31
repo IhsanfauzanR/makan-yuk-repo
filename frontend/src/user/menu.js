@@ -1,7 +1,6 @@
-import {
-  fetchKategori,
-  fetchAllMenu
-} from "../api/user.js";
+import { fetchKategori, fetchAllMenu } from "../api/user/menuUser.js";
+
+const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const tabs = document.getElementById("tabs");
 const content = document.getElementById("menuContent");
@@ -9,15 +8,19 @@ const content = document.getElementById("menuContent");
 //menu
 function createMenuCard(menu) {
   const imageUrl = menu.media?.length
-    ? `http://localhost:5000${menu.media[0].url}`
+    ? `${BASE_URL}${menu.media[0].url}`
     : "/assets/default-menu.png";
 
   return `
     <div class="menu-item bg-white dark:bg-black/20 rounded-xl shadow-md overflow-hidden relative">
-      ${menu.is_terfavorit ? `
+      ${
+        menu.is_terfavorit
+          ? `
         <div class="absolute top-3 right-3 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
           Favorite
-        </div>` : ""}
+        </div>`
+          : ""
+      }
       <img src="${imageUrl}" class="w-full aspect-[4/3] object-cover">
       <div class="p-4">
         <p class="menu-title text-lg font-semibold">${menu.nama_menu}</p>
@@ -36,11 +39,11 @@ function createMenuCard(menu) {
 function showTab(tabId) {
   const id = String(tabId);
 
-  document.querySelectorAll(".tab-btn").forEach(btn => {
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
     btn.dataset.active = btn.dataset.id === id;
   });
 
-  document.querySelectorAll(".tab-panel").forEach(panel => {
+  document.querySelectorAll(".tab-panel").forEach((panel) => {
     const visible = panel.dataset.id === id;
     panel.classList.toggle("hidden", !visible);
     if (visible) panel.classList.add("animate-fade-in");
@@ -56,7 +59,7 @@ function initSearch() {
     const activePanel = document.querySelector(".tab-panel:not(.hidden)");
     if (!activePanel) return;
 
-    activePanel.querySelectorAll(".menu-item").forEach(item => {
+    activePanel.querySelectorAll(".menu-item").forEach((item) => {
       const title =
         item.querySelector(".menu-title")?.textContent.toLowerCase() || "";
       const desc =
@@ -72,10 +75,7 @@ function initSearch() {
 
 /* ================= INIT ================= */
 async function initMenu() {
-  const [kategori, menu] = await Promise.all([
-    fetchKategori(),
-    fetchAllMenu()
-  ]);
+  const [kategori, menu] = await Promise.all([fetchKategori(), fetchAllMenu()]);
 
   tabs.innerHTML = "";
   content.innerHTML = "";
@@ -96,18 +96,16 @@ async function initMenu() {
     panel.dataset.id = String(kat.id);
 
     const grid = document.createElement("div");
-    grid.className =
-      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6";
+    grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6";
 
     const menuByKategori = menu.filter(
-      m => String(m.kategori_id) === String(kat.id)
+      (m) => String(m.kategori_id) === String(kat.id)
     );
 
     if (!menuByKategori.length) {
-      grid.innerHTML =
-        "<p class='text-subtext-light'>Belum ada menu</p>";
+      grid.innerHTML = "<p class='text-subtext-light'>Belum ada menu</p>";
     } else {
-      menuByKategori.forEach(m => {
+      menuByKategori.forEach((m) => {
         grid.innerHTML += createMenuCard(m);
       });
     }

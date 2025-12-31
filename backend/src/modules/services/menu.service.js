@@ -1,10 +1,14 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 //  src/modules/services/menu.service.js
+=======
+>>>>>>> adjustment
 import MenuRepository from "../repositories/menu.repository.js";
 
 export default class MenuService {
   constructor() {
     this.menuRepository = new MenuRepository();
+<<<<<<< HEAD
 =======
 // src/modules/services/menu.service.js
 import {
@@ -37,16 +41,17 @@ const updateMenuService = async (id, data) => {
     err.code = "NOT_FOUND";
     throw err;
 >>>>>>> integrate-fe-be-jihan
+=======
+>>>>>>> adjustment
   }
 
-  async getAll() {
-    const data = await this.menuRepository.findAll();
+  async getAllMenu(options = {}) {
+    const data = await this.menuRepository.findAllMenu(options);
     return { status: true, code: 200, data };
   }
 
-  async getDetail(id) {
-    const menu = await this.menuRepository.findById(id);
-
+  async getDetailMenu(id) {
+    const menu = await this.menuRepository.findByIdMenu(id);
     if (!menu) {
       return {
         status: false,
@@ -54,18 +59,16 @@ const updateMenuService = async (id, data) => {
         message: "Menu tidak ditemukan",
       };
     }
-
     return { status: true, code: 200, data: menu };
   }
 
-  async create(payload) {
-    const data = await this.menuRepository.create(payload);
+  async createMenu(payload) {
+    const data = await this.menuRepository.createMenu(payload);
     return { status: true, code: 201, data };
   }
 
-  async update(id, payload) {
-    const exist = await this.menuRepository.findById(id);
-
+  async updateMenu(id, payload) {
+    const exist = await this.menuRepository.findByIdMenu(id);
     if (!exist) {
       return {
         status: false,
@@ -74,13 +77,12 @@ const updateMenuService = async (id, data) => {
       };
     }
 
-    const data = await this.menuRepository.update(id, payload);
+    const data = await this.menuRepository.updateMenu(id, payload);
     return { status: true, code: 200, data };
   }
 
-  async delete(id) {
-    const exist = await this.menuRepository.findById(id);
-
+  async deleteMenu(id) {
+    const exist = await this.menuRepository.findByIdMenu(id);
     if (!exist) {
       return {
         status: false,
@@ -89,7 +91,7 @@ const updateMenuService = async (id, data) => {
       };
     }
 
-    await this.menuRepository.delete(id);
+    await this.menuRepository.deleteMenu(id);
     return {
       status: true,
       code: 200,

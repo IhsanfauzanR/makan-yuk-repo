@@ -1,14 +1,14 @@
 // src/api/banner.js
-const BASE_URL = "http://localhost:5000/admin/banner";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const BASE_URL = `${API_BASE_URL}/admin/banner`;
 
 function getToken() {
   return localStorage.getItem("adminToken");
 }
 
-// =====================
-// FETCH ALL
-// =====================
-export async function fetchBanners() {
+
+// FETCH ALL BANNERS
+export async function fetchBannersApi() {
   const res = await fetch(BASE_URL, {
     headers: {
       Authorization: `Bearer ${getToken()}`,
@@ -20,10 +20,9 @@ export async function fetchBanners() {
   return json.data;
 }
 
-// =====================
-// CREATE
-// =====================
-export async function createBanner(formData) {
+
+// CREATE BANNER
+export async function createBannerApi(formData) {
   const res = await fetch(BASE_URL, {
     method: "POST",
     headers: {
@@ -37,10 +36,9 @@ export async function createBanner(formData) {
   return json.data;
 }
 
-// =====================
-// UPDATE STATUS
-// =====================
-export async function updateBannerStatus(id, isAktif) {
+
+// UPDATE BANNER 
+export async function updateBannerStatusApi(id, isAktif) {
   const res = await fetch(`${BASE_URL}/${id}`, {
     method: "PATCH",
     headers: {
@@ -55,10 +53,9 @@ export async function updateBannerStatus(id, isAktif) {
   return json.data;
 }
 
-// =====================
-// DELETE
-// =====================
-export async function deleteBanner(id) {
+
+// DELETE BANNER
+export async function deleteBannerApi(id) {
   const res = await fetch(`${BASE_URL}/${id}`, {
     method: "DELETE",
     headers: {

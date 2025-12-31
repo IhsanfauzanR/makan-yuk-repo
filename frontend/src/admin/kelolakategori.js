@@ -3,8 +3,8 @@ import {
   fetchKategori,
   createKategori,
   updateKategori,
-  deleteKategori
-} from "../api/kategori.js";
+  deleteKategori,
+} from "../api/admin/kategoriAdmin.js";
 
 // DROPDOWN PROFIL
 const avatar = document.getElementById("adminAvatar");
@@ -31,12 +31,11 @@ async function renderKategori() {
   list.innerHTML = "";
 
   if (!data.length) {
-    list.innerHTML =
-      "<p class='text-sm text-gray-500'>Belum ada kategori</p>";
+    list.innerHTML = "<p class='text-sm text-gray-500'>Belum ada kategori</p>";
     return;
   }
 
-  data.forEach(kat => {
+  data.forEach((kat) => {
     const item = document.createElement("div");
     item.className =
       "flex justify-between items-center border border-border-light px-4 py-2 rounded-lg";
@@ -78,7 +77,7 @@ btnTambah.onclick = async () => {
 
 // ACTIONS
 function bindActions() {
-  document.querySelectorAll(".btn-edit").forEach(btn => {
+  document.querySelectorAll(".btn-edit").forEach((btn) => {
     btn.onclick = () => {
       editId = btn.dataset.id;
       input.value = btn.dataset.nama;
@@ -86,7 +85,7 @@ function bindActions() {
     };
   });
 
-  document.querySelectorAll(".btn-delete").forEach(btn => {
+  document.querySelectorAll(".btn-delete").forEach((btn) => {
     btn.onclick = async () => {
       if (!confirm("Yakin hapus kategori ini?")) return;
       await deleteKategori(btn.dataset.id);

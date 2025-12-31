@@ -3,21 +3,23 @@ import {
   updateAdminProfile,
   deleteAdmin,
   getAdminId,
-} from "../api/admin.js";
+} from "../api/admin/profileAdmin.js";
 
 import { requireAdminAuth } from "/src/utils/helpers.js";
 requireAdminAuth();
 
-// Proteksi halaman
-if (!localStorage.getItem("adminToken")) {
-  window.location.href = "/public/admin/login.html";
-}
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 
 // ========================
 // LOAD DATA ADMIN
 // ========================
+=======
+
+
+// LOAD DATA ADMIN
+>>>>>>> adjustment
 let adminData = null;
 
 async function loadProfile() {
@@ -37,6 +39,7 @@ async function loadProfile() {
 
 loadProfile();
 
+<<<<<<< HEAD
 =======
 // ========================
 // LOAD DATA ADMIN
@@ -62,8 +65,9 @@ loadProfile();
 
 >>>>>>> integrate-fe-be-jihan
 // ========================
+=======
+>>>>>>> adjustment
 // UPDATE PROFIL
-// ========================
 document.getElementById("formProfile").addEventListener("submit", async (e) => {
   e.preventDefault();
 
@@ -80,7 +84,7 @@ document.getElementById("formProfile").addEventListener("submit", async (e) => {
 
   try {
     const payload = { nama, email };
-    if (newPass) payload.password = newPass;
+    if (newPass) payload.newPassword = newPass;
 
     await updateAdminProfile(payload);
 
@@ -91,9 +95,7 @@ document.getElementById("formProfile").addEventListener("submit", async (e) => {
   }
 });
 
-// ========================
 // DELETE ADMIN
-// ========================
 document.getElementById("btnDelete").addEventListener("click", async () => {
   if (!confirm("Yakin ingin menghapus akun?")) return;
 

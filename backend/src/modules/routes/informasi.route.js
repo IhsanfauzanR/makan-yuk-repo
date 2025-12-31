@@ -1,20 +1,20 @@
+// src/modules/routes/informasi.route.js
+
 import express from "express";
-import {
-  getInformasiController,
-  updateInformasiController,
-} from "../controllers/informasi.controller.js";
+import InformasiController from "../controllers/informasi.controller.js";
 import authAdmin from "../../middleware/authAdmin.middleware.js";
 import uploadInformasi from "../../middleware/uploadInformasi.middleware.js";
 
 const router = express.Router();
+const informasiController = new InformasiController();
 
-// Semua route admin wajib login
+// semua route admin wajib login
 router.use(authAdmin);
 
 // GET /admin/informasi
-router.get("/", getInformasiController);
+router.get("/", informasiController.getInformasiRestoran);
 
-// PATCH /admin/informasi  (update informasi + file upload)
-router.patch("/", uploadInformasi, updateInformasiController);
+// PATCH /admin/informasi
+router.patch("/", uploadInformasi, informasiController.updateInformasiRestoran);
 
 export default router;

@@ -1,24 +1,18 @@
 // /src/admin/admindashboard.js
-import {
-  fetchMenu,
-  createMenu,
-  updateMenu,
-  deleteMenu
-} from "../api/menu.js";
 
-import { fetchKategori } from "../api/kategori.js";
-
-//   DROPDOWN PROFIL
 const avatar = document.getElementById("adminAvatar");
 const dropdown = document.getElementById("profileDropdown");
 
-let dropdownTimer;
+let timer;
+
 avatar.addEventListener("mouseenter", () => {
-  dropdownTimer = setTimeout(() => dropdown.classList.remove("hidden"), 200);
+  timer = setTimeout(() => dropdown.classList.remove("hidden"), 200);
 });
-avatar.addEventListener("mouseleave", () => clearTimeout(dropdownTimer));
-dropdown.addEventListener("mouseenter", () => clearTimeout(dropdownTimer));
+
+avatar.addEventListener("mouseleave", () => clearTimeout(timer));
+dropdown.addEventListener("mouseenter", () => clearTimeout(timer));
 dropdown.addEventListener("mouseleave", () => dropdown.classList.add("hidden"));
+<<<<<<< HEAD
 
 // ELEMENT
 
@@ -215,3 +209,5 @@ renderMenu();
 =======
 renderMenu();
 >>>>>>> integrate-fe-be-jihan
+=======
+>>>>>>> adjustment

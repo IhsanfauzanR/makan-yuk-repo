@@ -1,9 +1,10 @@
 import express from "express";
-import { getActiveBannerController } from "../controllers/banner.controller.js";
+import BannerController from "../controllers/banner.controller.js";
 
 const router = express.Router();
+const bannerController = new BannerController();
 
 // GET /banner/aktif
-router.get("/aktif", getActiveBannerController);
+router.get("/aktif", bannerController.getActiveBannerIklan);
 
 export default router;

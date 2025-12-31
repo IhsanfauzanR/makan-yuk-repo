@@ -1,13 +1,14 @@
-// Data Access Layer - OOP Version
+// src/modules/repositories/informasi.repository.js
+// Data Access Layer - OOP (Class-based)
 
 import prisma from "../../db/index.js";
 
-class InformasiRepository {
-  async findFirst() {
+export default class InformasiRepository {
+  async findFirstInformasiRestoran() {
     return prisma.informasi_restoran.findFirst();
   }
 
-  async createDefault() {
+  async createDefaultInformasiRestoran() {
     return prisma.informasi_restoran.create({
       data: {
         logo: null,
@@ -15,18 +16,16 @@ class InformasiRepository {
         jam_buka: "",
         visi: "",
         misi: "",
-        latar_belakang: null,
+        latar_belakang: "",
         admin_id: null,
       },
     });
   }
 
-  async updateById(id, data) {
+  async updateByIdInformasiRestoran(id, data) {
     return prisma.informasi_restoran.update({
       where: { id },
       data,
     });
   }
 }
-
-export default new InformasiRepository();

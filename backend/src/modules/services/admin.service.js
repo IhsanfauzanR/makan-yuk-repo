@@ -1,23 +1,28 @@
-// Folder ini khusus buat ngatur bussines logic/validasi
+// src/modules/services/admin.service.js
+// Business Logic Layer 
 
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-import adminRepository from "../repositories/admin.repository.js";
+import AdminRepository from "../repositories/admin.repository.js";
 
-class AdminService {
-  async getAll() {
-    return adminRepository.findAll();
+export default class AdminService {
+  constructor() {
+    this.adminRepository = new AdminRepository();
   }
 
-  async getById(adminId) {
-    const admin = await adminRepository.findById(adminId);
+  async getAllAdmin() {
+    return this.adminRepository.findAllAdmin();
+  }
+
+  async getByIdAdmin(adminId) {
+    const admin = await this.adminRepository.findByIdAdmin(adminId);
     if (!admin) {
       throw new Error("id nya nggak ada bro!");
     }
     return admin;
   }
 
-  async create(adminData) {
+  async createAdmin(adminData) {
     if (!adminData.nama || !adminData.email || !adminData.password) {
       throw new Error("Data yang dimasukkan tidak lengkap!");
     }
@@ -26,7 +31,7 @@ class AdminService {
       throw new Error("password minimal 4 karakter brow!");
     }
 
-    const existing = await adminRepository.findByEmail(adminData.email);
+    const existing = await this.adminRepository.findByEmailAdmin(adminData.email);
     if (existing) {
       throw new Error("Email sudah digunakan!");
     }
@@ -36,23 +41,44 @@ class AdminService {
       10
     );
 
-    return adminRepository.create({
+    return this.adminRepository.createAdmin({
       ...adminData,
       password: hashedPassword,
     });
   }
 
-  async deleteById(adminId) {
-    await this.getById(adminId);
-    return adminRepository.deleteById(adminId);
+  async updateAdmin(adminId, payload) {
+  const data = {};
+
+  if (payload.nama) data.nama = payload.nama;
+  if (payload.email) data.email = payload.email;
+
+  if (payload.newPassword) {
+    if (payload.newPassword.length < 4) {
+      throw new Error("Password minimal 4 karakter");
+    }
+
+    data.password = await bcrypt.hash(
+      String(payload.newPassword),
+      10
+    );
   }
 
-  async login({ email, password }) {
+  return this.adminRepository.updateByIdAdmin(adminId, data);
+}
+
+
+  async deleteByIdAdmin(adminId) {
+    await this.getByIdAdmin(adminId);
+    return this.adminRepository.deleteByIdAdmin(adminId);
+  }
+
+  async loginAdmin({ email, password }) {
     if (!email || !password) {
       throw new Error("Email dan password wajib diisi");
     }
 
-    const admin = await adminRepository.findByEmail(email);
+    const admin = await this.adminRepository.findByEmailAdmin(email);
     if (!admin) {
       throw new Error("Email atau password salah");
     }
@@ -91,6 +117,3 @@ class AdminService {
     };
   }
 }
-
-// export INSTANCE
-export default new AdminService();
