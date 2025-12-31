@@ -17,19 +17,10 @@
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
-    "nanoid": "^5.1.6"
+    "prisma": "^6.19.1"
   },
   "devDependencies": {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "nodemon": "^3.1.11"
-=======
     "nodemon": "^3.1.11",
     "prisma": "^6.19.0"
->>>>>>> integrate-fe-be-jihan
-=======
-    "nodemon": "^3.1.11",
-    "prisma": "^6.19.0"
->>>>>>> adjustment
   }
 }
