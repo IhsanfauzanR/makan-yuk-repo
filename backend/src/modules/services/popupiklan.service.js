@@ -7,7 +7,7 @@ export default class PopupIklanService {
     this.popupIklanRepository = new PopupIklanRepository();
   }
 
-  // helper parse boolean (konsisten dengan banner)
+  // helper parse boolean
   parseBoolean(value, defaultValue = false) {
     if (value === undefined || value === null || value === "") return defaultValue;
     if (typeof value === "boolean") return value;
@@ -26,17 +26,13 @@ export default class PopupIklanService {
     return normalized.startsWith("/") ? normalized : `/${normalized}`;
   }
 
-  // =========================
   // GET ALL (ADMIN)
-  // =========================
   async getAllPopupIklan() {
     const data = await this.popupIklanRepository.findAllPopupIklan();
     return { status: true, code: 200, data };
   }
 
-  // =========================
   // GET DETAIL (ADMIN)
-  // =========================
   async getDetailPopupIklan(id) {
     const popup = await this.popupIklanRepository.findByIdPopupIklan(id);
 
@@ -47,17 +43,13 @@ export default class PopupIklanService {
     return { status: true, code: 200, data: popup };
   }
 
-  // =========================
   // GET ACTIVE (PUBLIC)
-  // =========================
   async getActivePopupIklan() {
     const data = await this.popupIklanRepository.findActivePopupIklan();
     return { status: true, code: 200, data };
   }
 
-  // =========================
   // CREATE
-  // =========================
   async createPopupIklan(payload) {
     const { judul, deskripsi, isAktif, file, adminId } = payload;
 
@@ -75,7 +67,6 @@ export default class PopupIklanService {
 
     const activeValue = this.parseBoolean(isAktif, false);
 
-    // RULE SDD: hanya 1 popup aktif
     if (activeValue === true) {
       await this.popupIklanRepository.deactivateAllPopupIklan();
     }
@@ -91,9 +82,7 @@ export default class PopupIklanService {
     return { status: true, code: 201, data };
   }
 
-  // =========================
-  // UPDATE (JSON ONLY)
-  // =========================
+  // UPDATE
   async updatePopupIklan(id, payload) {
     const exist = await this.popupIklanRepository.findByIdPopupIklan(id);
 
@@ -106,7 +95,6 @@ export default class PopupIklanService {
         ? this.parseBoolean(payload.isAktif, exist.isAktif)
         : exist.isAktif;
 
-    // RULE SDD: hanya 1 popup aktif
     if (isAktifParsed === true) {
       await this.popupIklanRepository.deactivateAllPopupIklanExcept(id);
     }
@@ -125,9 +113,7 @@ export default class PopupIklanService {
     return { status: true, code: 200, data };
   }
 
-  // =========================
   // DELETE
-  // =========================
   async deletePopupIklan(id) {
     const exist = await this.popupIklanRepository.findByIdPopupIklan(id);
 

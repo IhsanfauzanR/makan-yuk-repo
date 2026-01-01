@@ -1,4 +1,4 @@
-// src/modules/services/kategoriMenu.service.js
+
 
 import prisma from "../../db/index.js";
 

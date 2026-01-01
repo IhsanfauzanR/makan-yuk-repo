@@ -1,5 +1,5 @@
 // src/modules/services/informasi.service.js
-// Business Logic Layer - OOP (Class-based)
+// Business Logic Layer 
 
 import InformasiRepository from "../repositories/informasi.repository.js";
 
@@ -17,7 +17,6 @@ export default class InformasiService {
   async getInformasiRestoran() {
     let info = await this.informasiRepository.findFirstInformasiRestoran();
 
-    // single-row pattern
     if (!info) {
       info = await this.informasiRepository.createDefaultInformasiRestoran();
     }

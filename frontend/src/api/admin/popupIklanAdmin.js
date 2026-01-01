@@ -7,9 +7,8 @@ function getToken() {
   return localStorage.getItem("adminToken");
 }
 
-// ===============================
-// FETCH ALL POPUP IKLAN (ADMIN)
-// ===============================
+
+// FETCH ALL POPUP IKLAN 
 export async function fetchPopupIklanApi() {
   const res = await fetch(BASE_URL, {
     headers: {
@@ -22,9 +21,8 @@ export async function fetchPopupIklanApi() {
   return json.data;
 }
 
-// ===============================
+
 // CREATE POPUP IKLAN
-// ===============================
 export async function createPopupIklanApi(formData) {
   const res = await fetch(BASE_URL, {
     method: "POST",
@@ -39,9 +37,8 @@ export async function createPopupIklanApi(formData) {
   return json.data;
 }
 
-// ===============================
+
 // UPDATE POPUP IKLAN 
-// ===============================
 export async function updatePopupIklanApi(id, payload) {
   const isForm = payload instanceof FormData;
 
@@ -61,9 +58,8 @@ export async function updatePopupIklanApi(id, payload) {
 
 
 
-// ===============================
+
 // DELETE POPUP IKLAN
-// ===============================
 export async function deletePopupIklanApi(id) {
   const res = await fetch(`${BASE_URL}/${id}`, {
     method: "DELETE",

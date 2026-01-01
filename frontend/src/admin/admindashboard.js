@@ -1,4 +1,6 @@
 // /src/admin/admindashboard.js
+import { requireAdminAuth } from "/src/utils/helpers.js";
+requireAdminAuth();
 
 const avatar = document.getElementById("adminAvatar");
 const dropdown = document.getElementById("profileDropdown");

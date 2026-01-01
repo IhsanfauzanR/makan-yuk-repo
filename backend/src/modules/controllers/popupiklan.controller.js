@@ -14,17 +14,13 @@ export default class PopupIklanController {
     this.deletePopupIklan = this.deletePopupIklan.bind(this);
   }
 
-  // =========================
   // GET ALL (ADMIN)
-  // =========================
   async getAllPopupIklan(req, res) {
     const result = await this.popupIklanService.getAllPopupIklan();
     res.status(result.code).json(result);
   }
 
-  // =========================
   // GET DETAIL (ADMIN)
-  // =========================
   async getDetailPopupIklan(req, res) {
     const result = await this.popupIklanService.getDetailPopupIklan(
       Number(req.params.popupId)
@@ -32,17 +28,13 @@ export default class PopupIklanController {
     res.status(result.code).json(result);
   }
 
-  // =========================
   // GET ACTIVE (PUBLIC)
-  // =========================
   async getActivePopupIklan(req, res) {
     const result = await this.popupIklanService.getActivePopupIklan();
     res.status(result.code).json(result);
   }
 
-  // =========================
   // CREATE
-  // =========================
   async createPopupIklan(req, res) {
     const result = await this.popupIklanService.createPopupIklan({
       ...req.body,
@@ -53,9 +45,7 @@ export default class PopupIklanController {
     res.status(result.code).json(result);
   }
 
-  // =========================
   // UPDATE 
-  // =========================
     async updatePopupIklan(req, res) {
     const result = await this.popupIklanService.updatePopupIklan(
         Number(req.params.popupId),
@@ -69,9 +59,8 @@ export default class PopupIklanController {
     res.status(result.code).json(result);
     }
 
-  // =========================
+
   // DELETE
-  // =========================
   async deletePopupIklan(req, res) {
     const result = await this.popupIklanService.deletePopupIklan(
       Number(req.params.popupId)

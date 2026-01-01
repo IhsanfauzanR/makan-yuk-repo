@@ -1,14 +1,11 @@
 import { fetchVouchers } from "../api/user/voucher.js";
 
-// ===============================
+
 // ELEMENT
-// ===============================
 const tabButtons = document.querySelectorAll(".tab-button");
 const tabContents = document.querySelectorAll(".tab-content");
 
-// ===============================
 // TAB SWITCH
-// ===============================
 tabButtons.forEach(btn => {
   btn.addEventListener("click", () => {
     const target = btn.dataset.tab;
@@ -37,9 +34,8 @@ tabButtons.forEach(btn => {
 });
 
 
-// ===============================
+
 // FORMAT DATE
-// ===============================
 function formatDateRange(start, end) {
   const opt = { day: "2-digit", month: "short", year: "numeric" };
   return `${new Date(start).toLocaleDateString("id-ID", opt)} – ${new Date(
@@ -47,9 +43,8 @@ function formatDateRange(start, end) {
   ).toLocaleDateString("id-ID", opt)}`;
 }
 
-// ===============================
+
 // RENDER VOUCHER
-// ===============================
 function renderVoucher(v) {
   const container = document.querySelector(
     `.tab-content[data-content="${v.status}"] .grid`
@@ -87,9 +82,8 @@ function renderVoucher(v) {
   container.insertAdjacentHTML("beforeend", card);
 }
 
-// ===============================
+
 // LOAD VOUCHER (USER)
-// ===============================
 async function loadVoucherUser() {
   try {
     const data = await fetchVouchers();
@@ -105,9 +99,7 @@ async function loadVoucherUser() {
     // render based on status
     data.forEach(renderVoucher);
 
-    // ===============================
     // DEFAULT TAB = ACTIVE
-    // ===============================
     tabContents.forEach(c => c.classList.add("hidden"));
     document
       .querySelector('.tab-content[data-content="active"]')
@@ -118,7 +110,6 @@ async function loadVoucherUser() {
   }
 }
 
-// ===============================
+
 // INIT
-// ===============================
 document.addEventListener("DOMContentLoaded", loadVoucherUser);

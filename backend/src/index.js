@@ -13,7 +13,7 @@ import kategoriUserRoute from "./modules/routes/public-kategori.route.js";
 import menuAdminRoute from "./modules/routes/menu.route.js";
 import menuUserRoute from "./modules/routes/public-menu.route.js";
 import mediaAdminRoute from "./modules/routes/media.route.js";
-import mediaUserRoute from "./modules/routes/media.user.route.js";
+import mediaUserRoute from "./modules/routes/public-media.route.js";
 import voucherRouter from "./modules/routes/voucher.route.js"
 import popupIklanRouter from "./modules/routes/popupiklan.route.js";
 import publicPopupIklanRouter from "./modules/routes/public-popupiklan.route.js";

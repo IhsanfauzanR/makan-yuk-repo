@@ -6,7 +6,6 @@ import authAdmin from "../../middleware/authAdmin.middleware.js";
 const router = express.Router();
 const bannerController = new BannerController();
 
-// semua route banner admin wajib login
 router.use(authAdmin);
 
 // GET /admin/banner

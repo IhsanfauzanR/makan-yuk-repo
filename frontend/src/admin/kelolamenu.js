@@ -10,6 +10,9 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 import { fetchKategori } from "../api/admin/kategoriAdmin.js";
 
+import { requireAdminAuth } from "/src/utils/helpers.js";
+requireAdminAuth();
+
 // DROPDOWN PROFIL
 const avatar = document.getElementById("adminAvatar");
 const dropdown = document.getElementById("profileDropdown");
@@ -22,7 +25,7 @@ avatar.addEventListener("mouseleave", () => clearTimeout(dropdownTimer));
 dropdown.addEventListener("mouseenter", () => clearTimeout(dropdownTimer));
 dropdown.addEventListener("mouseleave", () => dropdown.classList.add("hidden"));
 
-// ================= ELEMENT =================
+//ELEMENT 
 const grid = document.getElementById("menuGrid");
 
 const btnTambahMenu = document.getElementById("btnTambahMenu");
@@ -52,7 +55,7 @@ const editFavorit = document.getElementById("editFavorit");
 
 let editId = null;
 
-// ================= HELPER RUPIAH =================
+//HELPER RUPIAH 
 function formatRupiah(value) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -65,7 +68,7 @@ function cleanRupiah(value) {
   return value.replace(/[^0-9]/g, "");
 }
 
-// ================= INPUT HARGA =================
+//  INPUT HARGA 
 [menuHarga, editHarga].forEach((input) => {
   if (!input) return;
 
@@ -80,7 +83,7 @@ function cleanRupiah(value) {
   });
 });
 
-// ================= LOAD KATEGORI =================
+//LOAD KATEGORI
 async function loadKategori() {
   const data = await fetchKategori();
 
@@ -95,7 +98,7 @@ async function loadKategori() {
   });
 }
 
-// ================= RENDER MENU =================
+//RENDER MENU 
 async function renderMenu() {
   const data = await fetchMenu();
   grid.innerHTML = "";
@@ -143,7 +146,7 @@ async function renderMenu() {
   bindActions();
 }
 
-// ================= TAMBAH MENU =================
+//TAMBAH MENU 
 btnTambahMenu.onclick = () => modalTambahMenu.classList.remove("hidden");
 closeTambahMenu.onclick = () => modalTambahMenu.classList.add("hidden");
 
@@ -165,7 +168,7 @@ saveTambahMenu.onclick = async () => {
   renderMenu();
 };
 
-// ================= EDIT & DELETE =================
+//EDIT & DELETE
 function bindActions() {
   document.querySelectorAll(".btn-edit").forEach((btn) => {
     btn.onclick = async () => {
@@ -191,7 +194,7 @@ function bindActions() {
   });
 }
 
-// ================= UPDATE MENU =================
+//UPDATE MENU
 closeEditMenu.onclick = () => modalEditMenu.classList.add("hidden");
 
 saveEditMenu.onclick = async () => {
@@ -212,6 +215,6 @@ saveEditMenu.onclick = async () => {
   renderMenu();
 };
 
-// ================= INIT =================
+// INIT
 loadKategori();
 renderMenu();

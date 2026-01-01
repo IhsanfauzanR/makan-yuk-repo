@@ -7,9 +7,8 @@ function getToken() {
   return localStorage.getItem("adminToken");
 }
 
-// ===============================
+
 // FETCH ALL VOUCHER
-// ===============================
 export async function fetchVouchersApi() {
   const res = await fetch(BASE_URL, {
     headers: {
@@ -25,9 +24,8 @@ export async function fetchVouchersApi() {
   return json.data;
 }
 
-// ===============================
+
 // CREATE VOUCHER
-// ===============================
 export async function createVoucherApi(formData) {
   const res = await fetch(BASE_URL, {
     method: "POST",
@@ -45,9 +43,8 @@ export async function createVoucherApi(formData) {
   return json.data;
 }
 
-// ===============================
+
 // DELETE VOUCHER
-// ===============================
 export async function deleteVoucherApi(id) {
   const res = await fetch(`${BASE_URL}/${id}`, {
     method: "DELETE",

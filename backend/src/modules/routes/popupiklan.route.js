@@ -8,7 +8,6 @@ import authAdmin from "../../middleware/authAdmin.middleware.js";
 const router = express.Router();
 const popupIklanController = new PopupIklanController();
 
-// semua route popup iklan admin wajib login
 router.use(authAdmin);
 
 // GET /admin/popupiklan

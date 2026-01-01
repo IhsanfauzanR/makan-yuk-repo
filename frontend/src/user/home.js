@@ -1,27 +1,50 @@
 import { fetchActiveBanners } from "../api/user/bannerUser.js";
 import { fetchBestSeller } from "../api/user/menuUser.js";
+import { fetchActivePopupIklan } from "../api/user/popupIklanUser.js";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* ================= POPUP ================= */
-  const popupAd = document.getElementById("popup-ad");
-  const closePopup = document.getElementById("close-popup");
+/* ================= POPUP IKLAN (DINAMIS) ================= */
+const popupAd = document.getElementById("popup-ad");
+const closePopup = document.getElementById("close-popup");
 
-  if (popupAd && closePopup && !sessionStorage.getItem("visited")) {
+async function loadPopupIklan() {
+  if (!popupAd || sessionStorage.getItem("visited")) return;
+
+  try {
+    const popup = await fetchActivePopupIklan();
+
+    if (!popup) return; 
+
+    // inject data
+    const img = popupAd.querySelector("img");
+    const title = popupAd.querySelector("h3");
+    const desc = popupAd.querySelector("p");
+
+    img.src = `${BASE_URL}${popup.gambar}`;
+    title.textContent = popup.judul;
+    desc.textContent = popup.deskripsi ?? "";
+
+    // tampilkan popup
     popupAd.classList.remove("opacity-0", "pointer-events-none");
     popupAd.querySelector("div")?.classList.remove("scale-95");
+
     sessionStorage.setItem("visited", "true");
+  } catch (err) {
+    console.error("Gagal load popup iklan:", err);
   }
+}
 
-  closePopup?.addEventListener("click", () => {
-    popupAd?.classList.add("opacity-0", "pointer-events-none");
-    popupAd?.querySelector("div")?.classList.add("scale-95");
-  });
+// close handlers
+closePopup?.addEventListener("click", () => {
+  popupAd?.classList.add("opacity-0", "pointer-events-none");
+  popupAd?.querySelector("div")?.classList.add("scale-95");
+});
 
-  popupAd?.addEventListener("click", (e) => {
-    if (e.target === popupAd) closePopup?.click();
-  });
+popupAd?.addEventListener("click", (e) => {
+  if (e.target === popupAd) closePopup?.click();
+});
 
   /* ================= NAV BUTTON ================= */
   document.getElementById("loginBtn")?.addEventListener("click", () => {
@@ -197,4 +220,5 @@ async function loadBanners() {
   renderBestSeller();
   setInterval(loadBanners, 10000);
   loadFooterJam();
+  loadPopupIklan();
 });

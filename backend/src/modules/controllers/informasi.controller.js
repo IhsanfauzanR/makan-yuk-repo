@@ -1,5 +1,5 @@
 // src/modules/controllers/informasi.controller.js
-// Controller Layer - OOP (Class-based, response tidak diubah)
+// Controller Layer 
 
 import InformasiService from "../services/informasi.service.js";
 

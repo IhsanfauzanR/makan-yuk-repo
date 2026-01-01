@@ -6,6 +6,9 @@ import {
 } from "../api/admin/popupIklanAdmin.js";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
+import { requireAdminAuth } from "/src/utils/helpers.js";
+requireAdminAuth();
+
 // PROFILE DROPDOWN
 const adminAvatar = document.getElementById("adminAvatar");
 const profileDropdown = document.getElementById("profileDropdown");
@@ -77,9 +80,8 @@ document.addEventListener("click", (e) => {
   });
 })();
 
-// ===============================
+
 // POPUP IKLAN SYSTEM
-// ===============================
 const popupList = document.getElementById("popupList");
 
 // LOAD POPUP IKLAN
@@ -181,9 +183,8 @@ function renderPopupIklan(popups) {
   });
 }
 
-// ===============================
+
 // TAMBAH POPUP IKLAN
-// ===============================
 const addModal = document.getElementById("addPopupModal");
 const addTitle = document.getElementById("addTitle");
 const addDesc = document.getElementById("addDesc");
@@ -205,9 +206,7 @@ document.getElementById("addSave").onclick = async () => {
   }
 
   try {
-    // ===============================
     // MODE EDIT
-    // ===============================
     if (editingPopupId) {
       const formData = new FormData();
       formData.append("judul", addTitle.value);
@@ -220,9 +219,8 @@ document.getElementById("addSave").onclick = async () => {
 
       await updatePopupIklanApi(editingPopupId, formData);
 
-    // ===============================
+
     // MODE TAMBAH
-    // ===============================
     } else {
       if (!addImageFile.files.length) {
         alert("Gambar wajib diisi");
@@ -238,9 +236,7 @@ document.getElementById("addSave").onclick = async () => {
       await createPopupIklanApi(formData);
     }
 
-    // ===============================
     // RESET STATE
-    // ===============================
     editingPopupId = null;
     addModal.classList.add("hidden");
     addTitle.value = "";

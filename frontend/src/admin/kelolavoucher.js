@@ -4,10 +4,11 @@ import {
   deleteVoucherApi
 } from "../api/admin/voucherAdmin.js";
 
+import { requireAdminAuth } from "/src/utils/helpers.js";
+requireAdminAuth();
 
-// ===============================
+
 // CONFIG
-// ===============================
 const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 // DROPDOWN PROFIL
@@ -22,9 +23,8 @@ avatar.addEventListener("mouseleave", () => clearTimeout(dropdownTimer));
 dropdown.addEventListener("mouseenter", () => clearTimeout(dropdownTimer));
 dropdown.addEventListener("mouseleave", () => dropdown.classList.add("hidden"));
 
-// ===============================
+
 // TAB SWITCH
-// ===============================
 const tabButtons = document.querySelectorAll(".tab-btn");
 const tabContents = document.querySelectorAll(".tab-content");
 
@@ -46,9 +46,8 @@ tabButtons.forEach(btn => {
   });
 });
 
-// ===============================
+
 // LOAD VOUCHER
-// ===============================
 async function loadVouchers() {
   try {
     const data = await fetchVouchersApi();
@@ -62,9 +61,8 @@ async function loadVouchers() {
 }
 
 
-// ===============================
+
 // FORMAT DATE
-// ===============================
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("id-ID", {
     day: "2-digit",
@@ -73,9 +71,8 @@ function formatDate(dateStr) {
   });
 }
 
-// ===============================
+
 // RENDER CARD
-// ===============================
 function renderVoucher(v) {
   const now = new Date();
   const start = new Date(v.tanggal_mulai);
@@ -137,9 +134,8 @@ function renderVoucher(v) {
     .insertAdjacentHTML("beforeend", card);
 }
 
-// ===============================
-// DELETE (EXPIRED ONLY)
-// ===============================
+
+// DELETE 
 document.addEventListener("click", async e => {
   if (e.target.classList.contains("btn-delete")) {
     const id = e.target.dataset.id;
@@ -157,9 +153,8 @@ document.addEventListener("click", async e => {
       }
 });
 
-// ===============================
+
 // MODAL TAMBAH VOUCHER
-// ===============================
 const btnAdd = document.getElementById("btnAddVoucher");
 const modalAdd = document.getElementById("modalAddVoucher");
 const cancelAdd = document.getElementById("cancelAdd");
@@ -172,9 +167,8 @@ cancelAdd.addEventListener("click", () =>
   modalAdd.classList.add("hidden")
 );
 
-// ===============================
+
 // CREATE VOUCHER (POST) 
-// ===============================
 saveAdd.addEventListener("click", async () => {
   const deskripsi = document.getElementById("newName").value;
   const diskon = document.getElementById("newPromo").value;
@@ -213,7 +207,6 @@ saveAdd.addEventListener("click", async () => {
 
 });
 
-// ===============================
+
 // INIT
-// ===============================
 document.addEventListener("DOMContentLoaded", loadVouchers);

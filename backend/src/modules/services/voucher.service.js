@@ -4,9 +4,7 @@ import voucherRepository from "../repositories/voucher.repository.js";
 // generator kode voucher
 const nanoid = customAlphabet("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789", 10);
 
-// ===============================
-// HELPER: HITUNG STATUS VOUCHER
-// ===============================
+// HELPER HITUNG STATUS VOUCHER
 function hitungStatus(tanggalMulai, tanggalSelesai) {
   const now = new Date();
 
@@ -16,9 +14,7 @@ function hitungStatus(tanggalMulai, tanggalSelesai) {
 }
 
 class VoucherService {
-  // ===============================
   // GET ALL VOUCHER
-  // ===============================
   async getAll() {
     const data = await voucherRepository.findAll();
 
@@ -30,9 +26,7 @@ class VoucherService {
     }));
   }
 
-  // ===============================
   // GET DETAIL VOUCHER
-  // ===============================
   async getDetail(id) {
     const data = await voucherRepository.findById(id);
 
@@ -50,9 +44,7 @@ class VoucherService {
     };
   }
 
-  // ===============================
   // CREATE VOUCHER
-  // ===============================
   async create(body, file) {
     const kode = nanoid();
 
@@ -78,9 +70,7 @@ class VoucherService {
     };
   }
 
-  // ===============================
   // UPDATE VOUCHER
-  // ===============================
   async update(id, body, file) {
     const exist = await voucherRepository.findById(id);
     if (!exist) {
@@ -108,9 +98,7 @@ class VoucherService {
     };
   }
 
-  // ===============================
   // DELETE VOUCHER
-  // ===============================
   async delete(id) {
     const exist = await voucherRepository.findById(id);
     if (!exist) {

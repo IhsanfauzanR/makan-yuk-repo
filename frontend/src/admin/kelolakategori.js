@@ -6,6 +6,9 @@ import {
   deleteKategori,
 } from "../api/admin/kategoriAdmin.js";
 
+import { requireAdminAuth } from "/src/utils/helpers.js";
+requireAdminAuth();
+
 // DROPDOWN PROFIL
 const avatar = document.getElementById("adminAvatar");
 const dropdown = document.getElementById("profileDropdown");

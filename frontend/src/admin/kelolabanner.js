@@ -5,7 +5,6 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 import { requireAdminAuth } from "/src/utils/helpers.js";
 requireAdminAuth();
 
-
 // IMPORT API
 import {
   fetchBannersApi,
@@ -30,13 +29,9 @@ avatar.addEventListener("mouseleave", () => clearTimeout(dropdownTimer));
 dropdown.addEventListener("mouseenter", () => clearTimeout(dropdownTimer));
 dropdown.addEventListener("mouseleave", () => dropdown.classList.add("hidden"));
 
-
 // ELEMENTS
 const activeTbody = document.querySelector('tbody[data-content="active"]');
 const archiveTbody = document.querySelector('tbody[data-content="archive"]');
-
-
-
 
 
 // TAB SWITCHING

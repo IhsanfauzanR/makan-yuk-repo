@@ -8,7 +8,6 @@ import uploadInformasi from "../../middleware/uploadInformasi.middleware.js";
 const router = express.Router();
 const informasiController = new InformasiController();
 
-// semua route admin wajib login
 router.use(authAdmin);
 
 // GET /admin/informasi
